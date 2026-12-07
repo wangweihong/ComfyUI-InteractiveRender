@@ -1,5 +1,7 @@
 # Architecture
 
+总体设计原则与后续扩展方向见 [分层交互渲染引擎设计](设计文档/分层交互渲染引擎.md)。该文档区分现有能力与设计提案，不变更当前 Scene 1.0 协议或开发阶段。
+
 Scene Spec 是公共边界。Python 节点、Exporter、TypeScript SDK 只依赖其内容规范；SDK 不导入 ComfyUI。ComfyUI Preview 和 HTML/ZIP Viewer 使用同一个 renderer 与共享 mountScene 宿主。
 
 - sdk/src/scene.ts：构建时预编译的 JSON Schema + 唯一 ID/驱动器/辅助帧语义校验；无浏览器 eval。
