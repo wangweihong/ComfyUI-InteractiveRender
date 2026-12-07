@@ -30,6 +30,18 @@ def test_default_mask():
         image_assets(np.ones((1, 4, 5, 3)), np.zeros((1, 64, 64)), "alpha")
 
 
+@pytest.mark.parametrize("mode,mask,expected", [("alpha", None, 128), ("alpha", 0.5, 64), ("inverted_alpha", 0.5, 64)])
+def test_rgba_preserves_embedded_coverage(mode, mask, expected):
+    source = np.ones((1, 2, 3, 4), dtype=np.float32)
+    source[..., 3] = 0.5
+    source[0, 0, 0, 3] = 0
+    coverage = None if mask is None else np.full((1, 2, 3), mask)
+    _, path = image_assets(source, coverage, mode)[0]
+    result = Image.open(path)
+    assert result.getpixel((1, 1))[3] == expected
+    assert result.getpixel((0, 0)) == (255, 255, 255, 0)
+
+
 def test_batch_and_size():
     with pytest.raises(ValueError):
         image_assets(np.ones((2, 4, 5, 3)))

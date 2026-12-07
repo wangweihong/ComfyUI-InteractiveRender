@@ -10,7 +10,7 @@ Scene Spec 是公共边界。Python 节点、Exporter、TypeScript SDK 只依赖
 - scene/、nodes/：小型描述对象采用分支复制；图像只在入口转成哈希文件引用。
 - exporters/：安全 JSON/HTML、离线字节 Resolver、只含实际引用资源的 ZIP。
 
-P0 中间缓冲为 RGBA8 线性预乘，HDR 场景改用 RGBA16F；浮点附件能力缺失时明确失败。Bloom 在全部图层合成后执行一次半分辨率分离模糊，不随层数重复完整后处理。显示映射为线性夹取 + sRGB 编码，不复刻原 Holo Card 的 RGBM 双尺度曲线。
+普通图像场景使用 SRGB8_ALPHA8 中间缓冲：Shader 在线性预乘空间合成，附件写入编码、采样自动解码，避免低亮度线性 RGBA8 量化丢失。HDR 场景使用 RGBA16F；浮点附件能力缺失时明确失败。ComfyUI RGBA IMAGE 保留内嵌 Alpha，可选 MASK 与其相乘，不能复活已透明像素。Bloom 目前仍是全部图层合成后的一次半分辨率分离模糊；双尺度/独立 Emission 将在 FIX-04 处理。
 
 素材源是 Image 或 Sequence；帧由 angle 或 time 选择。Source、Behavior、Material 相互独立，Renderer 没有 character/background/frame 等名称判断。辅助帧与 Source 同步。资产相对路径、场景 JSON 与宿主 Blob Resolver 使内容脱离生产工具运行。
 

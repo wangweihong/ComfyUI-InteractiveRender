@@ -112,7 +112,10 @@ export function createRenderer({
         gl!.texImage2D(
           gl!.TEXTURE_2D,
           0,
-          hdr ? gl!.RGBA16F : gl!.RGBA8,
+          // Keep low-light sRGB precision without requiring floating-point
+          // attachments for ordinary image scenes. Sampling this attachment
+          // decodes back to the same linear premultiplied composition space.
+          hdr ? gl!.RGBA16F : gl!.SRGB8_ALPHA8,
           w,
           h,
           0,

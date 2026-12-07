@@ -34,8 +34,8 @@ test("Gate 0 standalone file uses shared renderer offline", async ({
     return [...p];
   });
   expect(p[3]).toBe(255);
-  // RGBA8 linear intermediate quantizes sRGB [15,30,60] to [13,28,61].
-  expect(p.slice(0, 3)).toEqual([13, 28, 61]);
+  // The ordinary-image intermediate must preserve dark sRGB texels exactly.
+  expect(p.slice(0, 3)).toEqual([15, 30, 60]);
 });
 // The initial no-input probe was replaced by production IR_SCENE integration.
 // Historical execution evidence is recorded in docs/progress.md; current host coverage: integration.spec.ts.

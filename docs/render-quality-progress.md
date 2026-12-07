@@ -55,3 +55,40 @@ The supplemental upstream shader captures do not verify its original viewer's ba
 
 ### Acceptance
 PASS for FIX-00 under the user's clarified primary-reference, illustration-fixture and Chromium scope. Both reference renderers run, same-source inputs load, fixed screenshots repeat, original commits/source hashes and before bundle are frozen, and observed defects are recorded. This is permission to begin FIX-01, **not** a claim that the renderer matches the reference. FIX-01 through FIX-10 remain pending.
+
+## FIX-01: Base image fidelity and alpha composition
+
+### Status
+VERIFIED
+
+### Problem
+The ordinary RGBA8 linear intermediate changed low-light source pixels even with no effects. Python's IMAGE-to-PNG conversion discarded the fourth channel of RGBA IMAGE tensors, replacing it with full coverage when no MASK was connected.
+
+### Root Cause
+Linear 8-bit storage cannot retain dark 8-bit sRGB levels. The Python encoder always sliced the first three channels and created alpha from MASK/default ones without reading embedded coverage.
+
+### Reference Implementation
+Independent float64 sRGB transfer and linear alpha equations over **original PNG texels** in `scripts/fidelity-reference.py`; raw input and source PNG remain unchanged. Frozen primary renderer remains the optical reference, not an excuse to apply its light effects in this no-effects gate.
+
+### Changes
+`sdk/src/renderer.ts`: use core WebGL2 SRGB8_ALPHA8 attachments for ordinary scenes, retaining linear premultiplied shader operations and automatic attachment encode/texture decode; HDR remains floating-point. `scene/assets.py`: preserve embedded RGBA alpha, multiplying any supplied coverage MASK. Public API/schema unchanged. Rebuilt shared SDK, preview and offline host bundles. Strengthened the old low-light browser assertion from the known incorrect `[13,28,61]` to exact `[15,30,60]`.
+
+### Before
+`tests/visual/actual/fix01/before.png` rendered with frozen `bfdf976` bundle, no scaling/effects. Original ordinary pass changes 303,280 RGB channels in this 1280×1706 input, maximum error 4 bytes.
+
+### After
+`tests/visual/actual/fix01/after.png` and `diff.png`; source and current opaque result now match **every channel of every pixel** at the original dimensions. Transparent artwork is checked separately over both black and white against float64 PNG references under `.local/fix01/`.
+
+### Comparison
+All 256 sRGB levels survive exactly. The real opaque texture has 0 mismatched channels, max error 0. Real transparent contour compositing has opaque-region error 0, no unexpected alpha holes and at most 1 display-byte error on fractional-alpha edge pixels. Existing premultiplied interpolation, composition order, JPEG decode, transforms, blend modes, resource release and HDR scene-switch checks pass unchanged.
+
+### Test Results
+`npm run typecheck` PASS; `npm test` **9 passed**; real ComfyUI pytest **31 passed** (three new embedded-alpha cases); Chromium fidelity/phase0/SDK selection **15 passed**, followed by the completed fidelity suite **3 passed**. Build PASS. No Firefox rerun.
+
+An initial new edge check failed with max error 10 because its CPU reference extracted straight RGB through Canvas2D, whose premultiply/unpremultiply loses precision at small alpha. Replacing that inaccurate reference with independent Pillow raw-PNG + float64 equations made the **same <=1 assertion** pass; the threshold was never widened. No unnecessary texture decoder change was introduced.
+
+### Remaining Issues
+No hardware/mobile claim from SwiftShader checks. Source resampling remains a distinct case; all tests retain their original dimensions. Perspective/clipping, optics, HDR/Bloom and sequence defects are still pending.
+
+### Acceptance
+PASS for the base-image gate; proceed to FIX-02. No claim of complete P4.5 visual parity.

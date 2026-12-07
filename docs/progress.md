@@ -34,7 +34,7 @@ P4.5 渲染质量修复 **IN_PROGRESS**：用户指出真实素材闪卡/光栅�
 
 - SDK 无 ComfyUI 反向依赖。Image/Sequence、Behavior、Material、PostEffect 均由公共 Manifest 驱动，没有针对人物/背景/边框 ID 的 Renderer 分支。
 - WebGL2 + GLSL ES 3.00；Python/TypeScript 使用同一 JSON Schema，浏览器校验器构建时预编译，无 eval。
-- sRGB 素材，线性预乘插值/混合；P0 RGBA8，HDR RGBA16F。HDR/Bloom 缺少浮点附件扩展时明确失败。
+- sRGB 素材，线性预乘插值/混合；FIX-01 将普通场景附件改为 SRGB8_ALPHA8，HDR 保持 RGBA16F。HDR/Bloom 缺少浮点附件扩展时明确失败。
 - Scene ZIP 仅 manifest.json + 引用素材。HTML 与 ZIP Viewer 都自包含，可 file:// 离线打开，零 HTTP 请求。
 - 输入/传感器/RAF/CSS presentation 属于共享宿主。资源生命周期和独立 API 由 SDK 控制。
 - WEB_DIRECTORY 为 web/comfyui，只有预览脚本自动加载。SDK、ComfyUI 入口、导出宿主和 Viewer 分开构建，发布含预构建制品。
@@ -77,7 +77,7 @@ Chromium 159 / ANGLE Vulkan SwiftShader；320×480、5 层；10 帧预热、100 
 
 ## Known Issues
 
-- P0 RGBA8 线性中间值存在量化，例如低亮度 sRGB [15,30,60] 输出为 [13,28,61]；HDR 场景使用浮点。色彩空间规则统一，但非所有场景都无损。
+- FIX-01 已修复普通场景低亮度量化：[15,30,60] 现在精确还原；256 级色阶和同分辨率真实不透明卡图逐像素一致。真实透明轮廓的黑/白线性合成与独立 float64 PNG 参考最大差异不超过 1 个显示字节。不能将无缩放测试外推为任意缩放均无损。
 - Bloom 为单尺度半分辨率全局模糊，显示为夹取 + sRGB；未复刻 Holo Card RGBM 双尺度曲线/固定 UI 遮挡规则，不宣称逐像素一致。
 - 设备传感器与真实手机未验收；传感器按钮等待数据不代表采样已成功。
 - WebGL context lost 后需要宿主重建，没有自动恢复。

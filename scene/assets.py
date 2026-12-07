@@ -59,6 +59,7 @@ def image_assets(images, mask=None, mask_mode="inverted_alpha", sequence=False):
     if mask_mode not in ("alpha", "inverted_alpha"):
         raise ValueError("Unknown mask_mode")
     b, h, w, _ = image.shape
+    embedded_alpha = np.clip(image[..., 3], 0, 1) if image.shape[-1] == 4 else None
     if mask is None:
         alpha = np.ones((b, h, w), dtype=np.float32)
     else:
@@ -81,6 +82,10 @@ def image_assets(images, mask=None, mask_mode="inverted_alpha", sequence=False):
         if mask_mode == "inverted_alpha":
             alpha = 1 - alpha
         alpha = np.broadcast_to(alpha, (b, h, w))
+    if embedded_alpha is not None:
+        # A MASK can reduce the source's coverage, never resurrect pixels that
+        # are already transparent in a real RGBA IMAGE tensor.
+        alpha = alpha * embedded_alpha
     results = []
     for i in range(b):
         rgb = np.clip(image[i, :, :, :3], 0, 1)

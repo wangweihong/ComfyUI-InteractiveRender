@@ -2564,7 +2564,7 @@ function m({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 					width: o,
 					height: s
 				};
-				if (c.push(n), r.texImage2D(r.TEXTURE_2D, 0, _ ? r.RGBA16F : r.RGBA8, o, s, 0, r.RGBA, _ ? r.HALF_FLOAT : r.UNSIGNED_BYTE, null), r.bindFramebuffer(r.FRAMEBUFFER, t), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT0, r.TEXTURE_2D, e, 0), r.checkFramebufferStatus(r.FRAMEBUFFER) !== r.FRAMEBUFFER_COMPLETE) throw Error("Framebuffer unavailable");
+				if (c.push(n), r.texImage2D(r.TEXTURE_2D, 0, _ ? r.RGBA16F : r.SRGB8_ALPHA8, o, s, 0, r.RGBA, _ ? r.HALF_FLOAT : r.UNSIGNED_BYTE, null), r.bindFramebuffer(r.FRAMEBUFFER, t), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT0, r.TEXTURE_2D, e, 0), r.checkFramebufferStatus(r.FRAMEBUFFER) !== r.FRAMEBUFFER_COMPLETE) throw Error("Framebuffer unavailable");
 			}
 		} catch (e) {
 			throw M(c), e;
