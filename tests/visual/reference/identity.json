@@ -1,0 +1,15 @@
+{
+  "interactiveCommit": "bfdf976d37b733953c91bab50f690fb4f320a0d9",
+  "upstreamCommit": "9d2b79997c2cb97453777ea6225b369e747cb1ce",
+  "localHoloCommit": null,
+  "localHoloIdentity": "No .git present; exact source SHA256 pins installed implementation",
+  "sources": {
+    "local-holo/renderer.js": "90614f30fb3058fd7551d00ff49f59a88f20219e6f85d1db6926bb92cb13983f",
+    "local-holo/engine.py": "1c21163efc888873d91a66cb1b14b936ee4df79fbe504a1565d4451d96144d14",
+    "local-holo/LICENSE": "15bac690088afcd43580b7ee6995540ef664c2b90f43c9ec4402c2366c728b73",
+    "local-holo/THIRD_PARTY_NOTICES.md": "031c7c5cf6404488705b98af7087ea84619d0bc5d558bb4655b6b99cac562c73",
+    "holo-card/renderer.js": "7cd7bc9be60e725dec353b1e29082fff459b8915147a4ec8c3ac15fe9b102aae",
+    "holo-card/LICENSE": "15bac690088afcd43580b7ee6995540ef664c2b90f43c9ec4402c2366c728b73"
+  },
+  "beforeBundle": "4950dd756f02df52a20177a92c2d0135a7f3c20a7278b4a543a62332d1c76951"
+}

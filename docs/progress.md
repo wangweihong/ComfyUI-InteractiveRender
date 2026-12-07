@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+P4.5 渲染质量修复 **IN_PROGRESS**：用户指出真实素材闪卡/光栅卡效果不合格，原 Phase 0–4 的 VERIFIED 仅代表原功能 Gate，不能作为视觉质量通过。按 [P4.5 计划](render-quality-plan.md) 和 [逐项证据](render-quality-progress.md) 执行；FIX-00 完成前不推进依赖修复。用户确认以本地成熟 ComfyUI-HoloCard 为主要视觉基线，GitHub 原版作补充；缺少的真人卡素材按用户指定 VLM/Qwen2.1 工作流生成。P5 继续暂停。
+
 2026-12-07（Asia/Shanghai），0.1.0 本地预览版。Phase 0–4 的实现与桌面基线 Gate VERIFIED；Phase 5/P2 TODO，未启动。
 
 验收范围必须区分：Chromium 完整本地扩展组合已通过代表工作流；Chromium/Firefox 的完整自动化矩阵使用“核心 + 本项目扩展”的测试浏览器配置。Playwright Firefox 完整扩展组合仍有 BLOCKED 兼容问题，不能宣称所有本地扩展/浏览器组合已支持。真实移动设备传感器仍为 IMPLEMENTED / 未验收。

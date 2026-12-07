@@ -1,0 +1,46 @@
+{
+  "id": "qwen-wide-illustration",
+  "category": "wide character illustration, not verified as game artwork",
+  "width": 2456,
+  "height": 1296,
+  "outputWidth": 1280,
+  "outputHeight": 675,
+  "assets": {
+    "subject": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/01_主体_00009_.png",
+      "sha256": "d6b60233ec7adbd120cdceb40360802a9d99f26c2fdd937f32485a3d932135b1"
+    },
+    "background": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/03_背景_00010_.png",
+      "sha256": "629847d49b64218b761724a2fcaf923c132d7c9a60cc5c89db4a1ed91a232b8a"
+    },
+    "text": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/04_文字_00008_.png",
+      "sha256": "e9f235dbb3115dd74a3612cba232ccaca67020e2776314776d4402805092ffd9"
+    },
+    "frame": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/05_边框_00008_.png",
+      "sha256": "89d0fb918108f25a32e1bb91c1411d4463c1be7a8c5dbcf7deeec94e02a1767f"
+    },
+    "back": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/02_背面_00009_.png",
+      "sha256": "43f08b0d7c13e23a3b9b9bc527712cb706b196f1df2abdece5ef4d3b64551673"
+    },
+    "structure": {
+      "sha256": "c46a542576b2e9af9ace78eaac6c18efcaac899b3cd6017bd53d26207e1d3d29",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "cardMask": {
+      "sha256": "ae9948df1c2a7215cd3dc679c8f7fb6f8f98c4638186a9d908405537852a17a6",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "backMask": {
+      "sha256": "ae9948df1c2a7215cd3dc679c8f7fb6f8f98c4638186a9d908405537852a17a6",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "ui": {
+      "sha256": "5a1e249e153c8df38cdf5272622c161f6f0f33b31a80509d6a940722109283de",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "qwen-realistic-style-card",
+  "category": "realistic-style character illustration, not human photography",
+  "width": 944,
+  "height": 1680,
+  "outputWidth": 1280,
+  "outputHeight": 2278,
+  "assets": {
+    "subject": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/01_主体_00008_.png",
+      "sha256": "d1fada2b25add92bbe348dfbcd54bddc8414a7863f16c755aa34e608bf314570"
+    },
+    "background": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/03_背景_00009_.png",
+      "sha256": "cb8e3812347ac2723e3f16f4edd7927a03cc3013474cab1c4fe32313bf1bf5ab"
+    },
+    "text": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/04_文字_00007_.png",
+      "sha256": "162bd70e7689dde6ac31c9e2e507937b89f382fe2f1353c831e130c048e11d23"
+    },
+    "frame": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/05_边框_00007_.png",
+      "sha256": "e82ed8546f774e8c6934c5efd1be5c178ee47efaad9f3aab6e20e858cfe5ff97"
+    },
+    "back": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/02_背面_00008_.png",
+      "sha256": "6e39e69d7cada57c5dfe8044e7adeba5c924903a176c5605f91e0048e76bf5a3"
+    },
+    "structure": {
+      "sha256": "cee44e60e149b844de5d566341c58a7f42036378cc33fbcc2e4baf7ce17911dd",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "cardMask": {
+      "sha256": "80ee198088c0a5c74ff650b329ab406bd70be4d4840f2480fb613480dbf53033",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "backMask": {
+      "sha256": "d1e9af40e5c7d411929b908841569256a57a03e631e8aa7b41d7442ac112faac",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "ui": {
+      "sha256": "09a7d64f0cfc58eb5c66276f2c9ddaa131fb23cba5c7ea7f237774a9a57c618d",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    }
+  }
+}

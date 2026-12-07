@@ -1,0 +1,26 @@
+{
+  "root": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard",
+  "usage": "Private local comparison only; artwork is not licensed for redistribution",
+  "fixtures": [
+    {
+      "id": "qwen-anime-card",
+      "category": "anime illustration, 832x1232 (below final acceptance resolution)",
+      "files": {"subject": "01_主体_00014_.png", "background": "背景/background_00004_.png", "text": "文字/text_00004_.png", "frame": "边框/side_00004_.png", "back": "背面/back_00004_.png"}
+    },
+    {
+      "id": "qwen-wide-illustration",
+      "category": "wide character illustration, not verified as game artwork",
+      "files": {"subject": "01_主体_00009_.png", "background": "03_背景_00010_.png", "text": "04_文字_00008_.png", "frame": "05_边框_00008_.png", "back": "02_背面_00009_.png"}
+    },
+    {
+      "id": "qwen-realistic-style-card",
+      "category": "realistic-style character illustration, not human photography",
+      "files": {"subject": "01_主体_00008_.png", "background": "03_背景_00009_.png", "text": "04_文字_00007_.png", "frame": "05_边框_00007_.png", "back": "02_背面_00008_.png"}
+    },
+    {
+      "id": "qwen-photo-bird-run3",
+      "category": "photographic bird, not a human portrait",
+      "files": {"subject": "01_主体_00003_.png", "background": "03_背景_00003_.png", "text": "04_文字_00002_.png", "frame": "05_边框_00002_.png", "back": "02_背面_00003_.png"}
+    }
+  ]
+}

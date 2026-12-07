@@ -1,0 +1,167 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>P4.5 fixed-angle comparison</title>
+<style>
+  html,
+  body {
+    margin: 0;
+    background: #141a23;
+    overflow: hidden;
+  }
+  #surface {
+    position: relative;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+<div id="surface"></div>
+<script type="module">
+  const args = new URLSearchParams(location.search);
+  const id = args.get("fixture"),
+    engine = args.get("engine");
+  const fixture = await (await fetch(`fixtures/${id}/fixture.json`)).json();
+  const width = fixture.outputWidth,
+    height = fixture.outputHeight;
+  const surface = document.querySelector("#surface");
+  surface.style.width = width + "px";
+  surface.style.height = height + "px";
+  const paths = Object.fromEntries(
+    [
+      "background",
+      "subject",
+      "text",
+      "frame",
+      "structure",
+      "cardMask",
+      "back",
+      "backMask",
+      "ui",
+    ].map((role) => [role, `fixtures/${id}/assets/${role}.png`]),
+  );
+  const canvas = document.createElement("canvas");
+  surface.append(canvas);
+  let renderer;
+  if (engine === "local" || engine === "upstream") {
+    const url =
+      engine === "local"
+        ? "reference/local-holo/renderer.js"
+        : "reference/holo-card/renderer.js";
+    let source = await (await fetch(url)).text();
+    // Test host sizing adapter only. All optical, geometry, composition, FBO
+    // and blur code is the exact frozen implementation, not a rewritten model.
+    const sizing =
+      engine === "local"
+        ? / canvas.width=Math.max\(1,Math.floor\(width\*renderScale\)\);canvas.height=Math.max\(1,Math.floor\(width\*aspect\*renderScale\)\);/
+        : /canvas.width = window.innerWidth < 640 \? 1036 : 1408;\s*canvas.height = Math.round\(\s*canvas.width \* \(assets \? images\[0\].height \/ images\[0\].width : 1.4\),\s*\);/;
+    if ((source.match(new RegExp(sizing.source, "g")) || []).length !== 1)
+      throw Error("Reference sizing adapter no longer matches exactly once");
+    source = source.replace(
+      sizing,
+      `canvas.width=${width};canvas.height=${height};`,
+    );
+    const moduleURL = URL.createObjectURL(
+      new Blob([source], { type: "text/javascript" }),
+    );
+    const module = await import(moduleURL);
+    URL.revokeObjectURL(moduleURL);
+    renderer = await module.createCardRenderer(canvas, {
+      ...paths,
+      character: paths.subject,
+    });
+    window.draw = (yaw, pitch, depth = 1.6, glow = 0.15) =>
+      renderer.draw(-pitch, yaw, 1, depth, glow);
+  } else {
+    const script = document.createElement("script");
+    script.src =
+      engine === "before"
+        ? "baseline/interactive-render/before.js"
+        : "../../sdk/dist/interactive-render.global.js";
+    await new Promise((resolve, reject) => {
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    });
+    canvas.width = width;
+    canvas.height = height;
+    const face = document.createElement("div");
+    face.style.cssText = `position:relative;width:${width / 1.12}px;height:${height / 1.12}px;transform-style:preserve-3d`;
+    canvas.style.cssText =
+      "width:100%;height:100%;backface-visibility:hidden;border-radius:16px";
+    const back = document.createElement("img");
+    back.src = paths.back;
+    await back.decode();
+    back.style.cssText =
+      "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg);border-radius:16px";
+    surface.replaceChildren(face);
+    face.append(canvas, back);
+    renderer = InteractiveRender.createRenderer({ canvas, pixelRatio: 1 });
+    const makeLayer = (role, strength, intensity) => ({
+      id: role,
+      source: { type: "image", path: `assets/${role}.png` },
+      transform: { scale: [width / fixture.width, height / fixture.height] },
+      behaviors: [{ type: "parallax", strength }],
+      ...(intensity ? { effects: [{ type: "holographic", intensity }] } : {}),
+    });
+    const scene = {
+      version: "1.0",
+      name: id,
+      canvas: { width, height },
+      layers: [
+        makeLayer("background", -0.12, 0.2),
+        {
+          ...makeLayer("subject", 0.05, 0.4),
+          material: { emissionMask: "assets/structure.png" },
+          effects: [
+            { type: "holographic", intensity: 0.4 },
+            { type: "contourGlow", intensity: 0.15 },
+          ],
+        },
+        makeLayer("text", 0.03, 0),
+        makeLayer("frame", 0.02, 0.3),
+      ],
+      postEffects: [{ type: "bloom", intensity: 0.4 }],
+    };
+    // Parameters are current shipped example defaults, not a claim of optical
+    // equivalence. Current public spec cannot represent the reference camera.
+    await renderer.loadScene(scene, async (path) =>
+      (await fetch(`fixtures/${id}/${path}`)).blob(),
+    );
+    window.draw = (yaw, pitch) => {
+      renderer.setInput({ yaw, pitch, time: 0 });
+      face.style.transform = `rotateX(${-pitch}deg) rotateY(${yaw}deg)`;
+      renderer.render();
+    };
+  }
+  window.dispose = () => renderer.dispose();
+  window.capture = (yaw, pitch) => {
+    window.draw(yaw, pitch);
+    const gl = canvas.getContext(
+      engine === "local" || engine === "upstream" ? "webgl" : "webgl2",
+    );
+    const pixels = new Uint8Array(canvas.width * canvas.height * 4);
+    gl.readPixels(
+      0,
+      0,
+      canvas.width,
+      canvas.height,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      pixels,
+    );
+    let coverage = 0;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 0) coverage++;
+    return {
+      png: canvas.toDataURL("image/png"),
+      coverage,
+      width: canvas.width,
+      height: canvas.height,
+      error: gl.getError(),
+    };
+  };
+  window.draw(0, 0);
+  window.ready = true;
+</script>

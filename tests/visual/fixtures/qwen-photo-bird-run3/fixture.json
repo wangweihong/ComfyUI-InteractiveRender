@@ -1,0 +1,46 @@
+{
+  "id": "qwen-photo-bird-run3",
+  "category": "photographic bird, not a human portrait",
+  "width": 1280,
+  "height": 1706,
+  "outputWidth": 1280,
+  "outputHeight": 1706,
+  "assets": {
+    "subject": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/01_主体_00003_.png",
+      "sha256": "1ec8a7be7c1be863cdc3def586f876f34aa8124e32f9092df4761ce615cc2fda"
+    },
+    "background": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/03_背景_00003_.png",
+      "sha256": "364316425ec58b70bf36997b983c61cf8f416a4714aea8078dcac748e47815c9"
+    },
+    "text": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/04_文字_00002_.png",
+      "sha256": "8242b2dfec7184dd223daac1dfc3372aeca0b77f8599062edb7c045f70566a0f"
+    },
+    "frame": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/05_边框_00002_.png",
+      "sha256": "84c6d4ce47ffbc19e92974e851858c5722bbe8ed088af75b6aa88badddc96672"
+    },
+    "back": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/02_背面_00003_.png",
+      "sha256": "9a2142d855bc2d83ac21e7397086de12862dddd129132d4914aea84b9f8126c9"
+    },
+    "structure": {
+      "sha256": "9e752dad834e1e82cefb002569b2067c02163b0d90407b4b05479131561542cf",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "cardMask": {
+      "sha256": "6c3e028183ac0dcfd9cbedc7a1bff390dc5e8cbf911ab9f50b5c06c27cdb4151",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "backMask": {
+      "sha256": "6c3e028183ac0dcfd9cbedc7a1bff390dc5e8cbf911ab9f50b5c06c27cdb4151",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "ui": {
+      "sha256": "fcd023ef5e4b2dce6d089708d6dafa662a02905203bccefd9a773d740c8bef95",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    }
+  }
+}

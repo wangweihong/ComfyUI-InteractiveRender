@@ -1,0 +1,46 @@
+{
+  "id": "qwen-anime-card",
+  "category": "anime illustration, 832x1232 (below final acceptance resolution)",
+  "width": 832,
+  "height": 1232,
+  "outputWidth": 1280,
+  "outputHeight": 1895,
+  "assets": {
+    "subject": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/01_主体_00014_.png",
+      "sha256": "9fb42b85cd053b0abb7f1e28413a7549f1f83831564da5051a5dc8c7ff12318e"
+    },
+    "background": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/背景/background_00004_.png",
+      "sha256": "1867b573c3646aa2834b0d5379eac369682c79591fb1aad27c5c6a9c6e73e5c9"
+    },
+    "text": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/文字/text_00004_.png",
+      "sha256": "f02a310cae8accdf2fb2a58657839d5ba4a1b19f5e3dac716f55eabc84964a0d"
+    },
+    "frame": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/边框/side_00004_.png",
+      "sha256": "53d3f1f7258983df1b8c00af8c3c2949c8087f99a7e85f36b249cf133b2c28a0"
+    },
+    "back": {
+      "source": "/media/wwhvw/备份/comfyui/output/images/qwen-image-2.1/flashcard/背面/back_00004_.png",
+      "sha256": "ff1c85194e446741dc958d93ca7e1724667344383fc2ccf340562bac89964fcb"
+    },
+    "structure": {
+      "sha256": "409e3f7e4b06163a8761af43d7bae5f28fe0609cba230a4f4c060efeff30db4d",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "cardMask": {
+      "sha256": "9139ad185b86f0dd03603ebbc953957f0caee77b103f9f4af3857a152081051f",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "backMask": {
+      "sha256": "b7ecab930b98af0ea3061e2a9a2c4a4f91e2a0995be849f9c73b7181fb8f6665",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    },
+    "ui": {
+      "sha256": "9ac04e11d93bf9dd8595c9c11a568543a5ae3b32faffe69ba9ee92d6390753bc",
+      "derived": "frozen local engine (structure/aperture); text overlaid by frame (ui)"
+    }
+  }
+}
