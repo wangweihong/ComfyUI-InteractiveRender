@@ -1,0 +1,112 @@
+import numpy as np
+import pytest
+from PIL import Image
+from interactive_render.scene.assets import image_assets
+from interactive_render.nodes.layer import IRImageLayer, IRMergeLayers
+from interactive_render.nodes.effects import IRLayerParallax
+from interactive_render.nodes.scene import IRCreateScene
+from interactive_render.exporters.html import html_document
+from interactive_render.exporters.package import export_package
+import zipfile, json
+
+
+@pytest.fixture(autouse=True)
+def output(tmp_path, monkeypatch):
+    monkeypatch.setenv("IR_OUTPUT_DIR", str(tmp_path))
+
+
+@pytest.mark.parametrize(
+    "mode,mask,expected", [("alpha", 0.25, 64), ("inverted_alpha", 0.25, 191)]
+)
+def test_alpha(mode, mask, expected):
+    _, p = image_assets(np.ones((1, 4, 5, 3)), np.full((1, 4, 5), mask), mode)[0]
+    assert Image.open(p).getpixel((0, 0))[3] == expected
+
+
+def test_default_mask():
+    _, p = image_assets(np.ones((1, 4, 5, 3)), np.zeros((1, 64, 64)))[0]
+    assert Image.open(p).getpixel((0, 0))[3] == 255
+    with pytest.raises(ValueError):
+        image_assets(np.ones((1, 4, 5, 3)), np.zeros((1, 64, 64)), "alpha")
+
+
+def test_batch_and_size():
+    with pytest.raises(ValueError):
+        image_assets(np.ones((2, 4, 5, 3)))
+    with pytest.raises(ValueError):
+        image_assets(np.ones((1, 4, 5, 3)), np.ones((1, 4, 4)))
+
+
+def test_immutable_and_exports(tmp_path):
+    layer = IRImageLayer().run(np.ones((1, 4, 5, 3)), "plain")[0]
+    a = IRLayerParallax().run(layer, 0.1)[0]
+    b = IRLayerParallax().run(layer, -0.2)[0]
+    assert (
+        "behaviors" not in layer.layer and a.layer["behaviors"] != b.layer["behaviors"]
+    )
+    scene = IRCreateScene().run(
+        IRMergeLayers().run(a)[0], "</script><script>alert(1)</script>", 5, 4
+    )[0]
+    doc = html_document(scene)
+    assert "\\u003c/script" in doc and "<title>&lt;/script&gt;" in doc
+    path = tmp_path / "a.zip"
+    export_package(scene, path)
+    with zipfile.ZipFile(path) as z:
+        assert set(z.namelist()) == {"manifest.json", layer.layer["source"]["path"]}
+        assert json.loads(z.read("manifest.json")) == scene.manifest
+    scene.assets.clear()
+    with pytest.raises(ValueError, match="Missing asset"):
+        html_document(scene)
+
+
+def test_effect_branch_masks_and_bloom():
+    from interactive_render.nodes.effects import (
+        IRLayerHolographic,
+        IRLayerContourGlow,
+        IRSceneBloom,
+    )
+
+    layer = IRImageLayer().run(np.ones((1, 4, 5, 3)), "plain")[0]
+    holo = IRLayerHolographic().run(layer, 1, mask=np.ones((1, 4, 5)))[0]
+    glow = IRLayerContourGlow().run(layer, 0.5, mask=np.ones((1, 4, 5)))[0]
+    assert (
+        "effects" not in layer.layer
+        and holo.layer["effects"][0]["type"] == "holographic"
+    )
+    assert glow.layer["material"].get("emissionMask")
+    scene = IRCreateScene().run(IRMergeLayers().run(glow)[0], "glow", 5, 4)[0]
+    bloom = IRSceneBloom().run(scene, 0.4)[0]
+    assert (
+        "postEffects" not in scene.manifest
+        and bloom.manifest["postEffects"][0]["intensity"] == 0.4
+    )
+    with pytest.raises(ValueError):
+        IRLayerHolographic().run(layer, 1, mask=np.ones((1, 5, 4)))
+
+
+def test_sequence_drivers_auxiliary_and_export():
+    from interactive_render.nodes.sequence import (
+        IRSequenceLayer,
+        IRLayerAnimation,
+        IRLayerLenticular,
+        IRSequenceMaterialMasks,
+    )
+    from interactive_render.scene.validator import validate_scene
+
+    images = np.stack([np.full((4, 5, 3), i / 3) for i in range(3)])
+    layer = IRSequenceLayer().run(images)[0]
+    assert len(layer.layer["source"]["frames"]) == 3
+    a = IRLayerAnimation().run(layer, 2)[0]
+    b = IRLayerLenticular().run(layer)[0]
+    assert "behaviors" not in layer.layer
+    with pytest.raises(ValueError):
+        IRLayerLenticular().run(a)
+    with pytest.raises(ValueError):
+        IRLayerAnimation().run(b)
+    mask = IRSequenceMaterialMasks().run(a, np.ones((3, 4, 5)), "emissionFrames")[0]
+    assert len(mask.layer["material"]["emissionFrames"]) == 3
+    scene = IRCreateScene().run(IRMergeLayers().run(mask)[0], "seq", 5, 4)[0]
+    validate_scene(scene.manifest)
+    assert "manifest" in html_document(scene)
+    with pytest.raises(ValueError):
+        IRSequenceMaterialMasks().run(a, np.ones((2, 4, 5)), "emissionFrames")

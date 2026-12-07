@@ -1,0 +1,24 @@
+{
+  "name": "interactive-render",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/interactive-render.js",
+  "module": "./dist/interactive-render.js",
+  "types": "./dist/types/sdk/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ../scripts/build.mjs --sdk-only",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "license": "MIT",
+  "description": "Portable layered WebGL2 scene rendering, independent of ComfyUI",
+  "exports": {
+    ".": {
+      "types": "./dist/types/sdk/src/index.d.ts",
+      "import": "./dist/interactive-render.js"
+    },
+    "./global": "./dist/interactive-render.global.js"
+  }
+}

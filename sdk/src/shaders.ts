@@ -1,0 +1,40 @@
+// Optical spectrum/band and separable Gaussian blur adapted from Holo Card.
+// Copyright (c) 2026 Holo Card contributors, MIT: third_party/holo-card-LICENSE.
+export const vertex = `#version 300 es
+out vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}`;
+export const layerFragment = `#version 300 es
+precision highp float;in vec2 uv;out vec4 color;
+uniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;
+vec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}
+vec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}
+vec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}
+float sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}
+vec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}
+void main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1))))src=vec4(0);
+ if(src.a>0.&&(holographic>0.||contour>0.)){
+  float phase=q.x*.62+q.y*.36+view.x*1.9+view.y*.8;
+  vec3 spectrum=rainbow(phase*2.2);
+  float band=pow(max(0.,1.-abs(fract(phase+.16)-.5)*2.),3.);
+  if(holographic>0.){
+   float coverage=1.;
+   if(hasHoloMask>.5){vec4 hm=texture(holoMask,q);if(fm>0.)hm=mix(hm,texture(nextHoloMask,q),fm);coverage=hm.r*hm.a;}
+   vec3 straight=src.rgb/max(src.a,.000001);
+   straight=mix(straight,straight*(.64+spectrum*.7)+spectrum*.07,clamp(band*.48*holographic*coverage,0.,1.));
+   src.rgb=straight*src.a;
+  }
+  if(contour>0.){
+   float line;
+   if(hasEmissionMask>.5){vec4 em=texture(emissionMask,q);if(fm>0.)em=mix(em,texture(nextEmissionMask,q),fm);line=em.r*em.a;}
+   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}
+   src.rgb+=(spectrum*.85+vec3(.15))*line*src.a*contour*8.*smoothstep(.025,.42,band);
+  }
+ }
+ src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;
+ color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));}`;
+export const outputFragment = `#version 300 es
+precision highp float;in vec2 uv;out vec4 color;uniform sampler2D image,bloom;uniform float bloomIntensity;
+vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}
+void main(){vec4 c=texture(image,uv);vec3 glow=bloomIntensity>0.?texture(bloom,uv).rgb*bloomIntensity:vec3(0);float a=clamp(c.a+max(max(glow.r,glow.g),glow.b),0.,1.);color=vec4(srgb(clamp((c.rgb+glow)/max(a,.000001),0.,1.))*a,a);}`;
+export const blurFragment = `#version 300 es
+precision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;
+void main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}`;

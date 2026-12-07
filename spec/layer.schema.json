@@ -1,0 +1,301 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 80
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "image"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+              "maxLength": 240
+            }
+          },
+          "required": [
+            "type",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "sequence"
+            },
+            "frames": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+                "maxLength": 240
+              },
+              "minItems": 1,
+              "maxItems": 256
+            }
+          },
+          "required": [
+            "type",
+            "frames"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "transform": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000.0,
+            "maximum": 1000000.0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "anchor": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 100
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -36000,
+          "maximum": 36000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "opacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "blendMode": {
+      "enum": [
+        "normal",
+        "add",
+        "multiply",
+        "screen"
+      ]
+    },
+    "behaviors": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "parallax"
+              },
+              "strength": {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "type",
+              "strength"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "lenticular"
+              },
+              "axis": {
+                "enum": [
+                  "yaw",
+                  "pitch"
+                ]
+              },
+              "angleRange": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "transition": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "flip",
+                      "crossfade",
+                      "stripe"
+                    ]
+                  },
+                  "widthDegrees": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 180
+                  },
+                  "lensDensity": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 1000
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "type",
+              "axis",
+              "angleRange",
+              "transition"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "animation"
+              },
+              "fps": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 120
+              },
+              "loop": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "fps"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "holographicMask": {
+          "type": "string",
+          "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+          "maxLength": 240
+        },
+        "emissionMask": {
+          "type": "string",
+          "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+          "maxLength": 240
+        },
+        "emissionFrames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+            "maxLength": 240
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "holographicFrames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+            "maxLength": 240
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "effects": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "holographic"
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "type",
+              "intensity"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "contourGlow"
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "type",
+              "intensity"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "source"
+  ],
+  "additionalProperties": false
+}

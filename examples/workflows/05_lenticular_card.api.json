@@ -1,0 +1,259 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/sequence/costume-0.png"
+    },
+    "_meta": {
+      "title": "Load Image - 第1帧（共用序列）",
+      "ir_pos": [
+        0,
+        0
+      ]
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/sequence/costume-1.png"
+    },
+    "_meta": {
+      "title": "Load Image - 第2帧（共用序列）",
+      "ir_pos": [
+        0,
+        320
+      ]
+    }
+  },
+  "3": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "1",
+        0
+      ],
+      "image2": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Image Batch - 按序组合帧",
+      "ir_pos": [
+        340,
+        320
+      ]
+    }
+  },
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/sequence/costume-2.png"
+    },
+    "_meta": {
+      "title": "Load Image - 第3帧（共用序列）",
+      "ir_pos": [
+        0,
+        640
+      ]
+    }
+  },
+  "5": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "3",
+        0
+      ],
+      "image2": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Image Batch - 按序组合帧",
+      "ir_pos": [
+        340,
+        640
+      ]
+    }
+  },
+  "6": {
+    "class_type": "IRSequenceLayer",
+    "inputs": {
+      "images": [
+        "5",
+        0
+      ],
+      "layer_id": "moving_plate",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Sequence Layer - 同一批素材的统一来源",
+      "ir_pos": [
+        680,
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "6",
+        0
+      ],
+      "strength": 0.06
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 图层视差",
+      "ir_pos": [
+        1000,
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "IRLayerLenticular",
+    "inputs": {
+      "layer": [
+        "7",
+        0
+      ],
+      "axis": "yaw",
+      "min_angle": -30,
+      "max_angle": 30,
+      "transition": "flip",
+      "width_degrees": 6,
+      "lens_density": 120
+    },
+    "_meta": {
+      "title": "IR Layer Lenticular - 角度驱动统一序列",
+      "ir_pos": [
+        1320,
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 有序合成",
+      "ir_pos": [
+        1800,
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "IRCreateScene",
+    "inputs": {
+      "layers": [
+        "9",
+        0
+      ],
+      "name": "Three costumes",
+      "width": 320,
+      "height": 480,
+      "background": "#00000000"
+    },
+    "_meta": {
+      "title": "IR Create Scene - 画布与场景",
+      "ir_pos": [
+        2140,
+        420
+      ]
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/back.png"
+    },
+    "_meta": {
+      "title": "Load Image - 原创背面",
+      "ir_pos": [
+        0,
+        420
+      ]
+    }
+  },
+  "12": {
+    "class_type": "IRCardPresentation",
+    "inputs": {
+      "scene": [
+        "10",
+        0
+      ],
+      "corner_radius": 16,
+      "max_rotation": 30,
+      "back": [
+        "11",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Card Presentation - 圆角倾斜与翻面",
+      "ir_pos": [
+        2820,
+        420
+      ]
+    }
+  },
+  "13": {
+    "class_type": "IRPreviewScene",
+    "inputs": {
+      "scene": [
+        "12",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Preview Scene - 实时交互预览",
+      "ir_pos": [
+        3200,
+        100
+      ]
+    }
+  },
+  "14": {
+    "class_type": "IRExportHTML",
+    "inputs": {
+      "scene": [
+        "12",
+        0
+      ],
+      "filename": "05_lenticular_card"
+    },
+    "_meta": {
+      "title": "IR Export HTML - 离线 HTML",
+      "ir_pos": [
+        3200,
+        600
+      ]
+    }
+  },
+  "15": {
+    "class_type": "IRExportPackage",
+    "inputs": {
+      "scene": [
+        "12",
+        0
+      ],
+      "filename": "05_lenticular_card"
+    },
+    "_meta": {
+      "title": "IR Export Package - 可移植 ZIP",
+      "ir_pos": [
+        3200,
+        1100
+      ]
+    }
+  }
+}

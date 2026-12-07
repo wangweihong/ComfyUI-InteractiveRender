@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "name": "Portrait animated scene",
+  "canvas": {
+    "width": 320,
+    "height": 480
+  },
+  "layers": [
+    {
+      "id": "moving_plate",
+      "source": {
+        "type": "sequence",
+        "frames": [
+          "assets/sequence/frame-00.png",
+          "assets/sequence/frame-01.png",
+          "assets/sequence/frame-02.png",
+          "assets/sequence/frame-03.png",
+          "assets/sequence/frame-04.png",
+          "assets/sequence/frame-05.png",
+          "assets/sequence/frame-06.png",
+          "assets/sequence/frame-07.png",
+          "assets/sequence/frame-08.png",
+          "assets/sequence/frame-09.png",
+          "assets/sequence/frame-10.png",
+          "assets/sequence/frame-11.png",
+          "assets/sequence/frame-12.png",
+          "assets/sequence/frame-13.png",
+          "assets/sequence/frame-14.png",
+          "assets/sequence/frame-15.png"
+        ]
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.06
+        },
+        {
+          "type": "animation",
+          "fps": 12,
+          "loop": true
+        }
+      ]
+    }
+  ]
+}

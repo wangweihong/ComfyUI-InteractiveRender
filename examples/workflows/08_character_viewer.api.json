@@ -1,0 +1,391 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/layer-0.png"
+    },
+    "_meta": {
+      "title": "Load Image - 原创测试素材",
+      "ir_pos": [
+        0,
+        0
+      ]
+    }
+  },
+  "2": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "mask": [
+        "1",
+        1
+      ],
+      "layer_id": "optical_plane_0",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - 独立图层",
+      "ir_pos": [
+        340,
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "2",
+        0
+      ],
+      "strength": -0.12
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 图层视差",
+      "ir_pos": [
+        680,
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "IRLayerHolographic",
+    "inputs": {
+      "layer": [
+        "3",
+        0
+      ],
+      "intensity": 0.2,
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Layer Holographic - 镭射材质",
+      "ir_pos": [
+        1000,
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 有序合成",
+      "ir_pos": [
+        1800,
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/layer-2.png"
+    },
+    "_meta": {
+      "title": "Load Image - 原创测试素材",
+      "ir_pos": [
+        0,
+        420
+      ]
+    }
+  },
+  "7": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "mask": [
+        "6",
+        1
+      ],
+      "layer_id": "optical_plane_2",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - 独立图层",
+      "ir_pos": [
+        340,
+        420
+      ]
+    }
+  },
+  "8": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "7",
+        0
+      ],
+      "strength": 0.05
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 图层视差",
+      "ir_pos": [
+        680,
+        420
+      ]
+    }
+  },
+  "9": {
+    "class_type": "IRLayerHolographic",
+    "inputs": {
+      "layer": [
+        "8",
+        0
+      ],
+      "intensity": 0.4,
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Layer Holographic - 镭射材质",
+      "ir_pos": [
+        1000,
+        420
+      ]
+    }
+  },
+  "10": {
+    "class_type": "IRLayerContourGlow",
+    "inputs": {
+      "layer": [
+        "9",
+        0
+      ],
+      "intensity": 0.5,
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Layer Contour Glow - 独立轮廓发光",
+      "ir_pos": [
+        1320,
+        420
+      ]
+    }
+  },
+  "11": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "10",
+        0
+      ],
+      "layers": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 有序合成",
+      "ir_pos": [
+        1800,
+        420
+      ]
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/weapon.png"
+    },
+    "_meta": {
+      "title": "Load Image - 原创测试素材",
+      "ir_pos": [
+        0,
+        840
+      ]
+    }
+  },
+  "13": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "12",
+        0
+      ],
+      "mask": [
+        "12",
+        1
+      ],
+      "layer_id": "optical_plane_3",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - 独立图层",
+      "ir_pos": [
+        340,
+        840
+      ]
+    }
+  },
+  "14": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "13",
+        0
+      ],
+      "strength": 0.1
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 图层视差",
+      "ir_pos": [
+        680,
+        840
+      ]
+    }
+  },
+  "15": {
+    "class_type": "IRLayerHolographic",
+    "inputs": {
+      "layer": [
+        "14",
+        0
+      ],
+      "intensity": 0.8,
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Layer Holographic - 镭射材质",
+      "ir_pos": [
+        1000,
+        840
+      ]
+    }
+  },
+  "16": {
+    "class_type": "IRLayerContourGlow",
+    "inputs": {
+      "layer": [
+        "15",
+        0
+      ],
+      "intensity": 0.5,
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Layer Contour Glow - 独立轮廓发光",
+      "ir_pos": [
+        1320,
+        840
+      ]
+    }
+  },
+  "17": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "16",
+        0
+      ],
+      "layers": [
+        "11",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 有序合成",
+      "ir_pos": [
+        1800,
+        840
+      ]
+    }
+  },
+  "18": {
+    "class_type": "IRCreateScene",
+    "inputs": {
+      "layers": [
+        "17",
+        0
+      ],
+      "name": "Character without card",
+      "width": 320,
+      "height": 480,
+      "background": "#00000000"
+    },
+    "_meta": {
+      "title": "IR Create Scene - 画布与场景",
+      "ir_pos": [
+        2140,
+        420
+      ]
+    }
+  },
+  "19": {
+    "class_type": "IRSceneBloom",
+    "inputs": {
+      "scene": [
+        "18",
+        0
+      ],
+      "intensity": 0.4
+    },
+    "_meta": {
+      "title": "IR Scene Bloom - 全局一次后处理",
+      "ir_pos": [
+        2480,
+        420
+      ]
+    }
+  },
+  "20": {
+    "class_type": "IRPreviewScene",
+    "inputs": {
+      "scene": [
+        "19",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Preview Scene - 实时交互预览",
+      "ir_pos": [
+        3200,
+        100
+      ]
+    }
+  },
+  "21": {
+    "class_type": "IRExportHTML",
+    "inputs": {
+      "scene": [
+        "19",
+        0
+      ],
+      "filename": "08_character_viewer"
+    },
+    "_meta": {
+      "title": "IR Export HTML - 离线 HTML",
+      "ir_pos": [
+        3200,
+        600
+      ]
+    }
+  },
+  "22": {
+    "class_type": "IRExportPackage",
+    "inputs": {
+      "scene": [
+        "19",
+        0
+      ],
+      "filename": "08_character_viewer"
+    },
+    "_meta": {
+      "title": "IR Export Package - 可移植 ZIP",
+      "ir_pos": [
+        3200,
+        1100
+      ]
+    }
+  }
+}

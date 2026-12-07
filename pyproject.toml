@@ -1,0 +1,10 @@
+[project]
+name = "comfyui-interactive-render"
+version = "0.1.0"
+description = "Portable layered interactive scenes for ComfyUI and the web"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10", "numpy>=1.26", "jsonschema>=4.20"]
+license = {text = "MIT"}
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests/unit", "tests/integration"]

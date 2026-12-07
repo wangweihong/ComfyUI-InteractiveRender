@@ -1,0 +1,1672 @@
+{
+  "id": "b2580778-1004-4d56-8070-5c3bce52b2dc",
+  "revision": 0,
+  "last_node_id": 23,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Load Image - 原创测试素材",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "interactive-render/layer-0.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "interactive-render/layer-0.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "IRImageLayer",
+      "pos": [
+        340,
+        0
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 2
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "IR Image Layer - 独立图层",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "optical_plane_0",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "optical_plane_0",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 3,
+      "type": "IRLayerParallax",
+      "pos": [
+        680,
+        0
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 3
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "IR Layer Parallax - 图层视差",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerParallax"
+      },
+      "widgets_values": [
+        -0.12
+      ],
+      "widgets_values_named": {
+        "strength": -0.12
+      }
+    },
+    {
+      "id": 4,
+      "type": "IRLayerHolographic",
+      "pos": [
+        1000,
+        0
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 4
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "intensity",
+          "name": "intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "IR Layer Holographic - 镭射材质",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerHolographic"
+      },
+      "widgets_values": [
+        0.2,
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "intensity": 0.2,
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 5,
+      "type": "IRMergeLayers",
+      "pos": [
+        1800,
+        0
+      ],
+      "size": [
+        165,
+        66
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 5
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": null
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 有序合成",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        420
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Load Image - 原创测试素材",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "interactive-render/layer-2.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "interactive-render/layer-2.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 7,
+      "type": "IRImageLayer",
+      "pos": [
+        340,
+        420
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 7
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "IR Image Layer - 独立图层",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "optical_plane_2",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "optical_plane_2",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 8,
+      "type": "IRLayerParallax",
+      "pos": [
+        680,
+        420
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 8
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "IR Layer Parallax - 图层视差",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerParallax"
+      },
+      "widgets_values": [
+        0.05
+      ],
+      "widgets_values_named": {
+        "strength": 0.05
+      }
+    },
+    {
+      "id": 9,
+      "type": "IRLayerHolographic",
+      "pos": [
+        1000,
+        420
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 9
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "intensity",
+          "name": "intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "IR Layer Holographic - 镭射材质",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerHolographic"
+      },
+      "widgets_values": [
+        0.4,
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "intensity": 0.4,
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 10,
+      "type": "IRLayerContourGlow",
+      "pos": [
+        1320,
+        420
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 10
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "intensity",
+          "name": "intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "IR Layer Contour Glow - 独立轮廓发光",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerContourGlow"
+      },
+      "widgets_values": [
+        0.5,
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "intensity": 0.5,
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 11,
+      "type": "IRMergeLayers",
+      "pos": [
+        1800,
+        420
+      ],
+      "size": [
+        165,
+        66
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 11
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": 12
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 有序合成",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 12,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        840
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Load Image - 原创测试素材",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "interactive-render/weapon.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "interactive-render/weapon.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 13,
+      "type": "IRImageLayer",
+      "pos": [
+        340,
+        840
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 14
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "IR Image Layer - 独立图层",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "optical_plane_3",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "optical_plane_3",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 14,
+      "type": "IRLayerParallax",
+      "pos": [
+        680,
+        840
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 15
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "IR Layer Parallax - 图层视差",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerParallax"
+      },
+      "widgets_values": [
+        0.1
+      ],
+      "widgets_values_named": {
+        "strength": 0.1
+      }
+    },
+    {
+      "id": 15,
+      "type": "IRLayerHolographic",
+      "pos": [
+        1000,
+        840
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 16
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "intensity",
+          "name": "intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "IR Layer Holographic - 镭射材质",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerHolographic"
+      },
+      "widgets_values": [
+        0.8,
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "intensity": 0.8,
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 16,
+      "type": "IRLayerContourGlow",
+      "pos": [
+        1320,
+        840
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 17
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "intensity",
+          "name": "intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "IR Layer Contour Glow - 独立轮廓发光",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerContourGlow"
+      },
+      "widgets_values": [
+        0.5,
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "intensity": 0.5,
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 17,
+      "type": "IRMergeLayers",
+      "pos": [
+        1800,
+        840
+      ],
+      "size": [
+        165,
+        66
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 18
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": 19
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 有序合成",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 18,
+      "type": "IRCreateScene",
+      "pos": [
+        2140,
+        420
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "type": "IR_LAYERS",
+          "link": 20
+        },
+        {
+          "localized_name": "name",
+          "name": "name",
+          "type": "STRING",
+          "widget": {
+            "name": "name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "type": "STRING",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_SCENE",
+          "name": "IR_SCENE",
+          "type": "IR_SCENE",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "IR Create Scene - 画布与场景",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRCreateScene"
+      },
+      "widgets_values": [
+        "Character without card",
+        320,
+        480,
+        "#00000000"
+      ],
+      "widgets_values_named": {
+        "name": "Character without card",
+        "width": 320,
+        "height": 480,
+        "background": "#00000000"
+      }
+    },
+    {
+      "id": 19,
+      "type": "IRSceneBloom",
+      "pos": [
+        2480,
+        420
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 21
+        },
+        {
+          "localized_name": "intensity",
+          "name": "intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "intensity"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_SCENE",
+          "name": "IR_SCENE",
+          "type": "IR_SCENE",
+          "links": [
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "title": "IR Scene Bloom - 全局一次后处理",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRSceneBloom"
+      },
+      "widgets_values": [
+        0.4
+      ],
+      "widgets_values_named": {
+        "intensity": 0.4
+      }
+    },
+    {
+      "id": 20,
+      "type": "IRPreviewScene",
+      "pos": [
+        3200,
+        100
+      ],
+      "size": [
+        360,
+        400
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 22
+        }
+      ],
+      "outputs": [],
+      "title": "IR Preview Scene - 实时交互预览",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRPreviewScene"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "ir_preview": ""
+      }
+    },
+    {
+      "id": 21,
+      "type": "IRExportHTML",
+      "pos": [
+        3200,
+        600
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 23
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "IR Export HTML - 离线 HTML",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRExportHTML"
+      },
+      "widgets_values": [
+        "08_character_viewer"
+      ],
+      "widgets_values_named": {
+        "filename": "08_character_viewer"
+      }
+    },
+    {
+      "id": 22,
+      "type": "IRExportPackage",
+      "pos": [
+        3200,
+        1100
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 24
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "IR Export Package - 可移植 ZIP",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRExportPackage"
+      },
+      "widgets_values": [
+        "08_character_viewer"
+      ],
+      "widgets_values_named": {
+        "filename": "08_character_viewer"
+      }
+    },
+    {
+      "id": 23,
+      "type": "Note",
+      "pos": [
+        0,
+        -240
+      ],
+      "size": [
+        600,
+        220
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note - 工作流来源与使用说明",
+      "properties": {},
+      "widgets_values": [
+        "技术来源：https://github.com/LerSent001/holo-card\n参考 commit：9d2b79997c2cb97453777ea6225b369e747cb1ce\nhttps://docs.comfy.org/custom-nodes/backend/images_and_masks\nhttps://docs.comfy.org/custom-nodes/backend/more_on_inputs\nhttps://docs.comfy.org/custom-nodes/js/javascript_overview\nhttps://github.com/Comfy-Org/ComfyUI_frontend/blob/main/src/scripts/domWidget.ts\n场景 SDK 独立于 ComfyUI。测试素材由本项目绘制，无需模型。\n输入在最左侧；导出到 output/interactive-render/exports。"
+      ],
+      "widgets_values_named": {
+        "text": "技术来源：https://github.com/LerSent001/holo-card\n场景 SDK 独立于 ComfyUI；测试素材由本项目绘制，无需模型。\n输入位于最左侧；导出到 output/interactive-render/exports。\nhttps://docs.comfy.org/custom-nodes/backend/images_and_masks"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      1,
+      1,
+      2,
+      1,
+      "MASK"
+    ],
+    [
+      3,
+      2,
+      0,
+      3,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      6,
+      1,
+      7,
+      1,
+      "MASK"
+    ],
+    [
+      8,
+      7,
+      0,
+      8,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      9,
+      8,
+      0,
+      9,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      10,
+      9,
+      0,
+      10,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      11,
+      10,
+      0,
+      11,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      12,
+      5,
+      0,
+      11,
+      1,
+      "IR_LAYERS"
+    ],
+    [
+      13,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      12,
+      1,
+      13,
+      1,
+      "MASK"
+    ],
+    [
+      15,
+      13,
+      0,
+      14,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      16,
+      14,
+      0,
+      15,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      17,
+      15,
+      0,
+      16,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      18,
+      16,
+      0,
+      17,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      19,
+      11,
+      0,
+      17,
+      1,
+      "IR_LAYERS"
+    ],
+    [
+      20,
+      17,
+      0,
+      18,
+      0,
+      "IR_LAYERS"
+    ],
+    [
+      21,
+      18,
+      0,
+      19,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      22,
+      19,
+      0,
+      20,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      23,
+      19,
+      0,
+      21,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      24,
+      19,
+      0,
+      22,
+      0,
+      "IR_SCENE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.4,
+      "offset": [
+        100,
+        260
+      ]
+    }
+  },
+  "version": 0.4
+}

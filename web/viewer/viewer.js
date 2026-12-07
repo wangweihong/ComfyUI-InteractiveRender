@@ -1,0 +1,3158 @@
+/*!
+Interactive Render, MIT.
+Copyright (c) 2026 Interactive Render contributors.
+Adapted algorithms: Holo Card
+MIT License
+
+Copyright (c) 2026 Holo Card contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/*! fflate, MIT.
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.*/
+// node_modules/fflate/esm/browser.js
+var e = Uint8Array, t = Uint16Array, n = Int32Array, r = new e([
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	1,
+	1,
+	1,
+	1,
+	2,
+	2,
+	2,
+	2,
+	3,
+	3,
+	3,
+	3,
+	4,
+	4,
+	4,
+	4,
+	5,
+	5,
+	5,
+	5,
+	0,
+	0,
+	0,
+	0
+]), i = new e([
+	0,
+	0,
+	0,
+	0,
+	1,
+	1,
+	2,
+	2,
+	3,
+	3,
+	4,
+	4,
+	5,
+	5,
+	6,
+	6,
+	7,
+	7,
+	8,
+	8,
+	9,
+	9,
+	10,
+	10,
+	11,
+	11,
+	12,
+	12,
+	13,
+	13,
+	0,
+	0
+]), a = new e([
+	16,
+	17,
+	18,
+	0,
+	8,
+	7,
+	9,
+	6,
+	10,
+	5,
+	11,
+	4,
+	12,
+	3,
+	13,
+	2,
+	14,
+	1,
+	15
+]), o = function(e, r) {
+	for (var i = new t(31), a = 0; a < 31; ++a) i[a] = r += 1 << e[a - 1];
+	for (var o = new n(i[30]), a = 1; a < 30; ++a) for (var s = i[a]; s < i[a + 1]; ++s) o[s] = s - i[a] << 5 | a;
+	return {
+		b: i,
+		r: o
+	};
+}, s = o(r, 2), c = s.b, l = s.r;
+c[28] = 258, l[258] = 28;
+var u = o(i, 0), d = u.b;
+u.r;
+for (var f = new t(32768), p = 0; p < 32768; ++p) {
+	var m = (p & 43690) >> 1 | (p & 21845) << 1;
+	m = (m & 52428) >> 2 | (m & 13107) << 2, m = (m & 61680) >> 4 | (m & 3855) << 4, f[p] = ((m & 65280) >> 8 | (m & 255) << 8) >> 1;
+}
+for (var h = (function(e, n, r) {
+	for (var i = e.length, a = 0, o = new t(n); a < i; ++a) e[a] && ++o[e[a] - 1];
+	var s = new t(n);
+	for (a = 1; a < n; ++a) s[a] = s[a - 1] + o[a - 1] << 1;
+	var c;
+	if (r) {
+		c = new t(1 << n);
+		var l = 15 - n;
+		for (a = 0; a < i; ++a) if (e[a]) for (var u = a << 4 | e[a], d = n - e[a], p = s[e[a] - 1]++ << d, m = p | (1 << d) - 1; p <= m; ++p) c[f[p] >> l] = u;
+	} else for (c = new t(i), a = 0; a < i; ++a) e[a] && (c[a] = f[s[e[a] - 1]++] >> 15 - e[a]);
+	return c;
+}), g = new e(288), p = 0; p < 144; ++p) g[p] = 8;
+for (var p = 144; p < 256; ++p) g[p] = 9;
+for (var p = 256; p < 280; ++p) g[p] = 7;
+for (var p = 280; p < 288; ++p) g[p] = 8;
+for (var _ = new e(32), p = 0; p < 32; ++p) _[p] = 5;
+var v = /*#__PURE__*/ h(g, 9, 1), y = /*#__PURE__*/ h(_, 5, 1), b = function(e) {
+	for (var t = e[0], n = 1; n < e.length; ++n) e[n] > t && (t = e[n]);
+	return t;
+}, x = function(e, t, n) {
+	var r = t / 8 | 0;
+	return (e[r] | e[r + 1] << 8) >> (t & 7) & n;
+}, S = function(e, t) {
+	var n = t / 8 | 0;
+	return (e[n] | e[n + 1] << 8 | e[n + 2] << 16) >> (t & 7);
+}, C = function(e) {
+	return (e + 7) / 8 | 0;
+}, w = function(t, n, r) {
+	return (n == null || n < 0) && (n = 0), (r == null || r > t.length) && (r = t.length), new e(t.subarray(n, r));
+}, T = [
+	"unexpected EOF",
+	"invalid block type",
+	"invalid length/literal",
+	"invalid distance",
+	"stream finished",
+	"no stream handler",
+	,
+	"no callback",
+	"invalid UTF-8 data",
+	"extra field too long",
+	"date not in range 1980-2099",
+	"filename too long",
+	"stream finishing",
+	"invalid zip data"
+], E = function(e, t, n) {
+	var r = Error(t || T[e]);
+	if (r.code = e, Error.captureStackTrace && Error.captureStackTrace(r, E), !n) throw r;
+	return r;
+}, D = function(t, n, o, s) {
+	var l = t.length, u = s ? s.length : 0;
+	if (!l || n.f && !n.l) return o || new e(0);
+	var f = !o, p = f || n.i != 2, m = n.i;
+	f && (o = new e(l * 3));
+	var g = function(t) {
+		var n = o.length;
+		if (t > n) {
+			var r = new e(Math.max(n * 2, t));
+			r.set(o), o = r;
+		}
+	}, _ = n.f || 0, T = n.p || 0, D = n.b || 0, O = n.l, k = n.d, A = n.m, j = n.n, M = l * 8;
+	do {
+		if (!O) {
+			_ = x(t, T, 1);
+			var N = x(t, T + 1, 3);
+			if (T += 3, !N) {
+				var P = C(T) + 4, F = t[P - 4] | t[P - 3] << 8, I = P + F;
+				if (I > l) {
+					m && E(0);
+					break;
+				}
+				p && g(D + F), o.set(t.subarray(P, I), D), n.b = D += F, n.p = T = I * 8, n.f = _;
+				continue;
+			}
+			if (N == 1) O = v, k = y, A = 9, j = 5;
+			else if (N == 2) {
+				var L = x(t, T, 31) + 257, R = x(t, T + 10, 15) + 4, z = L + x(t, T + 5, 31) + 1;
+				T += 14;
+				for (var B = new e(z), V = new e(19), H = 0; H < R; ++H) V[a[H]] = x(t, T + H * 3, 7);
+				T += R * 3;
+				for (var U = b(V), ee = (1 << U) - 1, W = h(V, U, 1), H = 0; H < z;) {
+					var G = W[x(t, T, ee)];
+					T += G & 15;
+					var P = G >> 4;
+					if (P < 16) B[H++] = P;
+					else {
+						var K = 0, q = 0;
+						for (P == 16 ? (q = 3 + x(t, T, 3), T += 2, K = B[H - 1]) : P == 17 ? (q = 3 + x(t, T, 7), T += 3) : P == 18 && (q = 11 + x(t, T, 127), T += 7); q--;) B[H++] = K;
+					}
+				}
+				var J = B.subarray(0, L), Y = B.subarray(L);
+				A = b(J), j = b(Y), O = h(J, A, 1), k = h(Y, j, 1);
+			} else E(1);
+			if (T > M) {
+				m && E(0);
+				break;
+			}
+		}
+		p && g(D + 131072);
+		for (var te = (1 << A) - 1, ne = (1 << j) - 1, X = T;; X = T) {
+			var K = O[S(t, T) & te], Z = K >> 4;
+			if (T += K & 15, T > M) {
+				m && E(0);
+				break;
+			}
+			if (K || E(2), Z < 256) o[D++] = Z;
+			else if (Z == 256) {
+				X = T, O = null;
+				break;
+			} else {
+				var Q = Z - 254;
+				if (Z > 264) {
+					var H = Z - 257, $ = r[H];
+					Q = x(t, T, (1 << $) - 1) + c[H], T += $;
+				}
+				var re = k[S(t, T) & ne], ie = re >> 4;
+				re || E(3), T += re & 15;
+				var Y = d[ie];
+				if (ie > 3) {
+					var $ = i[ie];
+					Y += S(t, T) & (1 << $) - 1, T += $;
+				}
+				if (T > M) {
+					m && E(0);
+					break;
+				}
+				p && g(D + 131072);
+				var ae = D + Q;
+				if (D < Y) {
+					var oe = u - Y, se = Math.min(Y, ae);
+					for (oe + D < 0 && E(3); D < se; ++D) o[D] = s[oe + D];
+				}
+				for (; D < ae; ++D) o[D] = o[D - Y];
+			}
+		}
+		n.l = O, n.p = X, n.b = D, n.f = _, O && (_ = 1, n.m = A, n.d = k, n.n = j);
+	} while (!_);
+	return D != o.length && f ? w(o, 0, D) : o.subarray(0, D);
+}, O = /*#__PURE__*/ new e(0), k = function(e, t) {
+	return e[t] | e[t + 1] << 8;
+}, A = function(e, t) {
+	return (e[t] | e[t + 1] << 8 | e[t + 2] << 16 | e[t + 3] << 24) >>> 0;
+}, j = function(e, t) {
+	return A(e, t) + A(e, t + 4) * 4294967296;
+};
+function M(e, t) {
+	return D(e, { i: 2 }, t && t.out, t && t.dictionary);
+}
+var N = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
+try {
+	N.decode(O, { stream: !0 });
+} catch {}
+var P = function(e) {
+	for (var t = "", n = 0;;) {
+		var r = e[n++], i = (r > 127) + (r > 223) + (r > 239);
+		if (n + i > e.length) return {
+			s: t,
+			r: w(e, n - 1)
+		};
+		i ? i == 3 ? (r = ((r & 15) << 18 | (e[n++] & 63) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) - 65536, t += String.fromCharCode(55296 | r >> 10, 56320 | r & 1023)) : i & 1 ? t += String.fromCharCode((r & 31) << 6 | e[n++] & 63) : t += String.fromCharCode((r & 15) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) : t += String.fromCharCode(r);
+	}
+};
+function F(e, t) {
+	if (t) {
+		for (var n = "", r = 0; r < e.length; r += 16384) n += String.fromCharCode.apply(null, e.subarray(r, r + 16384));
+		return n;
+	}
+	if (N) return N.decode(e);
+	var i = P(e), a = i.s, n = i.r;
+	return n.length && E(8), a;
+}
+var I = function(e, t) {
+	return t + 30 + k(e, t + 26) + k(e, t + 28);
+}, L = function(e, t, n) {
+	var r = k(e, t + 28), i = k(e, t + 30), a = F(e.subarray(t + 46, t + 46 + r), !(k(e, t + 8) & 2048)), o = t + 46 + r, s = R(e, o, i, n, A(e, t + 20), A(e, t + 24), A(e, t + 42)), c = s[0], l = s[1], u = s[2];
+	return [
+		k(e, t + 10),
+		c,
+		l,
+		a,
+		o + i + k(e, t + 32),
+		u
+	];
+}, R = function(e, t, n, r, i, a, o) {
+	var s = i == 0xffffffff, c = a == 0xffffffff, l = o == 0xffffffff, u = t + n, d = s + c + l;
+	if (r && d) {
+		for (; t + 4 < u; t += 4 + k(e, t + 2)) if (k(e, t) == 1) return [
+			s ? j(e, t + 4 + 8 * c) : i,
+			c ? j(e, t + 4) : a,
+			l ? j(e, t + 4 + 8 * (c + s)) : o,
+			1
+		];
+		r < 2 && E(13);
+	}
+	return [
+		i,
+		a,
+		o,
+		0
+	];
+};
+function z(t, n) {
+	for (var r = {}, i = t.length - 22; A(t, i) != 0x6054b50; --i) (!i || t.length - i > 65558) && E(13);
+	var a = k(t, i + 8);
+	if (!a) return {};
+	var o = A(t, i + 16), s = A(t, i - 20) == 0x7064b50;
+	if (s) {
+		var c = A(t, i - 12);
+		s = A(t, c) == 0x6064b50, s && (a = A(t, c + 32), o = A(t, c + 48));
+	}
+	for (var l = n && n.filter, u = 0; u < a; ++u) {
+		var d = L(t, o, s), f = d[0], p = d[1], m = d[2], h = d[3], g = d[4], _ = I(t, d[5]);
+		o = g, (!l || l({
+			name: h,
+			size: p,
+			originalSize: m,
+			compression: f
+		})) && (f ? f == 8 ? r[h] = M(t.subarray(_, _ + p), { out: new e(m) }) : E(14, "unknown compression type " + f) : r[h] = w(t, _, _ + p));
+	}
+	return r;
+}
+// sdk/src/generated-validator.js
+var B = G, V = {
+	type: "object",
+	properties: {
+		id: {
+			type: "string",
+			pattern: "^[A-Za-z0-9_-]+$",
+			maxLength: 80
+		},
+		source: { oneOf: [{
+			type: "object",
+			properties: {
+				type: { const: "image" },
+				path: {
+					type: "string",
+					pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+					maxLength: 240
+				}
+			},
+			required: ["type", "path"],
+			additionalProperties: !1
+		}, {
+			type: "object",
+			properties: {
+				type: { const: "sequence" },
+				frames: {
+					type: "array",
+					items: {
+						type: "string",
+						pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+						maxLength: 240
+					},
+					minItems: 1,
+					maxItems: 256
+				}
+			},
+			required: ["type", "frames"],
+			additionalProperties: !1
+		}] },
+		transform: {
+			type: "object",
+			properties: {
+				position: {
+					type: "array",
+					items: {
+						type: "number",
+						minimum: -1e6,
+						maximum: 1e6
+					},
+					minItems: 2,
+					maxItems: 2
+				},
+				anchor: {
+					type: "array",
+					items: {
+						type: "number",
+						minimum: 0,
+						maximum: 1
+					},
+					minItems: 2,
+					maxItems: 2
+				},
+				scale: {
+					type: "array",
+					items: {
+						type: "number",
+						minimum: .001,
+						maximum: 100
+					},
+					minItems: 2,
+					maxItems: 2
+				},
+				rotation: {
+					type: "number",
+					minimum: -36e3,
+					maximum: 36e3
+				}
+			},
+			required: [],
+			additionalProperties: !1
+		},
+		opacity: {
+			type: "number",
+			minimum: 0,
+			maximum: 1
+		},
+		blendMode: { enum: [
+			"normal",
+			"add",
+			"multiply",
+			"screen"
+		] },
+		behaviors: {
+			type: "array",
+			maxItems: 16,
+			items: { oneOf: [
+				{
+					type: "object",
+					properties: {
+						type: { const: "parallax" },
+						strength: {
+							type: "number",
+							minimum: -3,
+							maximum: 3
+						}
+					},
+					required: ["type", "strength"],
+					additionalProperties: !1
+				},
+				{
+					type: "object",
+					properties: {
+						type: { const: "lenticular" },
+						axis: { enum: ["yaw", "pitch"] },
+						angleRange: {
+							type: "array",
+							items: {
+								type: "number",
+								minimum: -180,
+								maximum: 180
+							},
+							minItems: 2,
+							maxItems: 2
+						},
+						transition: {
+							type: "object",
+							properties: {
+								type: { enum: [
+									"flip",
+									"crossfade",
+									"stripe"
+								] },
+								widthDegrees: {
+									type: "number",
+									minimum: .01,
+									maximum: 180
+								},
+								lensDensity: {
+									type: "number",
+									minimum: 1,
+									maximum: 1e3
+								}
+							},
+							required: ["type"],
+							additionalProperties: !1
+						}
+					},
+					required: [
+						"type",
+						"axis",
+						"angleRange",
+						"transition"
+					],
+					additionalProperties: !1
+				},
+				{
+					type: "object",
+					properties: {
+						type: { const: "animation" },
+						fps: {
+							type: "number",
+							minimum: .1,
+							maximum: 120
+						},
+						loop: { type: "boolean" }
+					},
+					required: ["type", "fps"],
+					additionalProperties: !1
+				}
+			] }
+		},
+		material: {
+			type: "object",
+			properties: {
+				holographicMask: {
+					type: "string",
+					pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+					maxLength: 240
+				},
+				emissionMask: {
+					type: "string",
+					pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+					maxLength: 240
+				},
+				emissionFrames: {
+					type: "array",
+					items: {
+						type: "string",
+						pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+						maxLength: 240
+					},
+					minItems: 1,
+					maxItems: 256
+				},
+				holographicFrames: {
+					type: "array",
+					items: {
+						type: "string",
+						pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+						maxLength: 240
+					},
+					minItems: 1,
+					maxItems: 256
+				}
+			},
+			required: [],
+			additionalProperties: !1
+		},
+		effects: {
+			type: "array",
+			maxItems: 2,
+			items: { oneOf: [{
+				type: "object",
+				properties: {
+					type: { const: "holographic" },
+					intensity: {
+						type: "number",
+						minimum: 0,
+						maximum: 3
+					}
+				},
+				required: ["type", "intensity"],
+				additionalProperties: !1
+			}, {
+				type: "object",
+				properties: {
+					type: { const: "contourGlow" },
+					intensity: {
+						type: "number",
+						minimum: 0,
+						maximum: 3
+					}
+				},
+				required: ["type", "intensity"],
+				additionalProperties: !1
+			}] }
+		}
+	},
+	required: ["id", "source"],
+	additionalProperties: !1
+}, H = ((e) => {
+	let t = 0;
+	for (let n of e) t++;
+	return t;
+}), U = /* @__PURE__ */ RegExp("^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$", "u"), ee = /* @__PURE__ */ RegExp("^[A-Za-z0-9_-]+$", "u"), W = /* @__PURE__ */ RegExp("^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$", "u");
+function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, rootData: i = e } = {}) {
+	let a = null, o = 0;
+	if (e && typeof e == "object" && !Array.isArray(e)) {
+		if (e.version === void 0) {
+			let e = {
+				instancePath: t,
+				schemaPath: "#/required",
+				keyword: "required",
+				params: { missingProperty: "version" },
+				message: "must have required property 'version'"
+			};
+			a === null ? a = [e] : a.push(e), o++;
+		}
+		if (e.name === void 0) {
+			let e = {
+				instancePath: t,
+				schemaPath: "#/required",
+				keyword: "required",
+				params: { missingProperty: "name" },
+				message: "must have required property 'name'"
+			};
+			a === null ? a = [e] : a.push(e), o++;
+		}
+		if (e.canvas === void 0) {
+			let e = {
+				instancePath: t,
+				schemaPath: "#/required",
+				keyword: "required",
+				params: { missingProperty: "canvas" },
+				message: "must have required property 'canvas'"
+			};
+			a === null ? a = [e] : a.push(e), o++;
+		}
+		if (e.layers === void 0) {
+			let e = {
+				instancePath: t,
+				schemaPath: "#/required",
+				keyword: "required",
+				params: { missingProperty: "layers" },
+				message: "must have required property 'layers'"
+			};
+			a === null ? a = [e] : a.push(e), o++;
+		}
+		for (let n in e) if (n !== "version" && n !== "name" && n !== "canvas" && n !== "layers" && n !== "postEffects" && n !== "presentation") {
+			let e = {
+				instancePath: t,
+				schemaPath: "#/additionalProperties",
+				keyword: "additionalProperties",
+				params: { additionalProperty: n },
+				message: "must NOT have additional properties"
+			};
+			a === null ? a = [e] : a.push(e), o++;
+		}
+		if (e.version !== void 0 && e.version !== "1.0") {
+			let e = {
+				instancePath: t + "/version",
+				schemaPath: "#/properties/version/const",
+				keyword: "const",
+				params: { allowedValue: "1.0" },
+				message: "must be equal to constant"
+			};
+			a === null ? a = [e] : a.push(e), o++;
+		}
+		if (e.name !== void 0) {
+			let n = e.name;
+			if (typeof n == "string") {
+				if (H(n) > 200) {
+					let e = {
+						instancePath: t + "/name",
+						schemaPath: "#/properties/name/maxLength",
+						keyword: "maxLength",
+						params: { limit: 200 },
+						message: "must NOT have more than 200 characters"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+			} else {
+				let e = {
+					instancePath: t + "/name",
+					schemaPath: "#/properties/name/type",
+					keyword: "type",
+					params: { type: "string" },
+					message: "must be string"
+				};
+				a === null ? a = [e] : a.push(e), o++;
+			}
+		}
+		if (e.canvas !== void 0) {
+			let n = e.canvas;
+			if (n && typeof n == "object" && !Array.isArray(n)) {
+				if (n.width === void 0) {
+					let e = {
+						instancePath: t + "/canvas",
+						schemaPath: "#/properties/canvas/required",
+						keyword: "required",
+						params: { missingProperty: "width" },
+						message: "must have required property 'width'"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				if (n.height === void 0) {
+					let e = {
+						instancePath: t + "/canvas",
+						schemaPath: "#/properties/canvas/required",
+						keyword: "required",
+						params: { missingProperty: "height" },
+						message: "must have required property 'height'"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				for (let e in n) if (e !== "width" && e !== "height" && e !== "background") {
+					let n = {
+						instancePath: t + "/canvas",
+						schemaPath: "#/properties/canvas/additionalProperties",
+						keyword: "additionalProperties",
+						params: { additionalProperty: e },
+						message: "must NOT have additional properties"
+					};
+					a === null ? a = [n] : a.push(n), o++;
+				}
+				if (n.width !== void 0) {
+					let e = n.width;
+					if (typeof e != "number" || e % 1 || isNaN(e) || !isFinite(e)) {
+						let e = {
+							instancePath: t + "/canvas/width",
+							schemaPath: "#/properties/canvas/properties/width/type",
+							keyword: "type",
+							params: { type: "integer" },
+							message: "must be integer"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+					if (typeof e == "number" && isFinite(e)) {
+						if (e > 8192 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/canvas/width",
+								schemaPath: "#/properties/canvas/properties/width/maximum",
+								keyword: "maximum",
+								params: {
+									comparison: "<=",
+									limit: 8192
+								},
+								message: "must be <= 8192"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e < 1 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/canvas/width",
+								schemaPath: "#/properties/canvas/properties/width/minimum",
+								keyword: "minimum",
+								params: {
+									comparison: ">=",
+									limit: 1
+								},
+								message: "must be >= 1"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+					}
+				}
+				if (n.height !== void 0) {
+					let e = n.height;
+					if (typeof e != "number" || e % 1 || isNaN(e) || !isFinite(e)) {
+						let e = {
+							instancePath: t + "/canvas/height",
+							schemaPath: "#/properties/canvas/properties/height/type",
+							keyword: "type",
+							params: { type: "integer" },
+							message: "must be integer"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+					if (typeof e == "number" && isFinite(e)) {
+						if (e > 8192 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/canvas/height",
+								schemaPath: "#/properties/canvas/properties/height/maximum",
+								keyword: "maximum",
+								params: {
+									comparison: "<=",
+									limit: 8192
+								},
+								message: "must be <= 8192"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e < 1 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/canvas/height",
+								schemaPath: "#/properties/canvas/properties/height/minimum",
+								keyword: "minimum",
+								params: {
+									comparison: ">=",
+									limit: 1
+								},
+								message: "must be >= 1"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+					}
+				}
+				if (n.background !== void 0) {
+					let e = n.background;
+					if (typeof e == "string") {
+						if (!U.test(e)) {
+							let e = {
+								instancePath: t + "/canvas/background",
+								schemaPath: "#/properties/canvas/properties/background/pattern",
+								keyword: "pattern",
+								params: { pattern: "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" },
+								message: "must match pattern \"^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$\""
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+					} else {
+						let e = {
+							instancePath: t + "/canvas/background",
+							schemaPath: "#/properties/canvas/properties/background/type",
+							keyword: "type",
+							params: { type: "string" },
+							message: "must be string"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+				}
+			} else {
+				let e = {
+					instancePath: t + "/canvas",
+					schemaPath: "#/properties/canvas/type",
+					keyword: "type",
+					params: { type: "object" },
+					message: "must be object"
+				};
+				a === null ? a = [e] : a.push(e), o++;
+			}
+		}
+		if (e.layers !== void 0) {
+			let n = e.layers;
+			if (Array.isArray(n)) {
+				if (n.length > 256) {
+					let e = {
+						instancePath: t + "/layers",
+						schemaPath: "#/properties/layers/maxItems",
+						keyword: "maxItems",
+						params: { limit: 256 },
+						message: "must NOT have more than 256 items"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				if (n.length < 1) {
+					let e = {
+						instancePath: t + "/layers",
+						schemaPath: "#/properties/layers/minItems",
+						keyword: "minItems",
+						params: { limit: 1 },
+						message: "must NOT have fewer than 1 items"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				let e = n.length;
+				for (let r = 0; r < e; r++) {
+					let e = n[r];
+					if (e && typeof e == "object" && !Array.isArray(e)) {
+						if (e.id === void 0) {
+							let e = {
+								instancePath: t + "/layers/" + r,
+								schemaPath: "#/$defs/layer/required",
+								keyword: "required",
+								params: { missingProperty: "id" },
+								message: "must have required property 'id'"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e.source === void 0) {
+							let e = {
+								instancePath: t + "/layers/" + r,
+								schemaPath: "#/$defs/layer/required",
+								keyword: "required",
+								params: { missingProperty: "source" },
+								message: "must have required property 'source'"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						for (let n in e) if (n !== "id" && n !== "source" && n !== "transform" && n !== "opacity" && n !== "blendMode" && n !== "behaviors" && n !== "material" && n !== "effects") {
+							let e = {
+								instancePath: t + "/layers/" + r,
+								schemaPath: "#/$defs/layer/additionalProperties",
+								keyword: "additionalProperties",
+								params: { additionalProperty: n },
+								message: "must NOT have additional properties"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e.id !== void 0) {
+							let n = e.id;
+							if (typeof n == "string") {
+								if (H(n) > 80) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/id",
+										schemaPath: "#/$defs/layer/properties/id/maxLength",
+										keyword: "maxLength",
+										params: { limit: 80 },
+										message: "must NOT have more than 80 characters"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								if (!ee.test(n)) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/id",
+										schemaPath: "#/$defs/layer/properties/id/pattern",
+										keyword: "pattern",
+										params: { pattern: "^[A-Za-z0-9_-]+$" },
+										message: "must match pattern \"^[A-Za-z0-9_-]+$\""
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+							} else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/id",
+									schemaPath: "#/$defs/layer/properties/id/type",
+									keyword: "type",
+									params: { type: "string" },
+									message: "must be string"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+						if (e.source !== void 0) {
+							let n = e.source, i = o, c = !1, l = null, u = o;
+							if (n && typeof n == "object" && !Array.isArray(n)) {
+								if (n.type === void 0) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/source",
+										schemaPath: "#/$defs/layer/properties/source/oneOf/0/required",
+										keyword: "required",
+										params: { missingProperty: "type" },
+										message: "must have required property 'type'"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								if (n.path === void 0) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/source",
+										schemaPath: "#/$defs/layer/properties/source/oneOf/0/required",
+										keyword: "required",
+										params: { missingProperty: "path" },
+										message: "must have required property 'path'"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								for (let e in n) if (e !== "type" && e !== "path") {
+									let n = {
+										instancePath: t + "/layers/" + r + "/source",
+										schemaPath: "#/$defs/layer/properties/source/oneOf/0/additionalProperties",
+										keyword: "additionalProperties",
+										params: { additionalProperty: e },
+										message: "must NOT have additional properties"
+									};
+									a === null ? a = [n] : a.push(n), o++;
+								}
+								if (n.type !== void 0 && n.type !== "image") {
+									let e = {
+										instancePath: t + "/layers/" + r + "/source/type",
+										schemaPath: "#/$defs/layer/properties/source/oneOf/0/properties/type/const",
+										keyword: "const",
+										params: { allowedValue: "image" },
+										message: "must be equal to constant"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								if (n.path !== void 0) {
+									let e = n.path;
+									if (typeof e == "string") {
+										if (H(e) > 240) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/source/path",
+												schemaPath: "#/$defs/layer/properties/source/oneOf/0/properties/path/maxLength",
+												keyword: "maxLength",
+												params: { limit: 240 },
+												message: "must NOT have more than 240 characters"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (!W.test(e)) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/source/path",
+												schemaPath: "#/$defs/layer/properties/source/oneOf/0/properties/path/pattern",
+												keyword: "pattern",
+												params: { pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$" },
+												message: "must match pattern \"^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$\""
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/source/path",
+											schemaPath: "#/$defs/layer/properties/source/oneOf/0/properties/path/type",
+											keyword: "type",
+											params: { type: "string" },
+											message: "must be string"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+							} else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/source",
+									schemaPath: "#/$defs/layer/properties/source/oneOf/0/type",
+									keyword: "type",
+									params: { type: "object" },
+									message: "must be object"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+							var s = u === o;
+							s && (c = !0, l = 0);
+							let d = o;
+							if (n && typeof n == "object" && !Array.isArray(n)) {
+								if (n.type === void 0) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/source",
+										schemaPath: "#/$defs/layer/properties/source/oneOf/1/required",
+										keyword: "required",
+										params: { missingProperty: "type" },
+										message: "must have required property 'type'"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								if (n.frames === void 0) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/source",
+										schemaPath: "#/$defs/layer/properties/source/oneOf/1/required",
+										keyword: "required",
+										params: { missingProperty: "frames" },
+										message: "must have required property 'frames'"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								for (let e in n) if (e !== "type" && e !== "frames") {
+									let n = {
+										instancePath: t + "/layers/" + r + "/source",
+										schemaPath: "#/$defs/layer/properties/source/oneOf/1/additionalProperties",
+										keyword: "additionalProperties",
+										params: { additionalProperty: e },
+										message: "must NOT have additional properties"
+									};
+									a === null ? a = [n] : a.push(n), o++;
+								}
+								if (n.type !== void 0 && n.type !== "sequence") {
+									let e = {
+										instancePath: t + "/layers/" + r + "/source/type",
+										schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/type/const",
+										keyword: "const",
+										params: { allowedValue: "sequence" },
+										message: "must be equal to constant"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								if (n.frames !== void 0) {
+									let e = n.frames;
+									if (Array.isArray(e)) {
+										if (e.length > 256) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/source/frames",
+												schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/maxItems",
+												keyword: "maxItems",
+												params: { limit: 256 },
+												message: "must NOT have more than 256 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.length < 1) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/source/frames",
+												schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/minItems",
+												keyword: "minItems",
+												params: { limit: 1 },
+												message: "must NOT have fewer than 1 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										let n = e.length;
+										for (let i = 0; i < n; i++) {
+											let n = e[i];
+											if (typeof n == "string") {
+												if (H(n) > 240) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/source/frames/" + i,
+														schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/items/maxLength",
+														keyword: "maxLength",
+														params: { limit: 240 },
+														message: "must NOT have more than 240 characters"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (!W.test(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/source/frames/" + i,
+														schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/items/pattern",
+														keyword: "pattern",
+														params: { pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$" },
+														message: "must match pattern \"^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$\""
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/source/frames/" + i,
+													schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/items/type",
+													keyword: "type",
+													params: { type: "string" },
+													message: "must be string"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/source/frames",
+											schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/type",
+											keyword: "type",
+											params: { type: "array" },
+											message: "must be array"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+							} else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/source",
+									schemaPath: "#/$defs/layer/properties/source/oneOf/1/type",
+									keyword: "type",
+									params: { type: "object" },
+									message: "must be object"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+							var s = d === o;
+							if (s && c ? (c = !1, l = [l, 1]) : s && (c = !0, l = 1), c) o = i, a !== null && (i ? a.length = i : a = null);
+							else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/source",
+									schemaPath: "#/$defs/layer/properties/source/oneOf",
+									keyword: "oneOf",
+									params: { passingSchemas: l },
+									message: "must match exactly one schema in oneOf"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+						if (e.transform !== void 0) {
+							let n = e.transform;
+							if (n && typeof n == "object" && !Array.isArray(n)) {
+								for (let e in n) if (e !== "position" && e !== "anchor" && e !== "scale" && e !== "rotation") {
+									let n = {
+										instancePath: t + "/layers/" + r + "/transform",
+										schemaPath: "#/$defs/layer/properties/transform/additionalProperties",
+										keyword: "additionalProperties",
+										params: { additionalProperty: e },
+										message: "must NOT have additional properties"
+									};
+									a === null ? a = [n] : a.push(n), o++;
+								}
+								if (n.position !== void 0) {
+									let e = n.position;
+									if (Array.isArray(e)) {
+										if (e.length > 2) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/position",
+												schemaPath: "#/$defs/layer/properties/transform/properties/position/maxItems",
+												keyword: "maxItems",
+												params: { limit: 2 },
+												message: "must NOT have more than 2 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.length < 2) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/position",
+												schemaPath: "#/$defs/layer/properties/transform/properties/position/minItems",
+												keyword: "minItems",
+												params: { limit: 2 },
+												message: "must NOT have fewer than 2 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										let n = e.length;
+										for (let i = 0; i < n; i++) {
+											let n = e[i];
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 1e6 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/transform/position/" + i,
+														schemaPath: "#/$defs/layer/properties/transform/properties/position/items/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 1e6
+														},
+														message: "must be <= 1000000"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (n < -1e6 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/transform/position/" + i,
+														schemaPath: "#/$defs/layer/properties/transform/properties/position/items/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: -1e6
+														},
+														message: "must be >= -1000000"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/transform/position/" + i,
+													schemaPath: "#/$defs/layer/properties/transform/properties/position/items/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/transform/position",
+											schemaPath: "#/$defs/layer/properties/transform/properties/position/type",
+											keyword: "type",
+											params: { type: "array" },
+											message: "must be array"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+								if (n.anchor !== void 0) {
+									let e = n.anchor;
+									if (Array.isArray(e)) {
+										if (e.length > 2) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/anchor",
+												schemaPath: "#/$defs/layer/properties/transform/properties/anchor/maxItems",
+												keyword: "maxItems",
+												params: { limit: 2 },
+												message: "must NOT have more than 2 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.length < 2) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/anchor",
+												schemaPath: "#/$defs/layer/properties/transform/properties/anchor/minItems",
+												keyword: "minItems",
+												params: { limit: 2 },
+												message: "must NOT have fewer than 2 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										let n = e.length;
+										for (let i = 0; i < n; i++) {
+											let n = e[i];
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 1 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/transform/anchor/" + i,
+														schemaPath: "#/$defs/layer/properties/transform/properties/anchor/items/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 1
+														},
+														message: "must be <= 1"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (n < 0 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/transform/anchor/" + i,
+														schemaPath: "#/$defs/layer/properties/transform/properties/anchor/items/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: 0
+														},
+														message: "must be >= 0"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/transform/anchor/" + i,
+													schemaPath: "#/$defs/layer/properties/transform/properties/anchor/items/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/transform/anchor",
+											schemaPath: "#/$defs/layer/properties/transform/properties/anchor/type",
+											keyword: "type",
+											params: { type: "array" },
+											message: "must be array"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+								if (n.scale !== void 0) {
+									let e = n.scale;
+									if (Array.isArray(e)) {
+										if (e.length > 2) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/scale",
+												schemaPath: "#/$defs/layer/properties/transform/properties/scale/maxItems",
+												keyword: "maxItems",
+												params: { limit: 2 },
+												message: "must NOT have more than 2 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.length < 2) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/scale",
+												schemaPath: "#/$defs/layer/properties/transform/properties/scale/minItems",
+												keyword: "minItems",
+												params: { limit: 2 },
+												message: "must NOT have fewer than 2 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										let n = e.length;
+										for (let i = 0; i < n; i++) {
+											let n = e[i];
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 100 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/transform/scale/" + i,
+														schemaPath: "#/$defs/layer/properties/transform/properties/scale/items/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 100
+														},
+														message: "must be <= 100"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (n < .001 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/transform/scale/" + i,
+														schemaPath: "#/$defs/layer/properties/transform/properties/scale/items/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: .001
+														},
+														message: "must be >= 0.001"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/transform/scale/" + i,
+													schemaPath: "#/$defs/layer/properties/transform/properties/scale/items/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/transform/scale",
+											schemaPath: "#/$defs/layer/properties/transform/properties/scale/type",
+											keyword: "type",
+											params: { type: "array" },
+											message: "must be array"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+								if (n.rotation !== void 0) {
+									let e = n.rotation;
+									if (typeof e == "number" && isFinite(e)) {
+										if (e > 36e3 || isNaN(e)) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/rotation",
+												schemaPath: "#/$defs/layer/properties/transform/properties/rotation/maximum",
+												keyword: "maximum",
+												params: {
+													comparison: "<=",
+													limit: 36e3
+												},
+												message: "must be <= 36000"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e < -36e3 || isNaN(e)) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/rotation",
+												schemaPath: "#/$defs/layer/properties/transform/properties/rotation/minimum",
+												keyword: "minimum",
+												params: {
+													comparison: ">=",
+													limit: -36e3
+												},
+												message: "must be >= -36000"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/transform/rotation",
+											schemaPath: "#/$defs/layer/properties/transform/properties/rotation/type",
+											keyword: "type",
+											params: { type: "number" },
+											message: "must be number"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+							} else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/transform",
+									schemaPath: "#/$defs/layer/properties/transform/type",
+									keyword: "type",
+									params: { type: "object" },
+									message: "must be object"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+						if (e.opacity !== void 0) {
+							let n = e.opacity;
+							if (typeof n == "number" && isFinite(n)) {
+								if (n > 1 || isNaN(n)) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/opacity",
+										schemaPath: "#/$defs/layer/properties/opacity/maximum",
+										keyword: "maximum",
+										params: {
+											comparison: "<=",
+											limit: 1
+										},
+										message: "must be <= 1"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								if (n < 0 || isNaN(n)) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/opacity",
+										schemaPath: "#/$defs/layer/properties/opacity/minimum",
+										keyword: "minimum",
+										params: {
+											comparison: ">=",
+											limit: 0
+										},
+										message: "must be >= 0"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+							} else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/opacity",
+									schemaPath: "#/$defs/layer/properties/opacity/type",
+									keyword: "type",
+									params: { type: "number" },
+									message: "must be number"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+						if (e.blendMode !== void 0) {
+							let n = e.blendMode;
+							if (n !== "normal" && n !== "add" && n !== "multiply" && n !== "screen") {
+								let e = {
+									instancePath: t + "/layers/" + r + "/blendMode",
+									schemaPath: "#/$defs/layer/properties/blendMode/enum",
+									keyword: "enum",
+									params: { allowedValues: V.properties.blendMode.enum },
+									message: "must be equal to one of the allowed values"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+						if (e.behaviors !== void 0) {
+							let n = e.behaviors;
+							if (Array.isArray(n)) {
+								if (n.length > 16) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/behaviors",
+										schemaPath: "#/$defs/layer/properties/behaviors/maxItems",
+										keyword: "maxItems",
+										params: { limit: 16 },
+										message: "must NOT have more than 16 items"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								let e = n.length;
+								for (let i = 0; i < e; i++) {
+									let e = n[i], s = o, l = !1, u = null, d = o;
+									if (e && typeof e == "object" && !Array.isArray(e)) {
+										if (e.type === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/0/required",
+												keyword: "required",
+												params: { missingProperty: "type" },
+												message: "must have required property 'type'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.strength === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/0/required",
+												keyword: "required",
+												params: { missingProperty: "strength" },
+												message: "must have required property 'strength'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										for (let n in e) if (n !== "type" && n !== "strength") {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/0/additionalProperties",
+												keyword: "additionalProperties",
+												params: { additionalProperty: n },
+												message: "must NOT have additional properties"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.type !== void 0 && e.type !== "parallax") {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i + "/type",
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/0/properties/type/const",
+												keyword: "const",
+												params: { allowedValue: "parallax" },
+												message: "must be equal to constant"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.strength !== void 0) {
+											let n = e.strength;
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 3 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/behaviors/" + i + "/strength",
+														schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/0/properties/strength/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 3
+														},
+														message: "must be <= 3"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (n < -3 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/behaviors/" + i + "/strength",
+														schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/0/properties/strength/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: -3
+														},
+														message: "must be >= -3"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i + "/strength",
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/0/properties/strength/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/behaviors/" + i,
+											schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/0/type",
+											keyword: "type",
+											params: { type: "object" },
+											message: "must be object"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+									var c = d === o;
+									c && (l = !0, u = 0);
+									let f = o;
+									if (e && typeof e == "object" && !Array.isArray(e)) {
+										if (e.type === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/required",
+												keyword: "required",
+												params: { missingProperty: "type" },
+												message: "must have required property 'type'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.axis === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/required",
+												keyword: "required",
+												params: { missingProperty: "axis" },
+												message: "must have required property 'axis'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.angleRange === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/required",
+												keyword: "required",
+												params: { missingProperty: "angleRange" },
+												message: "must have required property 'angleRange'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.transition === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/required",
+												keyword: "required",
+												params: { missingProperty: "transition" },
+												message: "must have required property 'transition'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										for (let n in e) if (n !== "type" && n !== "axis" && n !== "angleRange" && n !== "transition") {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/additionalProperties",
+												keyword: "additionalProperties",
+												params: { additionalProperty: n },
+												message: "must NOT have additional properties"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.type !== void 0 && e.type !== "lenticular") {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i + "/type",
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/type/const",
+												keyword: "const",
+												params: { allowedValue: "lenticular" },
+												message: "must be equal to constant"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.axis !== void 0) {
+											let n = e.axis;
+											if (n !== "yaw" && n !== "pitch") {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i + "/axis",
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/axis/enum",
+													keyword: "enum",
+													params: { allowedValues: V.properties.behaviors.items.oneOf[1].properties.axis.enum },
+													message: "must be equal to one of the allowed values"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+										if (e.angleRange !== void 0) {
+											let n = e.angleRange;
+											if (Array.isArray(n)) {
+												if (n.length > 2) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/behaviors/" + i + "/angleRange",
+														schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/angleRange/maxItems",
+														keyword: "maxItems",
+														params: { limit: 2 },
+														message: "must NOT have more than 2 items"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (n.length < 2) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/behaviors/" + i + "/angleRange",
+														schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/angleRange/minItems",
+														keyword: "minItems",
+														params: { limit: 2 },
+														message: "must NOT have fewer than 2 items"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												let e = n.length;
+												for (let s = 0; s < e; s++) {
+													let e = n[s];
+													if (typeof e == "number" && isFinite(e)) {
+														if (e > 180 || isNaN(e)) {
+															let e = {
+																instancePath: t + "/layers/" + r + "/behaviors/" + i + "/angleRange/" + s,
+																schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/angleRange/items/maximum",
+																keyword: "maximum",
+																params: {
+																	comparison: "<=",
+																	limit: 180
+																},
+																message: "must be <= 180"
+															};
+															a === null ? a = [e] : a.push(e), o++;
+														}
+														if (e < -180 || isNaN(e)) {
+															let e = {
+																instancePath: t + "/layers/" + r + "/behaviors/" + i + "/angleRange/" + s,
+																schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/angleRange/items/minimum",
+																keyword: "minimum",
+																params: {
+																	comparison: ">=",
+																	limit: -180
+																},
+																message: "must be >= -180"
+															};
+															a === null ? a = [e] : a.push(e), o++;
+														}
+													} else {
+														let e = {
+															instancePath: t + "/layers/" + r + "/behaviors/" + i + "/angleRange/" + s,
+															schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/angleRange/items/type",
+															keyword: "type",
+															params: { type: "number" },
+															message: "must be number"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i + "/angleRange",
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/angleRange/type",
+													keyword: "type",
+													params: { type: "array" },
+													message: "must be array"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+										if (e.transition !== void 0) {
+											let n = e.transition;
+											if (n && typeof n == "object" && !Array.isArray(n)) {
+												if (n.type === void 0) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition",
+														schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/required",
+														keyword: "required",
+														params: { missingProperty: "type" },
+														message: "must have required property 'type'"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												for (let e in n) if (e !== "type" && e !== "widthDegrees" && e !== "lensDensity") {
+													let n = {
+														instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition",
+														schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/additionalProperties",
+														keyword: "additionalProperties",
+														params: { additionalProperty: e },
+														message: "must NOT have additional properties"
+													};
+													a === null ? a = [n] : a.push(n), o++;
+												}
+												if (n.type !== void 0) {
+													let e = n.type;
+													if (e !== "flip" && e !== "crossfade" && e !== "stripe") {
+														let e = {
+															instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/type",
+															schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/type/enum",
+															keyword: "enum",
+															params: { allowedValues: V.properties.behaviors.items.oneOf[1].properties.transition.properties.type.enum },
+															message: "must be equal to one of the allowed values"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+												}
+												if (n.widthDegrees !== void 0) {
+													let e = n.widthDegrees;
+													if (typeof e == "number" && isFinite(e)) {
+														if (e > 180 || isNaN(e)) {
+															let e = {
+																instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/widthDegrees",
+																schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/widthDegrees/maximum",
+																keyword: "maximum",
+																params: {
+																	comparison: "<=",
+																	limit: 180
+																},
+																message: "must be <= 180"
+															};
+															a === null ? a = [e] : a.push(e), o++;
+														}
+														if (e < .01 || isNaN(e)) {
+															let e = {
+																instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/widthDegrees",
+																schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/widthDegrees/minimum",
+																keyword: "minimum",
+																params: {
+																	comparison: ">=",
+																	limit: .01
+																},
+																message: "must be >= 0.01"
+															};
+															a === null ? a = [e] : a.push(e), o++;
+														}
+													} else {
+														let e = {
+															instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/widthDegrees",
+															schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/widthDegrees/type",
+															keyword: "type",
+															params: { type: "number" },
+															message: "must be number"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+												}
+												if (n.lensDensity !== void 0) {
+													let e = n.lensDensity;
+													if (typeof e == "number" && isFinite(e)) {
+														if (e > 1e3 || isNaN(e)) {
+															let e = {
+																instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/lensDensity",
+																schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/lensDensity/maximum",
+																keyword: "maximum",
+																params: {
+																	comparison: "<=",
+																	limit: 1e3
+																},
+																message: "must be <= 1000"
+															};
+															a === null ? a = [e] : a.push(e), o++;
+														}
+														if (e < 1 || isNaN(e)) {
+															let e = {
+																instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/lensDensity",
+																schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/lensDensity/minimum",
+																keyword: "minimum",
+																params: {
+																	comparison: ">=",
+																	limit: 1
+																},
+																message: "must be >= 1"
+															};
+															a === null ? a = [e] : a.push(e), o++;
+														}
+													} else {
+														let e = {
+															instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/lensDensity",
+															schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/lensDensity/type",
+															keyword: "type",
+															params: { type: "number" },
+															message: "must be number"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition",
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/type",
+													keyword: "type",
+													params: { type: "object" },
+													message: "must be object"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/behaviors/" + i,
+											schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/type",
+											keyword: "type",
+											params: { type: "object" },
+											message: "must be object"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+									var c = f === o;
+									if (c && l) l = !1, u = [u, 1];
+									else {
+										c && (l = !0, u = 1);
+										let n = o;
+										if (e && typeof e == "object" && !Array.isArray(e)) {
+											if (e.type === void 0) {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i,
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/required",
+													keyword: "required",
+													params: { missingProperty: "type" },
+													message: "must have required property 'type'"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+											if (e.fps === void 0) {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i,
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/required",
+													keyword: "required",
+													params: { missingProperty: "fps" },
+													message: "must have required property 'fps'"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+											for (let n in e) if (n !== "type" && n !== "fps" && n !== "loop") {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i,
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/additionalProperties",
+													keyword: "additionalProperties",
+													params: { additionalProperty: n },
+													message: "must NOT have additional properties"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+											if (e.type !== void 0 && e.type !== "animation") {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i + "/type",
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/properties/type/const",
+													keyword: "const",
+													params: { allowedValue: "animation" },
+													message: "must be equal to constant"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+											if (e.fps !== void 0) {
+												let n = e.fps;
+												if (typeof n == "number" && isFinite(n)) {
+													if (n > 120 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + r + "/behaviors/" + i + "/fps",
+															schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/properties/fps/maximum",
+															keyword: "maximum",
+															params: {
+																comparison: "<=",
+																limit: 120
+															},
+															message: "must be <= 120"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+													if (n < .1 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + r + "/behaviors/" + i + "/fps",
+															schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/properties/fps/minimum",
+															keyword: "minimum",
+															params: {
+																comparison: ">=",
+																limit: .1
+															},
+															message: "must be >= 0.1"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+												} else {
+													let e = {
+														instancePath: t + "/layers/" + r + "/behaviors/" + i + "/fps",
+														schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/properties/fps/type",
+														keyword: "type",
+														params: { type: "number" },
+														message: "must be number"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											}
+											if (e.loop !== void 0 && typeof e.loop != "boolean") {
+												let e = {
+													instancePath: t + "/layers/" + r + "/behaviors/" + i + "/loop",
+													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/properties/loop/type",
+													keyword: "type",
+													params: { type: "boolean" },
+													message: "must be boolean"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										} else {
+											let e = {
+												instancePath: t + "/layers/" + r + "/behaviors/" + i,
+												schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/2/type",
+												keyword: "type",
+												params: { type: "object" },
+												message: "must be object"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										var c = n === o;
+										c && l ? (l = !1, u = [u, 2]) : c && (l = !0, u = 2);
+									}
+									if (l) o = s, a !== null && (s ? a.length = s : a = null);
+									else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/behaviors/" + i,
+											schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf",
+											keyword: "oneOf",
+											params: { passingSchemas: u },
+											message: "must match exactly one schema in oneOf"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+							} else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/behaviors",
+									schemaPath: "#/$defs/layer/properties/behaviors/type",
+									keyword: "type",
+									params: { type: "array" },
+									message: "must be array"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+						if (e.material !== void 0) {
+							let n = e.material;
+							if (n && typeof n == "object" && !Array.isArray(n)) {
+								for (let e in n) if (e !== "holographicMask" && e !== "emissionMask" && e !== "emissionFrames" && e !== "holographicFrames") {
+									let n = {
+										instancePath: t + "/layers/" + r + "/material",
+										schemaPath: "#/$defs/layer/properties/material/additionalProperties",
+										keyword: "additionalProperties",
+										params: { additionalProperty: e },
+										message: "must NOT have additional properties"
+									};
+									a === null ? a = [n] : a.push(n), o++;
+								}
+								if (n.holographicMask !== void 0) {
+									let e = n.holographicMask;
+									if (typeof e == "string") {
+										if (H(e) > 240) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/material/holographicMask",
+												schemaPath: "#/$defs/layer/properties/material/properties/holographicMask/maxLength",
+												keyword: "maxLength",
+												params: { limit: 240 },
+												message: "must NOT have more than 240 characters"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (!W.test(e)) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/material/holographicMask",
+												schemaPath: "#/$defs/layer/properties/material/properties/holographicMask/pattern",
+												keyword: "pattern",
+												params: { pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$" },
+												message: "must match pattern \"^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$\""
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/material/holographicMask",
+											schemaPath: "#/$defs/layer/properties/material/properties/holographicMask/type",
+											keyword: "type",
+											params: { type: "string" },
+											message: "must be string"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+								if (n.emissionMask !== void 0) {
+									let e = n.emissionMask;
+									if (typeof e == "string") {
+										if (H(e) > 240) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/material/emissionMask",
+												schemaPath: "#/$defs/layer/properties/material/properties/emissionMask/maxLength",
+												keyword: "maxLength",
+												params: { limit: 240 },
+												message: "must NOT have more than 240 characters"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (!W.test(e)) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/material/emissionMask",
+												schemaPath: "#/$defs/layer/properties/material/properties/emissionMask/pattern",
+												keyword: "pattern",
+												params: { pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$" },
+												message: "must match pattern \"^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$\""
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/material/emissionMask",
+											schemaPath: "#/$defs/layer/properties/material/properties/emissionMask/type",
+											keyword: "type",
+											params: { type: "string" },
+											message: "must be string"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+								if (n.emissionFrames !== void 0) {
+									let e = n.emissionFrames;
+									if (Array.isArray(e)) {
+										if (e.length > 256) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/material/emissionFrames",
+												schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/maxItems",
+												keyword: "maxItems",
+												params: { limit: 256 },
+												message: "must NOT have more than 256 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.length < 1) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/material/emissionFrames",
+												schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/minItems",
+												keyword: "minItems",
+												params: { limit: 1 },
+												message: "must NOT have fewer than 1 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										let n = e.length;
+										for (let i = 0; i < n; i++) {
+											let n = e[i];
+											if (typeof n == "string") {
+												if (H(n) > 240) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/material/emissionFrames/" + i,
+														schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/items/maxLength",
+														keyword: "maxLength",
+														params: { limit: 240 },
+														message: "must NOT have more than 240 characters"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (!W.test(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/material/emissionFrames/" + i,
+														schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/items/pattern",
+														keyword: "pattern",
+														params: { pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$" },
+														message: "must match pattern \"^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$\""
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/material/emissionFrames/" + i,
+													schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/items/type",
+													keyword: "type",
+													params: { type: "string" },
+													message: "must be string"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/material/emissionFrames",
+											schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/type",
+											keyword: "type",
+											params: { type: "array" },
+											message: "must be array"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+								if (n.holographicFrames !== void 0) {
+									let e = n.holographicFrames;
+									if (Array.isArray(e)) {
+										if (e.length > 256) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/material/holographicFrames",
+												schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/maxItems",
+												keyword: "maxItems",
+												params: { limit: 256 },
+												message: "must NOT have more than 256 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.length < 1) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/material/holographicFrames",
+												schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/minItems",
+												keyword: "minItems",
+												params: { limit: 1 },
+												message: "must NOT have fewer than 1 items"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										let n = e.length;
+										for (let i = 0; i < n; i++) {
+											let n = e[i];
+											if (typeof n == "string") {
+												if (H(n) > 240) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/material/holographicFrames/" + i,
+														schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/items/maxLength",
+														keyword: "maxLength",
+														params: { limit: 240 },
+														message: "must NOT have more than 240 characters"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (!W.test(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/material/holographicFrames/" + i,
+														schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/items/pattern",
+														keyword: "pattern",
+														params: { pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$" },
+														message: "must match pattern \"^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$\""
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/material/holographicFrames/" + i,
+													schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/items/type",
+													keyword: "type",
+													params: { type: "string" },
+													message: "must be string"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/material/holographicFrames",
+											schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/type",
+											keyword: "type",
+											params: { type: "array" },
+											message: "must be array"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+							} else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/material",
+									schemaPath: "#/$defs/layer/properties/material/type",
+									keyword: "type",
+									params: { type: "object" },
+									message: "must be object"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+						if (e.effects !== void 0) {
+							let n = e.effects;
+							if (Array.isArray(n)) {
+								if (n.length > 2) {
+									let e = {
+										instancePath: t + "/layers/" + r + "/effects",
+										schemaPath: "#/$defs/layer/properties/effects/maxItems",
+										keyword: "maxItems",
+										params: { limit: 2 },
+										message: "must NOT have more than 2 items"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								let e = n.length;
+								for (let i = 0; i < e; i++) {
+									let e = n[i], s = o, c = !1, u = null, d = o;
+									if (e && typeof e == "object" && !Array.isArray(e)) {
+										if (e.type === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i,
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/required",
+												keyword: "required",
+												params: { missingProperty: "type" },
+												message: "must have required property 'type'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.intensity === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i,
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/required",
+												keyword: "required",
+												params: { missingProperty: "intensity" },
+												message: "must have required property 'intensity'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										for (let n in e) if (n !== "type" && n !== "intensity") {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i,
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/additionalProperties",
+												keyword: "additionalProperties",
+												params: { additionalProperty: n },
+												message: "must NOT have additional properties"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.type !== void 0 && e.type !== "holographic") {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i + "/type",
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/type/const",
+												keyword: "const",
+												params: { allowedValue: "holographic" },
+												message: "must be equal to constant"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.intensity !== void 0) {
+											let n = e.intensity;
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 3 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/intensity/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 3
+														},
+														message: "must be <= 3"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (n < 0 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/intensity/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: 0
+														},
+														message: "must be >= 0"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/intensity/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/effects/" + i,
+											schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/type",
+											keyword: "type",
+											params: { type: "object" },
+											message: "must be object"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+									var l = d === o;
+									l && (c = !0, u = 0);
+									let f = o;
+									if (e && typeof e == "object" && !Array.isArray(e)) {
+										if (e.type === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i,
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/1/required",
+												keyword: "required",
+												params: { missingProperty: "type" },
+												message: "must have required property 'type'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.intensity === void 0) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i,
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/1/required",
+												keyword: "required",
+												params: { missingProperty: "intensity" },
+												message: "must have required property 'intensity'"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										for (let n in e) if (n !== "type" && n !== "intensity") {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i,
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/1/additionalProperties",
+												keyword: "additionalProperties",
+												params: { additionalProperty: n },
+												message: "must NOT have additional properties"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.type !== void 0 && e.type !== "contourGlow") {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i + "/type",
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/1/properties/type/const",
+												keyword: "const",
+												params: { allowedValue: "contourGlow" },
+												message: "must be equal to constant"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e.intensity !== void 0) {
+											let n = e.intensity;
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 3 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/1/properties/intensity/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 3
+														},
+														message: "must be <= 3"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+												if (n < 0 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/1/properties/intensity/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: 0
+														},
+														message: "must be >= 0"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/1/properties/intensity/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/effects/" + i,
+											schemaPath: "#/$defs/layer/properties/effects/items/oneOf/1/type",
+											keyword: "type",
+											params: { type: "object" },
+											message: "must be object"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+									var l = f === o;
+									if (l && c ? (c = !1, u = [u, 1]) : l && (c = !0, u = 1), c) o = s, a !== null && (s ? a.length = s : a = null);
+									else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/effects/" + i,
+											schemaPath: "#/$defs/layer/properties/effects/items/oneOf",
+											keyword: "oneOf",
+											params: { passingSchemas: u },
+											message: "must match exactly one schema in oneOf"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
+							} else {
+								let e = {
+									instancePath: t + "/layers/" + r + "/effects",
+									schemaPath: "#/$defs/layer/properties/effects/type",
+									keyword: "type",
+									params: { type: "array" },
+									message: "must be array"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+					} else {
+						let e = {
+							instancePath: t + "/layers/" + r,
+							schemaPath: "#/$defs/layer/type",
+							keyword: "type",
+							params: { type: "object" },
+							message: "must be object"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+				}
+			} else {
+				let e = {
+					instancePath: t + "/layers",
+					schemaPath: "#/properties/layers/type",
+					keyword: "type",
+					params: { type: "array" },
+					message: "must be array"
+				};
+				a === null ? a = [e] : a.push(e), o++;
+			}
+		}
+		if (e.postEffects !== void 0) {
+			let n = e.postEffects;
+			if (Array.isArray(n)) {
+				if (n.length > 1) {
+					let e = {
+						instancePath: t + "/postEffects",
+						schemaPath: "#/properties/postEffects/maxItems",
+						keyword: "maxItems",
+						params: { limit: 1 },
+						message: "must NOT have more than 1 items"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				let e = n.length;
+				for (let r = 0; r < e; r++) {
+					let e = n[r];
+					if (e && typeof e == "object" && !Array.isArray(e)) {
+						if (e.type === void 0) {
+							let e = {
+								instancePath: t + "/postEffects/" + r,
+								schemaPath: "#/properties/postEffects/items/required",
+								keyword: "required",
+								params: { missingProperty: "type" },
+								message: "must have required property 'type'"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e.intensity === void 0) {
+							let e = {
+								instancePath: t + "/postEffects/" + r,
+								schemaPath: "#/properties/postEffects/items/required",
+								keyword: "required",
+								params: { missingProperty: "intensity" },
+								message: "must have required property 'intensity'"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						for (let n in e) if (n !== "type" && n !== "intensity") {
+							let e = {
+								instancePath: t + "/postEffects/" + r,
+								schemaPath: "#/properties/postEffects/items/additionalProperties",
+								keyword: "additionalProperties",
+								params: { additionalProperty: n },
+								message: "must NOT have additional properties"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e.type !== void 0 && e.type !== "bloom") {
+							let e = {
+								instancePath: t + "/postEffects/" + r + "/type",
+								schemaPath: "#/properties/postEffects/items/properties/type/const",
+								keyword: "const",
+								params: { allowedValue: "bloom" },
+								message: "must be equal to constant"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e.intensity !== void 0) {
+							let n = e.intensity;
+							if (typeof n == "number" && isFinite(n)) {
+								if (n > 3 || isNaN(n)) {
+									let e = {
+										instancePath: t + "/postEffects/" + r + "/intensity",
+										schemaPath: "#/properties/postEffects/items/properties/intensity/maximum",
+										keyword: "maximum",
+										params: {
+											comparison: "<=",
+											limit: 3
+										},
+										message: "must be <= 3"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+								if (n < 0 || isNaN(n)) {
+									let e = {
+										instancePath: t + "/postEffects/" + r + "/intensity",
+										schemaPath: "#/properties/postEffects/items/properties/intensity/minimum",
+										keyword: "minimum",
+										params: {
+											comparison: ">=",
+											limit: 0
+										},
+										message: "must be >= 0"
+									};
+									a === null ? a = [e] : a.push(e), o++;
+								}
+							} else {
+								let e = {
+									instancePath: t + "/postEffects/" + r + "/intensity",
+									schemaPath: "#/properties/postEffects/items/properties/intensity/type",
+									keyword: "type",
+									params: { type: "number" },
+									message: "must be number"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+					} else {
+						let e = {
+							instancePath: t + "/postEffects/" + r,
+							schemaPath: "#/properties/postEffects/items/type",
+							keyword: "type",
+							params: { type: "object" },
+							message: "must be object"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+				}
+			} else {
+				let e = {
+					instancePath: t + "/postEffects",
+					schemaPath: "#/properties/postEffects/type",
+					keyword: "type",
+					params: { type: "array" },
+					message: "must be array"
+				};
+				a === null ? a = [e] : a.push(e), o++;
+			}
+		}
+		if (e.presentation !== void 0) {
+			let n = e.presentation;
+			if (n && typeof n == "object" && !Array.isArray(n)) {
+				if (n.type === void 0) {
+					let e = {
+						instancePath: t + "/presentation",
+						schemaPath: "#/properties/presentation/required",
+						keyword: "required",
+						params: { missingProperty: "type" },
+						message: "must have required property 'type'"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				for (let e in n) if (e !== "type" && e !== "cornerRadius" && e !== "maxRotation" && e !== "back") {
+					let n = {
+						instancePath: t + "/presentation",
+						schemaPath: "#/properties/presentation/additionalProperties",
+						keyword: "additionalProperties",
+						params: { additionalProperty: e },
+						message: "must NOT have additional properties"
+					};
+					a === null ? a = [n] : a.push(n), o++;
+				}
+				if (n.type !== void 0 && n.type !== "card") {
+					let e = {
+						instancePath: t + "/presentation/type",
+						schemaPath: "#/properties/presentation/properties/type/const",
+						keyword: "const",
+						params: { allowedValue: "card" },
+						message: "must be equal to constant"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				if (n.cornerRadius !== void 0) {
+					let e = n.cornerRadius;
+					if (typeof e == "number" && isFinite(e)) {
+						if (e > 4096 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/presentation/cornerRadius",
+								schemaPath: "#/properties/presentation/properties/cornerRadius/maximum",
+								keyword: "maximum",
+								params: {
+									comparison: "<=",
+									limit: 4096
+								},
+								message: "must be <= 4096"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e < 0 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/presentation/cornerRadius",
+								schemaPath: "#/properties/presentation/properties/cornerRadius/minimum",
+								keyword: "minimum",
+								params: {
+									comparison: ">=",
+									limit: 0
+								},
+								message: "must be >= 0"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+					} else {
+						let e = {
+							instancePath: t + "/presentation/cornerRadius",
+							schemaPath: "#/properties/presentation/properties/cornerRadius/type",
+							keyword: "type",
+							params: { type: "number" },
+							message: "must be number"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+				}
+				if (n.maxRotation !== void 0) {
+					let e = n.maxRotation;
+					if (typeof e == "number" && isFinite(e)) {
+						if (e > 60 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/presentation/maxRotation",
+								schemaPath: "#/properties/presentation/properties/maxRotation/maximum",
+								keyword: "maximum",
+								params: {
+									comparison: "<=",
+									limit: 60
+								},
+								message: "must be <= 60"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e < 0 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/presentation/maxRotation",
+								schemaPath: "#/properties/presentation/properties/maxRotation/minimum",
+								keyword: "minimum",
+								params: {
+									comparison: ">=",
+									limit: 0
+								},
+								message: "must be >= 0"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+					} else {
+						let e = {
+							instancePath: t + "/presentation/maxRotation",
+							schemaPath: "#/properties/presentation/properties/maxRotation/type",
+							keyword: "type",
+							params: { type: "number" },
+							message: "must be number"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+				}
+				if (n.back !== void 0) {
+					let e = n.back;
+					if (typeof e == "string") {
+						if (H(e) > 240) {
+							let e = {
+								instancePath: t + "/presentation/back",
+								schemaPath: "#/properties/presentation/properties/back/maxLength",
+								keyword: "maxLength",
+								params: { limit: 240 },
+								message: "must NOT have more than 240 characters"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (!W.test(e)) {
+							let e = {
+								instancePath: t + "/presentation/back",
+								schemaPath: "#/properties/presentation/properties/back/pattern",
+								keyword: "pattern",
+								params: { pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$" },
+								message: "must match pattern \"^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$\""
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+					} else {
+						let e = {
+							instancePath: t + "/presentation/back",
+							schemaPath: "#/properties/presentation/properties/back/type",
+							keyword: "type",
+							params: { type: "string" },
+							message: "must be string"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+				}
+			} else {
+				let e = {
+					instancePath: t + "/presentation",
+					schemaPath: "#/properties/presentation/type",
+					keyword: "type",
+					params: { type: "object" },
+					message: "must be object"
+				};
+				a === null ? a = [e] : a.push(e), o++;
+			}
+		}
+	} else {
+		let e = {
+			instancePath: t,
+			schemaPath: "#/type",
+			keyword: "type",
+			params: { type: "object" },
+			message: "must be object"
+		};
+		a === null ? a = [e] : a.push(e), o++;
+	}
+	return G.errors = a, o === 0;
+}
+// sdk/src/scene.ts
+function K(e) {
+	if (!B(e)) throw Error("Invalid scene: " + JSON.stringify(B.errors));
+	let t = e, n = /* @__PURE__ */ new Set();
+	for (let e of t.layers) {
+		if (n.has(e.id)) throw Error("Duplicate layer id: " + e.id);
+		n.add(e.id);
+		let t = (e.effects ?? []).map((e) => e.type);
+		if (new Set(t).size !== t.length) throw Error("Duplicate effect: " + e.id);
+		let r = (e.behaviors ?? []).filter((e) => e.type !== "parallax");
+		if (r.length > 1) throw Error("Only one frame driver per layer: " + e.id);
+		if (r.length && e.source.type !== "sequence") throw Error("Frame driver requires sequence");
+		for (let e of r) if (e.type === "lenticular" && e.angleRange[0] >= e.angleRange[1]) throw Error("Invalid angleRange");
+		for (let t of [e.material?.emissionFrames, e.material?.holographicFrames]) if (t && (e.source.type !== "sequence" || t.length !== e.source.frames.length)) throw Error("Auxiliary frame count mismatch");
+	}
+}
+function q(e) {
+	return [.../* @__PURE__ */ new Set([...e.layers.flatMap((e) => [...e.source.type === "image" ? [e.source.path] : e.source.frames, ...Object.values(e.material ?? {}).flat()]), ...e.presentation?.back ? [e.presentation.back] : []])];
+}
+// sdk/src/behavior.ts
+function J(e, t, n) {
+	let r = e.transform, i = r?.position?.[0] ?? t.canvas.width / 2, a = r?.position?.[1] ?? t.canvas.height / 2, o = 0, s = 0, c = 0, l = 0, u = e.source.type === "sequence" ? e.source.frames.length : 1;
+	for (let r of e.behaviors ?? []) {
+		if (r.type === "parallax" && (i += Math.sin(n.yaw % 360 * Math.PI / 180) * r.strength * t.canvas.width, a += Math.sin(n.pitch % 360 * Math.PI / 180) * r.strength * t.canvas.height), r.type === "animation") {
+			let e = Math.max(0, n.time);
+			o = r.loop === !1 ? Math.min(Math.floor(e * r.fps), u - 1) : Math.floor(e % (u / r.fps) * r.fps) % u, s = o;
+		}
+		if (r.type === "lenticular" && u > 1) {
+			let [e, t] = r.angleRange, i = Math.max(0, Math.min(1, (n[r.axis] - e) / (t - e))) * (u - 1);
+			r.transition.type === "flip" ? (o = Math.min(u - 1, Math.floor(i + .5)), s = o) : (o = Math.min(u - 2, Math.floor(i)), s = o + 1, c = Math.max(0, Math.min(1, (i - o - .5) * (t - e) / (u - 1) / (r.transition.widthDegrees ?? 6) + .5)), l = r.transition.type === "stripe" ? r.transition.lensDensity ?? 120 : 0);
+		}
+	}
+	return {
+		x: i,
+		y: a,
+		anchor: r?.anchor ?? [.5, .5],
+		scale: r?.scale ?? [1, 1],
+		rotation: (r?.rotation ?? 0) * Math.PI / 180,
+		opacity: e.opacity ?? 1,
+		frameIndex: o,
+		nextFrame: s,
+		mix: c,
+		stripeDensity: l
+	};
+}
+// sdk/src/shaders.ts
+var Y = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", te = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1))))src=vec4(0);\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  float phase=q.x*.62+q.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float band=pow(max(0.,1.-abs(fract(phase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){vec4 hm=texture(holoMask,q);if(fm>0.)hm=mix(hm,texture(nextHoloMask,q),fm);coverage=hm.r*hm.a;}\n   vec3 straight=src.rgb/max(src.a,.000001);\n   straight=mix(straight,straight*(.64+spectrum*.7)+spectrum*.07,clamp(band*.48*holographic*coverage,0.,1.));\n   src.rgb=straight*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){vec4 em=texture(emissionMask,q);if(fm>0.)em=mix(em,texture(nextEmissionMask,q),fm);line=em.r*em.a;}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   src.rgb+=(spectrum*.85+vec3(.15))*line*src.a*contour*8.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));}", ne = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image,bloom;uniform float bloomIntensity;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){vec4 c=texture(image,uv);vec3 glow=bloomIntensity>0.?texture(bloom,uv).rgb*bloomIntensity:vec3(0);float a=clamp(c.a+max(max(glow.r,glow.g),glow.b),0.,1.);color=vec4(srgb(clamp((c.rgb+glow)/max(a,.000001),0.,1.))*a,a);}", X = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
+// sdk/src/renderer.ts
+function Z({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
+	let r = e.getContext("webgl2", {
+		alpha: !0,
+		premultipliedAlpha: !0,
+		antialias: !1,
+		preserveDrawingBuffer: !0
+	});
+	if (!r) throw Error("WebGL2 unavailable");
+	if (!Number.isFinite(t) || t <= 0) throw Error("Invalid pixelRatio");
+	let i = !1, a = 0, o, s = /* @__PURE__ */ new Map(), c = [], l = [], u = !1, d = 0, f = e.width, p = e.height, m = {
+		yaw: 0,
+		pitch: 0,
+		time: 0
+	}, h = [], g = [];
+	function _() {
+		if (i) throw Error("Renderer disposed");
+		if (r.isContextLost()) throw Error("WebGL context lost: recreate renderer");
+	}
+	function v(e, t) {
+		let n = r.createShader(e);
+		if (h.push(n), r.shaderSource(n, t), r.compileShader(n), !r.getShaderParameter(n, r.COMPILE_STATUS)) throw Error(r.getShaderInfoLog(n) || "Shader error");
+		return n;
+	}
+	function y(e) {
+		let t = r.createProgram();
+		if (g.push(t), r.attachShader(t, v(r.VERTEX_SHADER, Y)), r.attachShader(t, v(r.FRAGMENT_SHADER, e)), r.linkProgram(t), !r.getProgramParameter(t, r.LINK_STATUS)) throw Error(r.getProgramInfoLog(t) || "Link error");
+		return t;
+	}
+	let b, x, S;
+	try {
+		b = y(te), x = y(ne), S = y(X);
+	} catch (e) {
+		throw h.forEach((e) => r.deleteShader(e)), g.forEach((e) => r.deleteProgram(e)), e;
+	}
+	let C = r.createVertexArray();
+	r.bindVertexArray(C);
+	function w() {
+		let e = r.createTexture();
+		if (!e) throw Error("Texture allocation failed");
+		return r.bindTexture(r.TEXTURE_2D, e), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_MIN_FILTER, r.LINEAR), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_MAG_FILTER, r.LINEAR), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_WRAP_S, r.CLAMP_TO_EDGE), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_WRAP_T, r.CLAMP_TO_EDGE), e;
+	}
+	function T(e) {
+		e.forEach((e) => {
+			r.deleteFramebuffer(e.framebuffer), r.deleteTexture(e.texture);
+		});
+	}
+	function E(i, a) {
+		if (_(), ![i, a].every((e) => Number.isFinite(e) && e > 0)) throw Error("Invalid render size");
+		let o = Math.max(1, Math.round(i * t)), s = Math.max(1, Math.round(a * t));
+		if (o > r.getParameter(r.MAX_TEXTURE_SIZE) || s > r.getParameter(r.MAX_TEXTURE_SIZE) || o * s * (u ? 40 : 8) + d > n) throw Error("Render size exceeds texture budget");
+		if (e.width === o && e.height === s && c.length) return;
+		let m = [];
+		try {
+			for (let e = 0; e < 2; e++) {
+				let e = w(), t = r.createFramebuffer(), n = {
+					texture: e,
+					framebuffer: t,
+					width: o,
+					height: s
+				};
+				if (m.push(n), r.texImage2D(r.TEXTURE_2D, 0, u ? r.RGBA16F : r.RGBA8, o, s, 0, r.RGBA, u ? r.HALF_FLOAT : r.UNSIGNED_BYTE, null), r.bindFramebuffer(r.FRAMEBUFFER, t), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT0, r.TEXTURE_2D, e, 0), r.checkFramebufferStatus(r.FRAMEBUFFER) !== r.FRAMEBUFFER_COMPLETE) throw Error("Framebuffer unavailable");
+			}
+		} catch (e) {
+			throw T(m), e;
+		}
+		T(c), T(l), l = [], c = m, e.width = o, e.height = s, f = i, p = a, r.bindFramebuffer(r.FRAMEBUFFER, null);
+	}
+	function D(e, t) {
+		return r.getUniformLocation(e, t);
+	}
+	function O(e, t = 0) {
+		r.activeTexture(r.TEXTURE0 + t), r.bindTexture(r.TEXTURE_2D, e);
+	}
+	return {
+		async loadScene(t, i) {
+			_(), K(t);
+			let f = structuredClone(t), p = !!f.postEffects?.length || f.layers.some((e) => e.effects?.some((e) => e.type === "contourGlow" && e.intensity > 0));
+			if (p && !r.getExtension("EXT_color_buffer_float")) throw Error("HDR/Bloom requires EXT_color_buffer_float");
+			let m = ++a, h = /* @__PURE__ */ new Map(), g = 0;
+			try {
+				for (let t of q(f)) {
+					let o;
+					try {
+						o = await i(t);
+					} catch (e) {
+						throw Error("Asset " + t + ": " + String(e));
+					}
+					if (_(), m !== a) throw Error("Scene load superseded");
+					if (o.size > 67108864) throw Error("Asset too large: " + t);
+					let s = URL.createObjectURL(o), c = new Image();
+					try {
+						if (c.src = s, await c.decode(), _(), m !== a) throw Error("Scene load superseded");
+						if (c.width > r.getParameter(r.MAX_TEXTURE_SIZE) || c.height > r.getParameter(r.MAX_TEXTURE_SIZE)) throw Error("Texture too large: " + t);
+						if (g += c.width * c.height * 4, g + e.width * e.height * (p ? 40 : 8) > n) throw Error("Texture memory budget exceeded");
+						let i = w();
+						h.set(t, {
+							texture: i,
+							width: c.width,
+							height: c.height
+						}), r.pixelStorei(r.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !1), r.pixelStorei(r.UNPACK_FLIP_Y_WEBGL, !1), r.texImage2D(r.TEXTURE_2D, 0, r.RGBA8, r.RGBA, r.UNSIGNED_BYTE, c);
+					} catch (e) {
+						throw Error("Asset " + t + ": " + String(e));
+					} finally {
+						URL.revokeObjectURL(s);
+					}
+				}
+				for (let e of f.layers) {
+					let t = e.source.type === "image" ? e.source.path : e.source.frames[0], n = h.get(t);
+					for (let t of Object.values(e.material ?? {}).flat()) {
+						let r = h.get(t);
+						if (r.width !== n.width || r.height !== n.height) throw Error("Material dimensions mismatch: " + e.id);
+					}
+					if (e.source.type === "sequence") {
+						let t = h.get(e.source.frames[0]);
+						for (let n of [
+							...e.source.frames,
+							...e.material?.emissionFrames ?? [],
+							...e.material?.holographicFrames ?? []
+						]) {
+							let r = h.get(n);
+							if (r.width !== t.width || r.height !== t.height) throw Error("Sequence dimensions mismatch: " + e.id);
+						}
+					}
+				}
+				s.forEach((e) => r.deleteTexture(e.texture)), s = h, o = f, d = g, u !== p && (T(c), c = [], T(l), l = [], u = p);
+			} catch (e) {
+				throw h.forEach((e) => r.deleteTexture(e.texture)), e;
+			}
+		},
+		setInput(e) {
+			_();
+			for (let t of [
+				"yaw",
+				"pitch",
+				"time"
+			]) if (e[t] !== void 0 && !Number.isFinite(e[t])) throw Error("Invalid input: " + t);
+			if (e.pointer && ![e.pointer.x, e.pointer.y].every(Number.isFinite)) throw Error("Invalid pointer");
+			m = {
+				...m,
+				...e
+			};
+		},
+		resize: E,
+		render() {
+			if (_(), !o) throw Error("No scene loaded");
+			c.length || E(f, p), r.bindVertexArray(C), r.disable(r.BLEND), r.viewport(0, 0, e.width, e.height), r.bindFramebuffer(r.FRAMEBUFFER, c[0].framebuffer);
+			let t = o.canvas.background ?? "#00000000", n = [
+				0,
+				2,
+				4,
+				6
+			].map((e, n) => n === 3 && t.length === 7 ? 1 : parseInt(t.slice(e + 1, e + 3), 16) / 255), i = (e) => e <= .04045 ? e / 12.92 : ((e + .055) / 1.055) ** 2.4;
+			r.clearColor(i(n[0]) * n[3], i(n[1]) * n[3], i(n[2]) * n[3], n[3]), r.clear(r.COLOR_BUFFER_BIT);
+			let a = 0;
+			r.useProgram(b), r.uniform1i(D(b, "image"), 0), r.uniform1i(D(b, "previous"), 1), r.uniform2f(D(b, "canvasSize"), o.canvas.width, o.canvas.height);
+			for (let e of o.layers) {
+				let t = J(e, o, m), n = e.source.type === "image" ? [e.source.path] : e.source.frames, i = s.get(n[t.frameIndex]), l = s.get(n[t.nextFrame]), u = e.material ?? {}, d = u.holographicFrames?.[t.frameIndex] ?? u.holographicMask, f = u.emissionFrames?.[t.frameIndex] ?? u.emissionMask, p = d ? s.get(d) : i, h = f ? s.get(f) : i, g = u.holographicFrames?.[t.nextFrame] ?? u.holographicMask, _ = u.emissionFrames?.[t.nextFrame] ?? u.emissionMask;
+				O(l.texture, 4), O(g ? s.get(g).texture : l.texture, 5), O(_ ? s.get(_).texture : l.texture, 6), r.uniform1i(D(b, "nextImage"), 4), r.uniform1i(D(b, "nextHoloMask"), 5), r.uniform1i(D(b, "nextEmissionMask"), 6), r.uniform1f(D(b, "frameMix"), t.mix), r.uniform1f(D(b, "stripeDensity"), t.stripeDensity), O(p.texture, 2), O(h.texture, 3), r.uniform1i(D(b, "holoMask"), 2), r.uniform1i(D(b, "emissionMask"), 3), r.uniform1f(D(b, "hasHoloMask"), +!!d), r.uniform1f(D(b, "hasEmissionMask"), +!!f), r.uniform1f(D(b, "holographic"), e.effects?.find((e) => e.type === "holographic")?.intensity ?? 0), r.uniform1f(D(b, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(D(b, "view"), Math.sin(m.yaw % 360 * Math.PI / 180) * .65, Math.sin(m.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(D(b, "blendMode"), [
+					"normal",
+					"add",
+					"multiply",
+					"screen"
+				].indexOf(e.blendMode ?? "normal")), O(i.texture), O(c[a].texture, 1);
+				let v = 1 - a;
+				r.bindFramebuffer(r.FRAMEBUFFER, c[v].framebuffer), r.uniform2f(D(b, "imageSize"), i.width, i.height), r.uniform2f(D(b, "position"), t.x, t.y), r.uniform2fv(D(b, "anchor"), t.anchor), r.uniform2fv(D(b, "scale"), t.scale), r.uniform1f(D(b, "angle"), t.rotation), r.uniform1f(D(b, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), a = v;
+			}
+			let u = o.postEffects?.[0]?.intensity ?? 0;
+			if (u > 0) {
+				if (!l.length) for (let t = 0; t < 2; t++) {
+					let t = w(), n = r.createFramebuffer(), i = Math.max(1, Math.round(e.width / 2)), a = Math.max(1, Math.round(e.height / 2)), o = {
+						texture: t,
+						framebuffer: n,
+						width: i,
+						height: a
+					};
+					if (l.push(o), r.texImage2D(r.TEXTURE_2D, 0, r.RGBA16F, i, a, 0, r.RGBA, r.HALF_FLOAT, null), r.bindFramebuffer(r.FRAMEBUFFER, n), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT0, r.TEXTURE_2D, t, 0), r.checkFramebufferStatus(r.FRAMEBUFFER) !== r.FRAMEBUFFER_COMPLETE) throw Error("Bloom framebuffer unavailable");
+				}
+				r.useProgram(S), r.uniform1i(D(S, "image"), 0);
+				for (let t = 0; t < 2; t++) {
+					let n = l[t];
+					r.bindFramebuffer(r.FRAMEBUFFER, n.framebuffer), r.viewport(0, 0, n.width, n.height), O(t === 0 ? c[a].texture : l[0].texture), r.uniform2f(D(S, "stepSize"), t === 0 ? 2 / e.width : 0, t === 1 ? 2 / e.height : 0), r.uniform1f(D(S, "extract"), +(t === 0)), r.drawArrays(r.TRIANGLES, 0, 3);
+				}
+			}
+			r.bindFramebuffer(r.FRAMEBUFFER, null), r.viewport(0, 0, e.width, e.height), r.useProgram(x), O(c[a].texture), O(u > 0 ? l[1].texture : c[a].texture, 1), r.uniform1i(D(x, "bloom"), 1), r.uniform1f(D(x, "bloomIntensity"), u), r.uniform1i(D(x, "image"), 0), r.drawArrays(r.TRIANGLES, 0, 3);
+		},
+		dispose() {
+			i || (i = !0, a++, s.forEach((e) => r.deleteTexture(e.texture)), s.clear(), T(c), T(l), c = [], l = [], h.forEach((e) => r.deleteShader(e)), g.forEach((e) => r.deleteProgram(e)), r.deleteVertexArray(C), o = void 0);
+		}
+	};
+}
+// frontend/viewer/mount.ts
+async function Q(e, t, n) {
+	let r = document.createElement("canvas");
+	r.style.cssText = "width:100%;height:100%;object-fit:contain;touch-action:none;display:block", r.tabIndex = 0, r.setAttribute("aria-label", "Interactive scene. Move or drag; arrows rotate; Enter flips card.");
+	let i = t.presentation, a = document.createElement("div"), o = document.createElement("div");
+	a.style.cssText = "width:100%;height:100%;display:grid;place-items:center;perspective:1000px", o.style.cssText = "position:relative;transform-style:preserve-3d;touch-action:none", a.append(o);
+	let s = document.createElement("div");
+	s.style.cssText = "position:absolute;inset:0;backface-visibility:hidden;overflow:hidden", s.append(r), o.append(s), s.style.borderRadius = "inherit";
+	let c, l = document.createElement("div");
+	l.style.cssText = "position:absolute;bottom:6px;left:6px;display:flex;gap:6px;z-index:2;font:12px system-ui";
+	let u = document.createElement("button");
+	u.textContent = "启用倾斜", u.setAttribute("aria-pressed", "false"), l.append(u), e.style.position = "relative", e.replaceChildren(a, l);
+	let d = Z({
+		canvas: r,
+		pixelRatio: Math.min(devicePixelRatio || 1, 2)
+	}), f = new AbortController(), p = f.signal, m = t.layers.some((e) => e.behaviors?.some((e) => e.type === "animation")), h = performance.now(), g = 0, _ = !1, v = 0, y = 0, b = !1, x, S = !1, C = (e) => {
+		u.textContent = e;
+	}, w = () => {
+		_ || (d.setInput({
+			yaw: v,
+			pitch: y,
+			time: (performance.now() - h) / 1e3
+		}), i && (o.style.transform = `rotateX(${-y}deg) rotateY(${v + (b ? 180 : 0)}deg)`), d.render());
+	}, T = () => {
+		if (_) return;
+		let n = Math.max(1, e.clientWidth), r = Math.max(1, e.clientHeight), a = t.canvas.width / t.canvas.height, s = Math.min(n, r * a), c = s / a;
+		o.style.width = s + "px", o.style.borderRadius = (i?.cornerRadius ?? 0) * s / t.canvas.width + "px", o.style.height = c + "px", d.resize(s, c), d.render();
+	}, E = new ResizeObserver(T), D = () => {
+		_ || (_ = !0, S = !1, f.abort(), cancelAnimationFrame(g), E.disconnect(), d.dispose(), c && URL.revokeObjectURL(c));
+	};
+	try {
+		if (await d.loadScene(t, n), _) throw Error("Mount removed");
+		if (i?.back) {
+			let e = await n(i.back);
+			c = URL.createObjectURL(e);
+			let t = document.createElement("img");
+			t.src = c, await t.decode(), t.alt = "Card back", t.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;transform:rotateY(180deg)", t.style.borderRadius = "inherit", o.append(t);
+		}
+		T(), E.observe(e);
+		let s = i?.maxRotation ?? 30, l = (e) => Math.max(-s, Math.min(s, e));
+		a.addEventListener("pointermove", (e) => {
+			if (e.pointerType === "touch" && e.buttons === 0) return;
+			let t = a.getBoundingClientRect();
+			v = l(((e.clientX - t.left) / t.width - .5) * s * 2), y = l(((e.clientY - t.top) / t.height - .5) * s * 2), w();
+		}, { signal: p });
+		let f;
+		if (a.addEventListener("pointerdown", (e) => {
+			o.contains(e.target) && (f = {
+				x: e.clientX,
+				y: e.clientY
+			}, a.setPointerCapture(e.pointerId));
+		}, { signal: p }), a.addEventListener("pointerup", (e) => {
+			i?.back && f && Math.hypot(e.clientX - f.x, e.clientY - f.y) < 5 && (b = !b, w()), f = void 0;
+		}, { signal: p }), a.addEventListener("pointerleave", () => {
+			S || (v = y = 0, w());
+		}, { signal: p }), r.addEventListener("keydown", (e) => {
+			(e.key === "Enter" || e.key === " ") && i?.back && (e.preventDefault(), b = !b, w()), e.key.startsWith("Arrow") && (e.preventDefault(), v = l(v + (e.key === "ArrowLeft" ? -5 : e.key === "ArrowRight" ? 5 : 0)), y = l(y + (e.key === "ArrowUp" ? -5 : e.key === "ArrowDown" ? 5 : 0)), w());
+		}, { signal: p }), window.addEventListener("deviceorientation", (e) => {
+			if (!S || document.hidden || f || e.beta === null || e.gamma === null || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
+			x ??= {
+				beta: e.beta,
+				gamma: e.gamma
+			};
+			let t = (e) => ((e + 180) % 360 + 360) % 360 - 180, n = t(e.beta - x.beta), r = t(e.gamma - x.gamma), i = (screen.orientation?.angle ?? 0) * Math.PI / 180;
+			v = l(r * Math.cos(i) - n * Math.sin(i)), y = l(n * Math.cos(i) + r * Math.sin(i)), w();
+		}, { signal: p }), screen.orientation?.addEventListener("change", () => {
+			x = void 0;
+		}, { signal: p }), document.addEventListener("visibilitychange", () => {
+			x = void 0;
+		}, { signal: p }), u.addEventListener("click", async () => {
+			if (S) {
+				S = !1, u.setAttribute("aria-pressed", "false"), C("启用倾斜");
+				return;
+			}
+			if (!isSecureContext) {
+				C("倾斜需要 HTTPS");
+				return;
+			}
+			let e = globalThis.DeviceOrientationEvent;
+			if (!e) C("设备无倾斜传感器");
+			else try {
+				if ((e.requestPermission ? await e.requestPermission() : "granted") !== "granted") {
+					C("倾斜权限未获允许");
+					return;
+				}
+				S = !0, x = void 0, u.setAttribute("aria-pressed", "true"), C("倾斜已启用（待设备数据）");
+			} catch {
+				C("倾斜权限不可用");
+			}
+		}, { signal: p }), m) {
+			let e = () => {
+				_ || (document.hidden || w(), g = requestAnimationFrame(e));
+			};
+			g = requestAnimationFrame(e);
+		}
+		return r.dataset.ready = "true", {
+			renderer: d,
+			canvas: r,
+			dispose: D
+		};
+	} catch (t) {
+		throw D(), e.contains(r) && (e.textContent = String(t)), t;
+	}
+}
+// frontend/viewer/viewer.ts
+async function $(e, t) {
+	if (t.size > 0x8000000) throw Error("Package exceeds 128 MiB");
+	let n = 0, r = z(new Uint8Array(await t.arrayBuffer()), { filter: (e) => {
+		if (n += e.originalSize, n > 268435456 || e.originalSize > 67108864) throw Error("Expanded package too large");
+		return e.name === "manifest.json" || /^assets\/[A-Za-z0-9_./-]+$/.test(e.name);
+	} });
+	if (!r["manifest.json"]) throw Error("Missing manifest.json");
+	let i = JSON.parse(new TextDecoder().decode(r["manifest.json"]));
+	K(i);
+	for (let e of q(i)) if (!r[e]) throw Error("Missing asset: " + e);
+	return Q(e, i, async (e) => new Blob([new Uint8Array(r[e])], { type: /\.webp$/.test(e) ? "image/webp" : /\.jpe?g$/.test(e) ? "image/jpeg" : "image/png" }));
+}
+export { Q as mountScene, $ as openPackage };

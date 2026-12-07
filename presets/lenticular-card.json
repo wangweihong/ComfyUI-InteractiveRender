@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "name": "Three costumes",
+  "canvas": {
+    "width": 320,
+    "height": 480
+  },
+  "layers": [
+    {
+      "id": "moving_plate",
+      "source": {
+        "type": "sequence",
+        "frames": [
+          "assets/sequence/costume-0.png",
+          "assets/sequence/costume-1.png",
+          "assets/sequence/costume-2.png"
+        ]
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.06
+        },
+        {
+          "type": "lenticular",
+          "axis": "yaw",
+          "angleRange": [
+            -30,
+            30
+          ],
+          "transition": {
+            "type": "flip",
+            "widthDegrees": 6,
+            "lensDensity": 120
+          }
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "type": "card",
+    "cornerRadius": 16,
+    "maxRotation": 30,
+    "back": "assets/back.png"
+  }
+}

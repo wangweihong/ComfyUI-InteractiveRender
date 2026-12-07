@@ -1,0 +1,1142 @@
+{
+  "id": "32451bdb-4603-4163-89eb-43636d9b96d1",
+  "revision": 0,
+  "last_node_id": 16,
+  "last_link_id": 14,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Load Image - 第1帧（共用序列）",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "interactive-render/sequence/costume-0.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "interactive-render/sequence/costume-0.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        320
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Load Image - 第2帧（共用序列）",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "interactive-render/sequence/costume-1.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "interactive-render/sequence/costume-1.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 3,
+      "type": "ImageBatch",
+      "pos": [
+        340,
+        320
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像1",
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "localized_name": "图像2",
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Image Batch - 按序组合帧",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ImageBatch"
+      }
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        640
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Load Image - 第3帧（共用序列）",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "interactive-render/sequence/costume-2.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "interactive-render/sequence/costume-2.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 5,
+      "type": "ImageBatch",
+      "pos": [
+        340,
+        640
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像1",
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "localized_name": "图像2",
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Image Batch - 按序组合帧",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ImageBatch"
+      }
+    },
+    {
+      "id": 6,
+      "type": "IRSequenceLayer",
+      "pos": [
+        680,
+        0
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "IR Sequence Layer - 同一批素材的统一来源",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRSequenceLayer"
+      },
+      "widgets_values": [
+        "moving_plate",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "moving_plate",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 7,
+      "type": "IRLayerParallax",
+      "pos": [
+        1000,
+        0
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 6
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "IR Layer Parallax - 图层视差",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerParallax"
+      },
+      "widgets_values": [
+        0.06
+      ],
+      "widgets_values_named": {
+        "strength": 0.06
+      }
+    },
+    {
+      "id": 8,
+      "type": "IRLayerLenticular",
+      "pos": [
+        1320,
+        0
+      ],
+      "size": [
+        270,
+        178
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 7
+        },
+        {
+          "localized_name": "axis",
+          "name": "axis",
+          "type": "COMBO",
+          "widget": {
+            "name": "axis"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "min_angle",
+          "name": "min_angle",
+          "type": "FLOAT",
+          "widget": {
+            "name": "min_angle"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "max_angle",
+          "name": "max_angle",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_angle"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "transition",
+          "name": "transition",
+          "type": "COMBO",
+          "widget": {
+            "name": "transition"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width_degrees",
+          "name": "width_degrees",
+          "type": "FLOAT",
+          "widget": {
+            "name": "width_degrees"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lens_density",
+          "name": "lens_density",
+          "type": "FLOAT",
+          "widget": {
+            "name": "lens_density"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "IR Layer Lenticular - 角度驱动统一序列",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRLayerLenticular"
+      },
+      "widgets_values": [
+        "yaw",
+        -30,
+        30,
+        "flip",
+        6,
+        120
+      ],
+      "widgets_values_named": {
+        "axis": "yaw",
+        "min_angle": -30,
+        "max_angle": 30,
+        "transition": "flip",
+        "width_degrees": 6,
+        "lens_density": 120
+      }
+    },
+    {
+      "id": 9,
+      "type": "IRMergeLayers",
+      "pos": [
+        1800,
+        0
+      ],
+      "size": [
+        165,
+        66
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 8
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": null
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 有序合成",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 10,
+      "type": "IRCreateScene",
+      "pos": [
+        2140,
+        420
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "type": "IR_LAYERS",
+          "link": 9
+        },
+        {
+          "localized_name": "name",
+          "name": "name",
+          "type": "STRING",
+          "widget": {
+            "name": "name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "type": "STRING",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_SCENE",
+          "name": "IR_SCENE",
+          "type": "IR_SCENE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "IR Create Scene - 画布与场景",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRCreateScene"
+      },
+      "widgets_values": [
+        "Three costumes",
+        320,
+        480,
+        "#00000000"
+      ],
+      "widgets_values_named": {
+        "name": "Three costumes",
+        "width": 320,
+        "height": 480,
+        "background": "#00000000"
+      }
+    },
+    {
+      "id": 11,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        420
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Load Image - 原创背面",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "interactive-render/back.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "interactive-render/back.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 12,
+      "type": "IRCardPresentation",
+      "pos": [
+        2820,
+        420
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 10
+        },
+        {
+          "localized_name": "back",
+          "name": "back",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "localized_name": "corner_radius",
+          "name": "corner_radius",
+          "type": "FLOAT",
+          "widget": {
+            "name": "corner_radius"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "max_rotation",
+          "name": "max_rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_rotation"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_SCENE",
+          "name": "IR_SCENE",
+          "type": "IR_SCENE",
+          "links": [
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "title": "IR Card Presentation - 圆角倾斜与翻面",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRCardPresentation"
+      },
+      "widgets_values": [
+        16,
+        30
+      ],
+      "widgets_values_named": {
+        "corner_radius": 16,
+        "max_rotation": 30
+      }
+    },
+    {
+      "id": 13,
+      "type": "IRPreviewScene",
+      "pos": [
+        3200,
+        100
+      ],
+      "size": [
+        360,
+        400
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 12
+        }
+      ],
+      "outputs": [],
+      "title": "IR Preview Scene - 实时交互预览",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRPreviewScene"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "ir_preview": ""
+      }
+    },
+    {
+      "id": 14,
+      "type": "IRExportHTML",
+      "pos": [
+        3200,
+        600
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 13
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "IR Export HTML - 离线 HTML",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRExportHTML"
+      },
+      "widgets_values": [
+        "05_lenticular_card"
+      ],
+      "widgets_values_named": {
+        "filename": "05_lenticular_card"
+      }
+    },
+    {
+      "id": 15,
+      "type": "IRExportPackage",
+      "pos": [
+        3200,
+        1100
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 14
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "IR Export Package - 可移植 ZIP",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "IRExportPackage"
+      },
+      "widgets_values": [
+        "05_lenticular_card"
+      ],
+      "widgets_values_named": {
+        "filename": "05_lenticular_card"
+      }
+    },
+    {
+      "id": 16,
+      "type": "Note",
+      "pos": [
+        0,
+        -240
+      ],
+      "size": [
+        600,
+        220
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note - 工作流来源与使用说明",
+      "properties": {},
+      "widgets_values": [
+        "技术来源：https://github.com/LerSent001/holo-card\n参考 commit：9d2b79997c2cb97453777ea6225b369e747cb1ce\nhttps://docs.comfy.org/custom-nodes/backend/images_and_masks\nhttps://docs.comfy.org/custom-nodes/backend/more_on_inputs\nhttps://docs.comfy.org/custom-nodes/js/javascript_overview\nhttps://github.com/Comfy-Org/ComfyUI_frontend/blob/main/src/scripts/domWidget.ts\n场景 SDK 独立于 ComfyUI。测试素材由本项目绘制，无需模型。\n输入在最左侧；导出到 output/interactive-render/exports。"
+      ],
+      "widgets_values_named": {
+        "text": "技术来源：https://github.com/LerSent001/holo-card\n场景 SDK 独立于 ComfyUI；测试素材由本项目绘制，无需模型。\n输入位于最左侧；导出到 output/interactive-render/exports。\nhttps://docs.comfy.org/custom-nodes/backend/images_and_masks"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      1,
+      "IMAGE"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      7,
+      7,
+      0,
+      8,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      8,
+      8,
+      0,
+      9,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      9,
+      9,
+      0,
+      10,
+      0,
+      "IR_LAYERS"
+    ],
+    [
+      10,
+      10,
+      0,
+      12,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      11,
+      11,
+      0,
+      12,
+      1,
+      "IMAGE"
+    ],
+    [
+      12,
+      12,
+      0,
+      13,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      13,
+      12,
+      0,
+      14,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      14,
+      12,
+      0,
+      15,
+      0,
+      "IR_SCENE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.4,
+      "offset": [
+        100,
+        260
+      ]
+    }
+  },
+  "version": 0.4
+}

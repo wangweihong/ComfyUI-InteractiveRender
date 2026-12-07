@@ -1,0 +1,332 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/layer-0.png"
+    },
+    "_meta": {
+      "title": "Load Image - 第1层素材"
+    }
+  },
+  "2": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "mask": [
+        "1",
+        1
+      ],
+      "layer_id": "plane_0",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - 第1层"
+    }
+  },
+  "3": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "2",
+        0
+      ],
+      "strength": -0.15
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 独立视差"
+    }
+  },
+  "4": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 按顺序叠加"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/layer-1.png"
+    },
+    "_meta": {
+      "title": "Load Image - 第2层素材"
+    }
+  },
+  "12": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "11",
+        0
+      ],
+      "mask": [
+        "11",
+        1
+      ],
+      "layer_id": "plane_1",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - 第2层"
+    }
+  },
+  "13": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "12",
+        0
+      ],
+      "strength": -0.08
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 独立视差"
+    }
+  },
+  "14": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "13",
+        0
+      ],
+      "layers": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 按顺序叠加"
+    }
+  },
+  "21": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/layer-2.png"
+    },
+    "_meta": {
+      "title": "Load Image - 第3层素材"
+    }
+  },
+  "22": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "21",
+        0
+      ],
+      "mask": [
+        "21",
+        1
+      ],
+      "layer_id": "plane_2",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - 第3层"
+    }
+  },
+  "23": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "22",
+        0
+      ],
+      "strength": 0.04
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 独立视差"
+    }
+  },
+  "24": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "23",
+        0
+      ],
+      "layers": [
+        "14",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 按顺序叠加"
+    }
+  },
+  "31": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/layer-3.png"
+    },
+    "_meta": {
+      "title": "Load Image - 第4层素材"
+    }
+  },
+  "32": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "31",
+        0
+      ],
+      "mask": [
+        "31",
+        1
+      ],
+      "layer_id": "plane_3",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - 第4层"
+    }
+  },
+  "33": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "32",
+        0
+      ],
+      "strength": 0.12
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 独立视差"
+    }
+  },
+  "34": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "33",
+        0
+      ],
+      "layers": [
+        "24",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 按顺序叠加"
+    }
+  },
+  "41": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "interactive-render/layer-4.png"
+    },
+    "_meta": {
+      "title": "Load Image - 第5层素材"
+    }
+  },
+  "42": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "41",
+        0
+      ],
+      "mask": [
+        "41",
+        1
+      ],
+      "layer_id": "plane_4",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - 第5层"
+    }
+  },
+  "43": {
+    "class_type": "IRLayerParallax",
+    "inputs": {
+      "layer": [
+        "42",
+        0
+      ],
+      "strength": 0.02
+    },
+    "_meta": {
+      "title": "IR Layer Parallax - 独立视差"
+    }
+  },
+  "44": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "43",
+        0
+      ],
+      "layers": [
+        "34",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 按顺序叠加"
+    }
+  },
+  "100": {
+    "class_type": "IRCreateScene",
+    "inputs": {
+      "layers": [
+        "44",
+        0
+      ],
+      "name": "02_parallax_scene",
+      "width": 320,
+      "height": 480,
+      "background": "#00000000"
+    },
+    "_meta": {
+      "title": "IR Create Scene - 场景尺寸与背景"
+    }
+  },
+  "101": {
+    "class_type": "IRPreviewScene",
+    "inputs": {
+      "scene": [
+        "100",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Preview Scene - 实时交互预览"
+    }
+  },
+  "102": {
+    "class_type": "IRExportHTML",
+    "inputs": {
+      "scene": [
+        "100",
+        0
+      ],
+      "filename": "02_parallax_scene"
+    },
+    "_meta": {
+      "title": "IR Export HTML - 离线单文件"
+    }
+  },
+  "103": {
+    "class_type": "IRExportPackage",
+    "inputs": {
+      "scene": [
+        "100",
+        0
+      ],
+      "filename": "02_parallax_scene"
+    },
+    "_meta": {
+      "title": "IR Export Package - 可移植场景包"
+    }
+  }
+}

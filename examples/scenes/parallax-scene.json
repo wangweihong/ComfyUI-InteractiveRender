@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "name": "Five-layer night city",
+  "canvas": {
+    "width": 320,
+    "height": 480,
+    "background": "#00000000"
+  },
+  "layers": [
+    {
+      "id": "plane_10",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-0.png"
+      },
+      "transform": {
+        "scale": [
+          1.18,
+          1.18
+        ]
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": -0.15
+        }
+      ]
+    },
+    {
+      "id": "plane_11",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-1.png"
+      },
+      "transform": {
+        "scale": [
+          1.18,
+          1.18
+        ]
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": -0.08
+        }
+      ]
+    },
+    {
+      "id": "plane_12",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-2.png"
+      },
+      "transform": {},
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.04
+        }
+      ]
+    },
+    {
+      "id": "plane_13",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-3.png"
+      },
+      "transform": {},
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.12
+        }
+      ]
+    },
+    {
+      "id": "plane_14",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-4.png"
+      },
+      "transform": {},
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.02
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+export interface RenderInput {
+    yaw: number;
+    pitch: number;
+    time: number;
+    pointer?: {
+        x: number;
+        y: number;
+    };
+}
+export type AssetResolver = (path: string) => Promise<Blob>;
+export interface Transform {
+    position?: [number, number];
+    anchor?: [number, number];
+    scale?: [number, number];
+    rotation?: number;
+}
+export interface Parallax {
+    type: "parallax";
+    strength: number;
+}
+export type Source = {
+    type: "image";
+    path: string;
+} | {
+    type: "sequence";
+    frames: string[];
+};
+export type Behavior = Parallax | {
+    type: "lenticular";
+    axis: "yaw" | "pitch";
+    angleRange: [number, number];
+    transition: {
+        type: "flip" | "crossfade" | "stripe";
+        widthDegrees?: number;
+        lensDensity?: number;
+    };
+} | {
+    type: "animation";
+    fps: number;
+    loop?: boolean;
+};
+export interface Layer {
+    id: string;
+    source: Source;
+    transform?: Transform;
+    opacity?: number;
+    blendMode?: "normal" | "add" | "multiply" | "screen";
+    behaviors?: Behavior[];
+    material?: {
+        holographicMask?: string;
+        emissionMask?: string;
+        emissionFrames?: string[];
+        holographicFrames?: string[];
+    };
+    effects?: {
+        type: "holographic" | "contourGlow";
+        intensity: number;
+    }[];
+}
+export interface SceneManifest {
+    version: "1.0";
+    name: string;
+    canvas: {
+        width: number;
+        height: number;
+        background?: string;
+    };
+    layers: Layer[];
+    postEffects?: {
+        type: "bloom";
+        intensity: number;
+    }[];
+    presentation?: {
+        type: "card";
+        cornerRadius?: number;
+        maxRotation?: number;
+        back?: string;
+    };
+}
+export interface RendererOptions {
+    canvas: HTMLCanvasElement;
+    pixelRatio?: number;
+    maxTextureBytes?: number;
+}
+export interface Renderer {
+    loadScene(manifest: SceneManifest, resolve: AssetResolver): Promise<void>;
+    setInput(input: Partial<RenderInput>): void;
+    resize(width: number, height: number): void;
+    render(): void;
+    dispose(): void;
+}

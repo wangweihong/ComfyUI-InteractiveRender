@@ -1,0 +1,184 @@
+{
+  "version": "1.0",
+  "name": "Masked optical materials",
+  "canvas": {
+    "width": 320,
+    "height": 480
+  },
+  "presentation": {
+    "type": "card",
+    "cornerRadius": 16,
+    "maxRotation": 25,
+    "back": "assets/back.png"
+  },
+  "layers": [
+    {
+      "id": "optical_plane_0",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-0.png"
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": -0.12
+        }
+      ],
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 0.2
+        }
+      ],
+      "material": {
+        "holographicMask": "assets/foil-mask.png"
+      }
+    },
+    {
+      "id": "optical_plane_1",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-1.png"
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": -0.06
+        }
+      ],
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 0.25
+        }
+      ],
+      "material": {
+        "holographicMask": "assets/foil-mask.png"
+      }
+    },
+    {
+      "id": "optical_plane_2",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-2.png"
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.05
+        }
+      ],
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 0.4
+        },
+        {
+          "type": "contourGlow",
+          "intensity": 0.5
+        }
+      ],
+      "material": {
+        "holographicMask": "assets/foil-mask.png"
+      }
+    },
+    {
+      "id": "optical_plane_3",
+      "source": {
+        "type": "image",
+        "path": "assets/weapon.png"
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.1
+        }
+      ],
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 0.8
+        },
+        {
+          "type": "contourGlow",
+          "intensity": 0.5
+        }
+      ],
+      "material": {
+        "holographicMask": "assets/foil-mask.png"
+      }
+    },
+    {
+      "id": "optical_plane_4",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-3.png"
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.14
+        }
+      ],
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 0.3
+        }
+      ],
+      "material": {
+        "holographicMask": "assets/foil-mask.png"
+      }
+    },
+    {
+      "id": "optical_plane_5",
+      "source": {
+        "type": "image",
+        "path": "assets/layer-4.png"
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.02
+        }
+      ],
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 1
+        }
+      ],
+      "material": {
+        "holographicMask": "assets/foil-mask.png"
+      }
+    },
+    {
+      "id": "optical_plane_6",
+      "source": {
+        "type": "image",
+        "path": "assets/type.png"
+      },
+      "behaviors": [
+        {
+          "type": "parallax",
+          "strength": 0.03
+        }
+      ],
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 0.5
+        }
+      ],
+      "material": {
+        "holographicMask": "assets/foil-mask.png"
+      }
+    }
+  ],
+  "postEffects": [
+    {
+      "type": "bloom",
+      "intensity": 0.4
+    }
+  ]
+}
