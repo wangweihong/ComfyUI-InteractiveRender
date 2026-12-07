@@ -1,4 +1,28 @@
 import type { Layer, RenderInput, SceneManifest } from "./types";
+/** Continuous, clamped sequence position. Transition policy is applied separately. */
+export function mapAngleToFrame(
+  angle: number,
+  minAngle: number,
+  maxAngle: number,
+  frameCount: number,
+) {
+  if (!Number.isInteger(frameCount) || frameCount < 1)
+    throw Error("Invalid frame count");
+  if (
+    ![angle, minAngle, maxAngle].every(Number.isFinite) ||
+    maxAngle <= minAngle
+  )
+    throw Error("Invalid angle range");
+  const position =
+    Math.max(0, Math.min(1, (angle - minAngle) / (maxAngle - minAngle))) *
+    (frameCount - 1);
+  const currentFrame = Math.floor(position);
+  return {
+    currentFrame,
+    nextFrame: Math.min(currentFrame + 1, frameCount - 1),
+    progress: position - currentFrame,
+  };
+}
 export function evaluateLayer(l: Layer, m: SceneManifest, input: RenderInput) {
   const t = l.transform;
   let x = t?.position?.[0] ?? m.canvas.width / 2,
@@ -29,24 +53,21 @@ export function evaluateLayer(l: Layer, m: SceneManifest, input: RenderInput) {
     }
     if (b.type === "lenticular" && count > 1) {
       const [min, max] = b.angleRange;
-      const raw =
-        Math.max(0, Math.min(1, (input[b.axis] - min) / (max - min))) *
-        (count - 1);
+      const mapped = mapAngleToFrame(input[b.axis], min, max, count);
+      const raw = mapped.currentFrame + mapped.progress;
       if (b.transition.type === "flip") {
         frameIndex = Math.min(count - 1, Math.floor(raw + 0.5));
         nextFrame = frameIndex;
       } else {
-        frameIndex = Math.min(count - 2, Math.floor(raw));
-        nextFrame = frameIndex + 1;
+        frameIndex = mapped.currentFrame;
+        nextFrame = mapped.nextFrame;
+        const spacing = (max - min) / (count - 1);
+        // A transition never extends beyond its adjacent pair. This preserves
+        // pure endpoints and continuity when a long sequence's spacing is <6°.
+        const width = Math.min(spacing, b.transition.widthDegrees ?? 6);
         mix = Math.max(
           0,
-          Math.min(
-            1,
-            ((raw - frameIndex - 0.5) * (max - min)) /
-              (count - 1) /
-              (b.transition.widthDegrees ?? 6) +
-              0.5,
-          ),
+          Math.min(1, ((mapped.progress - 0.5) * spacing) / width + 0.5),
         );
         stripeDensity =
           b.transition.type === "stripe"

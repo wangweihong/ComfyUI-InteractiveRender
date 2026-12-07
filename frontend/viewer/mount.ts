@@ -63,7 +63,9 @@ export async function mountScene(
   const renderer = createRenderer({
     canvas,
     pixelRatio: options.pixelRatio ?? Math.min(devicePixelRatio || 1, 2),
-    maxTextureBytes: options.maxTextureBytes,
+    // Desktop viewer budget accommodates native 16-frame art + synchronized masks.
+    // The SDK itself retains its 256 MiB default and explicit caller override.
+    maxTextureBytes: options.maxTextureBytes ?? 512 * 1024 * 1024,
   });
   const abort = new AbortController(),
     signal = abort.signal;

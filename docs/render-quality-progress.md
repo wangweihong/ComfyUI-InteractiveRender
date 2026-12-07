@@ -11,7 +11,8 @@
 | FIX-04 HDR / dual-scale Bloom | VERIFIED |
 | FIX-05 material masks / visibility | VERIFIED |
 | FIX-06 interaction / appearance | VERIFIED (shared host; installed preview parity follows FIX-08) |
-| FIX-07–10 | TODO |
+| FIX-07 lenticular | VERIFIED |
+| FIX-08–10 | TODO |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -271,3 +272,26 @@ Old immediate-flip assertions failed after continuous motion was introduced; ret
 
 ### Remaining Issues / Acceptance
 PASS for FIX-06's shared-host gate and same-trajectory video. Real mobile sensors and physical GPU performance unverified. The old installed plugin/export files do not certify the new host; installation and export parity are deliberately open for FIX-08. Proceed to FIX-07.
+
+
+## FIX-07: Continuous sequence mapping and filtered card lenses
+
+### Status
+VERIFIED
+
+### Problem / Root Cause
+Original 16-frame / 60-degree scan with width=6 gives mix .166667 at -30 and resets from .833167 to .166667 at -26. Endpoints mix neighboring artwork and every interval jumps. Hard step stripes alias and independently transformed layers shift the lens phase.
+
+### Reference Implementation / Changes
+Public mapAngleToFrame implements the supplied continuous locator with input validation. Flip rounds the position; other transitions clamp width to adjacent spacing, preserving pure endpoints and monotonic/reversible interpolation. Stripe integrates periodic coverage over the derivative pixel footprint, including wrap boundaries, uses a shared card-surface coordinate and a small filtered cylindrical reflection (zero at pure endpoints). The same scalar weight drives artwork, Structure and material masks. SDK default remains 256 MiB; desktop shared host explicitly uses 512 MiB for native 16-frame art + synchronized masks; all targets remain budgeted and over-budget rejects.
+
+### Before / After / Comparison
+Native 1024×1536 screenshots and exact mapping values in `.local/quality/fix07/{before,actual}-*.png` and before-after-mapping.json. Inspected boundary-comparison.jpg: old double contour/motion blend differs across an infinitesimal boundary; current clean silhouette is stable. Inspected discrete-inputs.jpg and real-stripe.png. Sources and derivations are recorded in fixtures/provenance.json. Three genuinely different Qwen illustration subjects are aspect-preserving downscaled when necessary and transparently padded to 1024×1536, never upscaled. Sixteen continuous **camera-animation** frames are native-pixel 1024×1536 crops from the existing 1280×1706 bird subject/background, with matching derived alpha contours; these are not newly generated character animation or human photos.
+
+### Test Results
+Typecheck/build PASS; root Vitest 17 passed; standalone SDK 11 passed; actual ComfyUI pytest 32 passed. Existing sequence/material Chromium 7 passed. New real-image scan + subpixel coverage 2 passed (2.6 minutes); independently displaced shared-phase case 1 passed. 2/3/16 frames × flip/crossfade/stripe, native 1024×1536 framebuffers, forward/reverse exact full-frame fingerprints, nonblank/error-free pixels, all interval boundaries and epsilon neighborhoods, synchronized emission/foil/Structure and Bloom. Boundary mean channel error remains below .01 byte; no thresholds widened. Independent periodic-integral pixel reference differs by at most one byte at subpixel lens frequency. The original source reset and unclean endpoints are reproduced numerically and visually.
+
+Failed attempts retained: helper accidentally placed derivative code in vertex shader (compile failed, moved to fragment); first test used paths missing required assets/ prefix (validator rejected, paths corrected). Initial discrete fixtures from output12/13/14 were pixel-identical, correctly failing the distinct-endpoints assertion; replaced with three independently verified different existing sources and added a distinct-source-hash guard. Kept the same endpoint and continuity assertions. Earlier real16 scan already passed its numerical checks; final full selection reran with corrected discrete inputs.
+
+### Remaining Issues / Acceptance
+PASS for FIX-07. Camera-animation sequence verifies continuous real-image motion; independently generated 16-pose character animation is not claimed. Real physical GPU/mobile throughput remains unverified. Full-profile installed ComfyUI UI test now also passes (4 cases); the previous queue timeout is resolved without interrupting the other job. Continue to FIX-08.
