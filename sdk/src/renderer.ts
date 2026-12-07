@@ -403,10 +403,15 @@ export function createRenderer({
         gl.uniform1i(uniform(layer, "emissionMask"), 3);
         gl.uniform1f(uniform(layer, "hasHoloMask"), hPath ? 1 : 0);
         gl.uniform1f(uniform(layer, "hasEmissionMask"), ePath ? 1 : 0);
+        const optical = l.effects?.find((e) => e.type === "holographic");
+        gl.uniform1f(uniform(layer, "foilStrength"), optical?.foil ?? 1);
         gl.uniform1f(
-          uniform(layer, "holographic"),
-          l.effects?.find((e) => e.type === "holographic")?.intensity ?? 0,
+          uniform(layer, "glitterStrength"),
+          optical?.glitter ?? 0.12,
         );
+        gl.uniform1f(uniform(layer, "starsStrength"), optical?.stars ?? 0.65);
+        gl.uniform1f(uniform(layer, "glareStrength"), optical?.glare ?? 0.12);
+        gl.uniform1f(uniform(layer, "holographic"), optical?.intensity ?? 0);
         gl.uniform1f(
           uniform(layer, "contour"),
           l.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0,

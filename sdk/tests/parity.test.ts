@@ -31,6 +31,25 @@ it("Python and TypeScript accept identical public-contract corpus", () => {
   change((m) => (m.clipMask = "../private.png"));
   change((m) => (m.camera = { type: "perspective", distance: 0 }));
   change((m) => (m.layers[0].clipToCard = "false"));
+  change(
+    (m) =>
+      (m.layers[0].effects = [
+        {
+          type: "holographic",
+          intensity: 1,
+          foil: 1,
+          glitter: 0.12,
+          stars: 0.65,
+          glare: 0.12,
+        },
+      ]),
+  );
+  change(
+    (m) =>
+      (m.layers[0].effects = [
+        { type: "holographic", intensity: 1, stars: -1 },
+      ]),
+  );
   change((m) => (m.name = "🌙".repeat(200)));
   change((m) => (m.name = "🌙".repeat(201)));
   const js = cases.map((m) => {

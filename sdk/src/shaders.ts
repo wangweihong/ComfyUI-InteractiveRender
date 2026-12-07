@@ -6,26 +6,39 @@ export const layerFragment = `#version 300 es
 precision highp float;in vec2 uv;out vec4 color;
 uniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;
 uniform mat3 screenToLayer;uniform float projected,clampOutside;
+uniform float foilStrength,glitterStrength,starsStrength,glareStrength;
 uniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;
 float cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}
 vec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}
+vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}
 vec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}
 vec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}
 float sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}
 vec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);
  if(applyCardClip>.5)src*=cardCoverage();
  if(src.a>0.&&(holographic>0.||contour>0.)){
   vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;
   float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;
   vec3 spectrum=rainbow(phase*2.2);
-  float band=pow(max(0.,1.-abs(fract(phase+.16)-.5)*2.),3.);
+  float bandPhase=optical.x*.65+optical.y*.4+view.x*1.9+view.y*.85;
+  float band=pow(max(0.,1.-abs(fract(bandPhase+.16)-.5)*2.),3.);
   if(holographic>0.){
    float coverage=1.;
    if(hasHoloMask>.5){vec4 hm=texture(holoMask,q);if(fm>0.)hm=mix(hm,texture(nextHoloMask,q),fm);coverage=hm.r*hm.a;}
-   vec3 straight=src.rgb/max(src.a,.000001);
-   straight=mix(straight,straight*(.64+spectrum*.7)+spectrum*.07,clamp(band*.48*holographic*coverage,0.,1.));
-   src.rgb=straight*src.a;
+   // Reference optics modulate artwork in display color, before the
+   // independently composed linear HDR light. Do not tint linear texels.
+   vec3 base=srgb(src.rgb/max(src.a,.000001));
+   base=mix(base,base*(.64+spectrum*.7)+spectrum*.07,band*.48*holographic*coverage*foilStrength);
+   float micro=pow(hash(floor(optical*vec2(620.,868.))),28.);
+   vec2 cell=fract(optical*vec2(24.,34.))-.5;
+   float seed=hash(floor(optical*vec2(24.,34.)));
+   float star=pow(max(0.,1.-abs(cell.x)*18.),14.)*pow(max(0.,1.-abs(cell.y)*2.),6.)+pow(max(0.,1.-abs(cell.y)*18.),14.)*pow(max(0.,1.-abs(cell.x)*2.),6.);
+   base+=spectrum*(star*step(.965,seed)*starsStrength+micro*glitterStrength)*band*holographic*coverage;
+   float glare=pow(max(0.,1.-length((optical-vec2(.5+view.x,.6+view.y))*vec2(1.,.75))),5.);
+   base+=vec3(glare*glareStrength*holographic*coverage);
+   src.rgb=linearize(clamp(base,0.,1.))*src.a;
   }
   if(contour>0.){
    float line;

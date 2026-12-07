@@ -93,7 +93,8 @@ layer["properties"]["effects"] = {
     "items": {
         "oneOf": [
             obj(
-                {"type": {"const": "holographic"}, "intensity": num(0, 3)},
+                {"type": {"const": "holographic"}, "intensity": num(0, 3),
+                 "foil": num(0, 3), "glitter": num(0, 3), "stars": num(0, 3), "glare": num(0, 3)},
                 ["type", "intensity"],
             ),
             obj(

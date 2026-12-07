@@ -7,7 +7,8 @@
 | FIX-00 reference | VERIFIED (user-selected illustrations, Chromium) |
 | FIX-01 base fidelity | VERIFIED |
 | FIX-02 perspective/clipping | VERIFIED |
-| FIX-03–10 | TODO |
+| FIX-03 optical components | VERIFIED (emission/Bloom isolated for FIX-04) |
+| FIX-04–10 | TODO |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -136,3 +137,38 @@ Existing example workflows still need camera/material calibration and installati
 
 ### Acceptance
 PASS. Begin FIX-03; do not declare optical/HDR fidelity from these geometry checks.
+
+## FIX-03: Restore complete optical components
+
+### Status
+VERIFIED (optical component gate; combined HDR acceptance follows FIX-04)
+
+### Problem
+The former shader reused spectrum phase as the light-band phase, tinted linear RGB with a display-space formula and omitted micro glitter, sparse star glints and glare. It could produce a general rainbow tint without the reference's spatial highlights.
+
+### Root Cause
+Only a small portion of the original material formula was migrated. The reference's band coefficients `.65/.4/1.9/.85` differ from its spectral phase `.62/.36/1.9/.8`, and its optical modulation happens before linear HDR-light composition.
+
+### Reference Implementation
+Frozen upstream `rainbow`, `hash`, `band`, 620×868 micro grid, 24×34 sparse cross-glint cells and fifth-power glare; primary local material uses the same spectrum/band/micro/glare formulas but omits stars. Shader math and combination order were transferred, not replaced with a newly invented particle/filter model. The FIX-02 camera provides the same optical view and UV orientation.
+
+### Changes
+Restored each complete formula in the existing WebGL2 layer shader. Added backward-compatible holographic controls `foil`, `glitter`, `stars`, `glare`; all components remain restricted by the layer's configured material coverage and source Alpha. The primary-comparison fixture explicitly sets stars=0 to reflect the installed node; the full upstream star formula remains available and is exercised separately. Other default coefficients come directly from frozen source. No new renderer or node was added. Source masks/structure coordinates stay aligned with the foreground plane; emission gain/display mapping remains isolated to FIX-04.
+
+### Before
+Frozen initial before and `.local/quality/fix02/` retain pre-optics results.
+
+### After
+`.local/quality/fix03/chromium/<fixture>/<angle>.png`; component-isolation images in `.local/quality/fix03/components/{base,foil,glitter,stars,glare,combined}.png`. Same real artwork, resolution and angle for all six. The star detail and component overview were visually inspected at `.local/p45-fix03-star-detail.png` / `.local/p45-fix03-components.jpg`.
+
+### Comparison
+Sparse, small cross-shaped star glints appear in the uncovered background, not as full-frame noise. Glitter stays spatially fixed in source UV; band and glare respond to view. The no-emission comparison `.local/quality/fix03/{local,actual}-glow0.png` was rendered from both real implementations and inspected: frame, image details and primary foil/highlight placement agree without a uniform rainbow veil. The primary's contact shadow difference remains appearance work. All ordinary-image fidelity tests stay exact.
+
+### Test Results
+Build/typecheck PASS; Vitest **11 passed**, including shared Python/TypeScript acceptance/rejection of optical controls; real ComfyUI pytest **31 passed**. Full existing + new Chromium browser suite **28 passed**, component case **1 passed** (six distinct full-resolution rendered components), four angle capture cases **4 passed** and geometry checks **28 passed**. No Firefox rerun.
+
+### Remaining Issues
+The existing combined contour still adds emission into base color and clips it. This is the independently identified FIX-04 pipeline defect, not something compensated with more foil/glare. Emission was disabled for the optical comparison above; combined HDR quality is not claimed. High-frequency hash sampling on untested physical/mobile GPUs remains unverified.
+
+### Acceptance
+PASS for complete optical algorithms and isolated visual comparison. Proceed to FIX-04 to correct combined emission/Bloom mapping before final optical acceptance.

@@ -130,3 +130,51 @@ for (const fixture of JSON.parse(
     });
   }
 }
+
+test("FIX-03 optical components on the same real artwork", async ({
+  page,
+}, testInfo) => {
+  await page.goto(
+    "http://127.0.0.1:8800/tests/visual/harness.html?fixture=qwen-anime-card&engine=actual",
+  );
+  await page.waitForFunction(() => window["ready"]);
+  const hashes = new Set<string>();
+  for (const component of [
+    "base",
+    "foil",
+    "glitter",
+    "stars",
+    "glare",
+    "combined",
+  ]) {
+    await page.evaluate(async (component) => {
+      const m = structuredClone(window["scene"]);
+      m.postEffects = [];
+      m.layers.forEach((layer, index) => {
+        const selected = (name: string, value: number) =>
+          component === name || component === "combined" ? value : 0;
+        layer.effects = [
+          {
+            type: "holographic",
+            intensity: component === "base" ? 0 : 1,
+            foil: index < 2 ? selected("foil", 1) : 0,
+            glitter: index === 0 ? selected("glitter", 0.12) : 0,
+            stars: index === 0 ? selected("stars", 0.65) : 0,
+            glare: selected("glare", index < 2 ? 0.12 : 0.035),
+          },
+        ];
+      });
+      await window["loadVariant"](m);
+    }, component);
+    const capture = await page.evaluate(() => window["capture"](25, 15));
+    expect(capture.error).toBe(0);
+    const bytes = Buffer.from(capture.png.split(",")[1], "base64");
+    hashes.add(hash(bytes));
+    const file = resolve(root, "actual/fix03-components", component + ".png");
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, bytes);
+    await testInfo.attach(component, { body: bytes, contentType: "image/png" });
+  }
+  expect(hashes.size).toBe(6);
+  await page.evaluate(() => window["dispose"]());
+});

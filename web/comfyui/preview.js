@@ -249,6 +249,26 @@ var t = c, n = {
 						type: "number",
 						minimum: 0,
 						maximum: 3
+					},
+					foil: {
+						type: "number",
+						minimum: 0,
+						maximum: 3
+					},
+					glitter: {
+						type: "number",
+						minimum: 0,
+						maximum: 3
+					},
+					stars: {
+						type: "number",
+						minimum: 0,
+						maximum: 3
+					},
+					glare: {
+						type: "number",
+						minimum: 0,
+						maximum: 3
 					}
 				},
 				required: ["type", "intensity"],
@@ -2005,7 +2025,7 @@ function c(e, { instancePath: t = "", parentData: l, parentDataProperty: u, root
 											};
 											f === null ? f = [e] : f.push(e), p++;
 										}
-										for (let n in e) if (n !== "type" && n !== "intensity") {
+										for (let n in e) if (n !== "type" && n !== "intensity" && n !== "foil" && n !== "glitter" && n !== "stars" && n !== "glare") {
 											let e = {
 												instancePath: t + "/layers/" + c + "/effects/" + r,
 												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/additionalProperties",
@@ -2058,6 +2078,166 @@ function c(e, { instancePath: t = "", parentData: l, parentDataProperty: u, root
 												let e = {
 													instancePath: t + "/layers/" + c + "/effects/" + r + "/intensity",
 													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/intensity/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												f === null ? f = [e] : f.push(e), p++;
+											}
+										}
+										if (e.foil !== void 0) {
+											let n = e.foil;
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 3 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/foil",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/foil/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 3
+														},
+														message: "must be <= 3"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+												if (n < 0 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/foil",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/foil/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: 0
+														},
+														message: "must be >= 0"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + c + "/effects/" + r + "/foil",
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/foil/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												f === null ? f = [e] : f.push(e), p++;
+											}
+										}
+										if (e.glitter !== void 0) {
+											let n = e.glitter;
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 3 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/glitter",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/glitter/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 3
+														},
+														message: "must be <= 3"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+												if (n < 0 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/glitter",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/glitter/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: 0
+														},
+														message: "must be >= 0"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + c + "/effects/" + r + "/glitter",
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/glitter/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												f === null ? f = [e] : f.push(e), p++;
+											}
+										}
+										if (e.stars !== void 0) {
+											let n = e.stars;
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 3 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/stars",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/stars/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 3
+														},
+														message: "must be <= 3"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+												if (n < 0 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/stars",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/stars/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: 0
+														},
+														message: "must be >= 0"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + c + "/effects/" + r + "/stars",
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/stars/type",
+													keyword: "type",
+													params: { type: "number" },
+													message: "must be number"
+												};
+												f === null ? f = [e] : f.push(e), p++;
+											}
+										}
+										if (e.glare !== void 0) {
+											let n = e.glare;
+											if (typeof n == "number" && isFinite(n)) {
+												if (n > 3 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/glare",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/glare/maximum",
+														keyword: "maximum",
+														params: {
+															comparison: "<=",
+															limit: 3
+														},
+														message: "must be <= 3"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+												if (n < 0 || isNaN(n)) {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/glare",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/glare/minimum",
+														keyword: "minimum",
+														params: {
+															comparison: ">=",
+															limit: 0
+														},
+														message: "must be >= 0"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+											} else {
+												let e = {
+													instancePath: t + "/layers/" + c + "/effects/" + r + "/glare",
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/0/properties/glare/type",
 													keyword: "type",
 													params: { type: "number" },
 													message: "must be number"
@@ -2850,7 +3030,7 @@ function h(e, t, n, r, i) {
 	]);
 }
 // sdk/src/shaders.ts
-var g = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", _ = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float band=pow(max(0.,1.-abs(fract(phase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){vec4 hm=texture(holoMask,q);if(fm>0.)hm=mix(hm,texture(nextHoloMask,q),fm);coverage=hm.r*hm.a;}\n   vec3 straight=src.rgb/max(src.a,.000001);\n   straight=mix(straight,straight*(.64+spectrum*.7)+spectrum*.07,clamp(band*.48*holographic*coverage,0.,1.));\n   src.rgb=straight*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){vec4 em=texture(emissionMask,q);if(fm>0.)em=mix(em,texture(nextEmissionMask,q),fm);line=em.r*em.a;}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   src.rgb+=(spectrum*.85+vec3(.15))*line*src.a*contour*8.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));}", v = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image,bloom;uniform float bloomIntensity;\nuniform sampler2D aperture,backImage;uniform mat3 screenToCard;uniform float cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){float coverage=1.;vec2 q=vec2(0);if(cameraEnabled>.5){if(cardVisible<.5){color=vec4(0);return;}vec3 card=screenToCard*vec3(uv,1);q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);coverage=1.-smoothstep(-aa*.5,aa*.5,distance);if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}if(clipOnOutput<.5)coverage=1.;}vec4 c=texture(image,uv);vec3 glow=bloomIntensity>0.?texture(bloom,uv).rgb*bloomIntensity:vec3(0);float a=clamp(c.a+max(max(glow.r,glow.g),glow.b),0.,1.);color=vec4(srgb(clamp((c.rgb+glow)/max(a,.000001),0.,1.))*a,a)*coverage;}", y = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
+var g = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", _ = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform float foilStrength,glitterStrength,starsStrength,glareStrength;\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float bandPhase=optical.x*.65+optical.y*.4+view.x*1.9+view.y*.85;\n  float band=pow(max(0.,1.-abs(fract(bandPhase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){vec4 hm=texture(holoMask,q);if(fm>0.)hm=mix(hm,texture(nextHoloMask,q),fm);coverage=hm.r*hm.a;}\n   // Reference optics modulate artwork in display color, before the\n   // independently composed linear HDR light. Do not tint linear texels.\n   vec3 base=srgb(src.rgb/max(src.a,.000001));\n   base=mix(base,base*(.64+spectrum*.7)+spectrum*.07,band*.48*holographic*coverage*foilStrength);\n   float micro=pow(hash(floor(optical*vec2(620.,868.))),28.);\n   vec2 cell=fract(optical*vec2(24.,34.))-.5;\n   float seed=hash(floor(optical*vec2(24.,34.)));\n   float star=pow(max(0.,1.-abs(cell.x)*18.),14.)*pow(max(0.,1.-abs(cell.y)*2.),6.)+pow(max(0.,1.-abs(cell.y)*18.),14.)*pow(max(0.,1.-abs(cell.x)*2.),6.);\n   base+=spectrum*(star*step(.965,seed)*starsStrength+micro*glitterStrength)*band*holographic*coverage;\n   float glare=pow(max(0.,1.-length((optical-vec2(.5+view.x,.6+view.y))*vec2(1.,.75))),5.);\n   base+=vec3(glare*glareStrength*holographic*coverage);\n   src.rgb=linearize(clamp(base,0.,1.))*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){vec4 em=texture(emissionMask,q);if(fm>0.)em=mix(em,texture(nextEmissionMask,q),fm);line=em.r*em.a;}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   src.rgb+=(spectrum*.85+vec3(.15))*line*src.a*contour*8.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));}", v = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image,bloom;uniform float bloomIntensity;\nuniform sampler2D aperture,backImage;uniform mat3 screenToCard;uniform float cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){float coverage=1.;vec2 q=vec2(0);if(cameraEnabled>.5){if(cardVisible<.5){color=vec4(0);return;}vec3 card=screenToCard*vec3(uv,1);q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);coverage=1.-smoothstep(-aa*.5,aa*.5,distance);if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}if(clipOnOutput<.5)coverage=1.;}vec4 c=texture(image,uv);vec3 glow=bloomIntensity>0.?texture(bloom,uv).rgb*bloomIntensity:vec3(0);float a=clamp(c.a+max(max(glow.r,glow.g),glow.b),0.,1.);color=vec4(srgb(clamp((c.rgb+glow)/max(a,.000001),0.,1.))*a,a)*coverage;}", y = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
 // sdk/src/renderer.ts
 function b({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	let r = e.getContext("webgl2", {
@@ -3023,14 +3203,16 @@ function b({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 				if (a && !f) continue;
 				r.uniform1f(I(k, "projected"), +!!a), f && r.uniformMatrix3fv(I(k, "screenToLayer"), !1, f), r.uniform1f(I(k, "clampOutside"), +(e.overflow === "clamp"));
 				let p = e.material ?? {}, g = p.holographicFrames?.[t.frameIndex] ?? p.holographicMask, _ = p.emissionFrames?.[t.frameIndex] ?? p.emissionMask, v = g ? s.get(g) : i, y = _ ? s.get(_) : i, b = p.holographicFrames?.[t.nextFrame] ?? p.holographicMask, x = p.emissionFrames?.[t.nextFrame] ?? p.emissionMask;
-				L(l.texture, 4), L(b ? s.get(b).texture : l.texture, 5), L(x ? s.get(x).texture : l.texture, 6), r.uniform1i(I(k, "nextImage"), 4), r.uniform1i(I(k, "nextHoloMask"), 5), r.uniform1i(I(k, "nextEmissionMask"), 6), r.uniform1f(I(k, "frameMix"), t.mix), r.uniform1f(I(k, "stripeDensity"), t.stripeDensity), L(v.texture, 2), L(y.texture, 3), r.uniform1i(I(k, "holoMask"), 2), r.uniform1i(I(k, "emissionMask"), 3), r.uniform1f(I(k, "hasHoloMask"), +!!g), r.uniform1f(I(k, "hasEmissionMask"), +!!_), r.uniform1f(I(k, "holographic"), e.effects?.find((e) => e.type === "holographic")?.intensity ?? 0), r.uniform1f(I(k, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(I(k, "view"), a?.view[0] ?? Math.sin(C.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(C.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(I(k, "blendMode"), [
+				L(l.texture, 4), L(b ? s.get(b).texture : l.texture, 5), L(x ? s.get(x).texture : l.texture, 6), r.uniform1i(I(k, "nextImage"), 4), r.uniform1i(I(k, "nextHoloMask"), 5), r.uniform1i(I(k, "nextEmissionMask"), 6), r.uniform1f(I(k, "frameMix"), t.mix), r.uniform1f(I(k, "stripeDensity"), t.stripeDensity), L(v.texture, 2), L(y.texture, 3), r.uniform1i(I(k, "holoMask"), 2), r.uniform1i(I(k, "emissionMask"), 3), r.uniform1f(I(k, "hasHoloMask"), +!!g), r.uniform1f(I(k, "hasEmissionMask"), +!!_);
+				let S = e.effects?.find((e) => e.type === "holographic");
+				r.uniform1f(I(k, "foilStrength"), S?.foil ?? 1), r.uniform1f(I(k, "glitterStrength"), S?.glitter ?? .12), r.uniform1f(I(k, "starsStrength"), S?.stars ?? .65), r.uniform1f(I(k, "glareStrength"), S?.glare ?? .12), r.uniform1f(I(k, "holographic"), S?.intensity ?? 0), r.uniform1f(I(k, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(I(k, "view"), a?.view[0] ?? Math.sin(C.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(C.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(I(k, "blendMode"), [
 					"normal",
 					"add",
 					"multiply",
 					"screen"
 				].indexOf(e.blendMode ?? "normal")), L(i.texture), L(c[m].texture, 1);
-				let S = 1 - m;
-				r.bindFramebuffer(r.FRAMEBUFFER, c[S].framebuffer), r.uniform2f(I(k, "imageSize"), i.width, i.height), r.uniform2f(I(k, "position"), t.x, t.y), r.uniform2fv(I(k, "anchor"), t.anchor), r.uniform2fv(I(k, "scale"), t.scale), r.uniform1f(I(k, "angle"), t.rotation), r.uniform1f(I(k, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), m = S;
+				let w = 1 - m;
+				r.bindFramebuffer(r.FRAMEBUFFER, c[w].framebuffer), r.uniform2f(I(k, "imageSize"), i.width, i.height), r.uniform2f(I(k, "position"), t.x, t.y), r.uniform2fv(I(k, "anchor"), t.anchor), r.uniform2fv(I(k, "scale"), t.scale), r.uniform1f(I(k, "angle"), t.rotation), r.uniform1f(I(k, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), m = w;
 			}
 			let g = a && !a.front ? 0 : o.postEffects?.[0]?.intensity ?? 0;
 			if (g > 0) {

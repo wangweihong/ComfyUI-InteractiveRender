@@ -396,6 +396,26 @@
                     "type": "number",
                     "minimum": 0,
                     "maximum": 3
+                  },
+                  "foil": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "glitter": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "stars": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "glare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
                   }
                 },
                 "required": [

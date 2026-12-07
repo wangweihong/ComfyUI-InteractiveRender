@@ -138,6 +138,20 @@
         delete layer.behaviors;
       });
       scene.layers[0].overflow = "clamp";
+      scene.layers.forEach((layer, index) => {
+        const holographic = {
+          type: "holographic",
+          intensity: 1,
+          foil: index < 2 ? 1 : 0,
+          glitter: index === 0 ? 0.12 : 0,
+          stars: 0,
+          glare: index < 2 ? 0.12 : 0.035,
+        };
+        layer.effects =
+          index === 1
+            ? [holographic, { type: "contourGlow", intensity: 0.15 }]
+            : [holographic];
+      });
       face.style.width = width + "px";
       face.style.height = height + "px";
       canvas.style.borderRadius = "0";
@@ -148,6 +162,10 @@
     await renderer.loadScene(scene, async (path) =>
       (await fetch(`fixtures/${id}/${path}`)).blob(),
     );
+    window.loadVariant = async (value) =>
+      renderer.loadScene(value, async (path) =>
+        (await fetch(`fixtures/${id}/${path}`)).blob(),
+      );
     window.draw = (yaw, pitch) => {
       renderer.setInput({ yaw, pitch, time: 0 });
       if (!scene.camera)

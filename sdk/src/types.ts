@@ -32,6 +32,16 @@ export type Behavior =
       };
     }
   | { type: "animation"; fps: number; loop?: boolean };
+export type LayerEffect =
+  | {
+      type: "holographic";
+      intensity: number;
+      foil?: number;
+      glitter?: number;
+      stars?: number;
+      glare?: number;
+    }
+  | { type: "contourGlow"; intensity: number };
 export interface Layer {
   id: string;
   source: Source;
@@ -49,7 +59,7 @@ export interface Layer {
     emissionFrames?: string[];
     holographicFrames?: string[];
   };
-  effects?: { type: "holographic" | "contourGlow"; intensity: number }[];
+  effects?: LayerEffect[];
 }
 export interface SceneManifest {
   version: "1.0";
