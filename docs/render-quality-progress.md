@@ -10,7 +10,8 @@
 | FIX-03 optical components | VERIFIED (emission/Bloom isolated for FIX-04) |
 | FIX-04 HDR / dual-scale Bloom | VERIFIED |
 | FIX-05 material masks / visibility | VERIFIED |
-| FIX-06–10 | TODO |
+| FIX-06 interaction / appearance | VERIFIED (shared host; installed preview parity follows FIX-08) |
+| FIX-07–10 | TODO |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -244,3 +245,29 @@ Long-sequence angular interval resets remain FIX-07; correct material interpolat
 
 ### Acceptance
 PASS. Continue to FIX-06 interaction/appearance without altering reference images or adding unrelated nodes.
+
+
+## FIX-06: Reference interaction, contact shadows and lifecycle
+
+### Status
+VERIFIED for the shared host and reference interaction gate. Installation/actual ComfyUI parity remains FIX-08.
+
+### Problem / Root Cause
+The host immediately applied pointer angles/flips, rendered forever and used fixed CSS perspective. Reference contact shadows were absent; pending mounts could finish after newer node executions.
+
+### Reference Implementation
+Immutable primary viewer.js/viewer.css/index.html, independently hashed in interaction-identity.json. Keep original .115 easing at 60 Hz, .62/.3 degree-per-pixel drag, 5-pixel tap threshold, -20/10 neutral pose, proportional perspective and alpha drop shadow. Time-normalized easing reproduces the same response across refresh rates. Generic shadow layers use the reference nine-sample alpha kernel; stacking remains explicit and independent of layer IDs.
+
+### Changes
+Separated target/current angles, complete drag/flip/return/Recenter, reduced-motion preference, on-demand RAF and source-frame dirty signatures. Visibility/bfcache/cancel/context-loss cleanup, abortable previews and sensor permission/data-readiness/calibration. Added generic dedicated shadow effect with exclusive-effect validation, no role-dependent renderer branch. Rebuilt all hosts. Original third-party nodes untouched.
+
+### Before / After / Comparison
+`.local/quality/fix06/{reference,before,actual}.webm` and comparison.mp4 use the same normalized input trajectory on the same real anime layers, same 1280×1895 framebuffer and 364×539 CSS surface. Allocation-only adapters and hashes are in video-metadata.json; input traces/page errors are retained. Inspected the real rendered video frames: primary/current retain the complete decorative shape and aligned text, while old flat projection enlarges/crops the front and flips instantly. Current snapshots/contact shadows are retained in `.local/quality/fix06/chromium/`. Capture uses software WebGL and is slow at full resolution; video timings include GPU stalls and do not establish physical-GPU frame rate. The primary uses frame-step easing whereas current uses elapsed time, so frame-for-frame trajectories under stalls are not asserted identical.
+
+### Test Results
+Typecheck PASS; root Vitest 15 passed; independent SDK 9 passed; Python unit 21 passed; Chromium relevant suite 41 passed; integrity 1 passed; real full-resolution captures 4 passed and geometry 28 passed. New five browser cases verify intermediate continuous angles, exact endpoints, complete drag/cancel, no RAF registrations after static settle, no duplicate animation renders, calibrated trusted sensor opt-in and abort GPU cleanup. 30/60/120 Hz responses are numerically equal in unit checks.
+
+Old immediate-flip assertions failed after continuous motion was introduced; retained exact endpoint checks now poll for completion. New trajectory check initially exposed fractional browser mouse coordinates; an exactly representable trajectory keeps the original 1e-10 assertion. Failed full suite: actual ComfyUI execution timed out queued behind unrelated video job `3ec0cf4f-1bad-4542-a45d-8a8bfba17157`; 41 other cases passed. API pytest similarly waited behind that job; stopped the test producer and removed only its own pending prompts. No unrelated job interrupted, no timeout/assertion weakened. Full installed checks will rerun in FIX-08 when queue is free.
+
+### Remaining Issues / Acceptance
+PASS for FIX-06's shared-host gate and same-trajectory video. Real mobile sensors and physical GPU performance unverified. The old installed plugin/export files do not certify the new host; installation and export parity are deliberately open for FIX-08. Proceed to FIX-07.

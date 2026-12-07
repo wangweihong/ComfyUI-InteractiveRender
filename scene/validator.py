@@ -23,6 +23,8 @@ def validate_scene(manifest):
         effects = [e["type"] for e in layer.get("effects", [])]
         if len(effects) != len(set(effects)):
             raise ValueError("Duplicate effect")
+        if "shadow" in effects and len(effects) != 1:
+            raise ValueError("Shadow requires a dedicated layer")
         drivers = [b for b in layer.get("behaviors", []) if b["type"] != "parallax"]
         if len(drivers) > 1:
             raise ValueError("Only one frame driver per layer")

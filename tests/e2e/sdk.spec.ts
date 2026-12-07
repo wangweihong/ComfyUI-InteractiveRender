@@ -362,12 +362,21 @@ test("P1 card presentation flips with keyboard and handles sensor denial", async
   });
   await page.locator("canvas[data-ready=true]").focus();
   await page.keyboard.press("Enter");
-  const angle = await page
-    .locator("canvas")
-    .evaluate((c) => c.parentElement!.parentElement!.style.transform);
-  expect(angle).toContain("180deg");
+  await expect
+    .poll(() =>
+      page
+        .locator("canvas")
+        .evaluate((c) => c.parentElement!.parentElement!.style.transform),
+    )
+    .toContain("180deg");
   await page.getByRole("button", { name: "启用倾斜" }).click();
-  await expect(page.getByRole("button")).toHaveText("倾斜权限未获允许");
+  await expect(page.locator('button[data-action="motion"]')).toHaveText(
+    "倾斜权限未获允许",
+  );
+  await expect(page.locator('button[data-action="motion"]')).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
 });
 test("clockwise rotation, native scale and anchor map pixels correctly", async ({
   page,

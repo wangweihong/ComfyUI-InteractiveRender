@@ -37,6 +37,9 @@ test("frozen source and fixture integrity", async () => {
   const identity = JSON.parse(
     readFileSync(resolve(root, "reference/identity.json"), "utf8"),
   );
+  const interaction = JSON.parse(readFileSync(resolve(root, "reference/local-holo/interaction-identity.json"), "utf8"));
+  for (const [path, expected] of Object.entries(interaction))
+    expect(hash(readFileSync(resolve(root, "reference/local-holo", path)))).toBe(expected);
   expect(lock.sources).toEqual(identity.sources);
   expect(lock.beforeBundle).toBe(identity.beforeBundle);
   expect(lock.interactiveCommit).toBe(identity.interactiveCommit);
@@ -150,17 +153,20 @@ test("FIX-03 optical components on the same real artwork", async ({
     await page.evaluate(async (component) => {
       const m = structuredClone(window["scene"]);
       m.postEffects = [];
-      m.layers.forEach((layer, index) => {
+      m.layers.forEach((layer) => {
+        if (layer.effects?.some((e) => e.type === "shadow")) return;
+        const artwork = layer.id === "background" || layer.id === "subject",
+          plate = layer.id === "background";
         const selected = (name: string, value: number) =>
           component === name || component === "combined" ? value : 0;
         layer.effects = [
           {
             type: "holographic",
             intensity: component === "base" ? 0 : 1,
-            foil: index < 2 ? selected("foil", 1) : 0,
-            glitter: index === 0 ? selected("glitter", 0.12) : 0,
-            stars: index === 0 ? selected("stars", 0.65) : 0,
-            glare: selected("glare", index < 2 ? 0.12 : 0.035),
+            foil: artwork ? selected("foil", 1) : 0,
+            glitter: plate ? selected("glitter", 0.12) : 0,
+            stars: plate ? selected("stars", 0.65) : 0,
+            glare: selected("glare", artwork ? 0.12 : 0.035),
           },
         ];
       });

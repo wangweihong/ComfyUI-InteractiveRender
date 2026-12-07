@@ -103,6 +103,7 @@ layer["properties"]["effects"] = {
                 {"type": {"const": "contourGlow"}, "intensity": num(0, 3)},
                 ["type", "intensity"],
             ),
+            obj({"type":{"const":"shadow"},"intensity":num(0,1),"softness":num(0,128)},["type","intensity"]),
         ]
     },
 }

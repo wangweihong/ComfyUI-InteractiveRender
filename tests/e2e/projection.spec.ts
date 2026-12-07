@@ -142,9 +142,9 @@ test("FIX-02 camera host applies projection once and flips the SDK back face", a
   ]);
   await page.locator("canvas").focus();
   await page.locator("canvas").press("Enter");
-  expect(await page.evaluate(() => window["centerPixel"]())).toEqual([
-    0, 0, 255, 255,
-  ]);
+  await expect
+    .poll(() => page.evaluate(() => window["centerPixel"]()))
+    .toEqual([0, 0, 255, 255]);
   expect(await page.locator("#host img").count()).toBe(0);
   expect(
     await page

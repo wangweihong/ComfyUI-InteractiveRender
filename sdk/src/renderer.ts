@@ -400,6 +400,10 @@ export function createRenderer({
       );
       for (const l of manifest.layers) {
         if (cameraState && !cameraState.front) continue;
+        const shadow = l.effects?.find((e) => e.type === "shadow");
+        if (shadow?.intensity === 0) continue;
+        gl.uniform1f(uniform(layer, "shadowOpacity"), shadow?.intensity ?? -1);
+        gl.uniform1f(uniform(layer, "shadowSoftness"), shadow?.softness ?? 2);
         gl.uniform1f(
           uniform(layer, "applyCardClip"),
           mixedClipping && l.clipToCard !== false ? 1 : 0,

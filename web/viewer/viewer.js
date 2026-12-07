@@ -223,22 +223,22 @@ var v = /*#__PURE__*/ h(g, 9, 1), y = /*#__PURE__*/ h(_, 5, 1), b = function(e) 
 			}
 			if (N == 1) O = v, k = y, A = 9, j = 5;
 			else if (N == 2) {
-				var L = x(t, T, 31) + 257, R = x(t, T + 10, 15) + 4, ee = L + x(t, T + 5, 31) + 1;
+				var L = x(t, T, 31) + 257, R = x(t, T + 10, 15) + 4, z = L + x(t, T + 5, 31) + 1;
 				T += 14;
-				for (var z = new e(ee), B = new e(19), V = 0; V < R; ++V) B[a[V]] = x(t, T + V * 3, 7);
+				for (var B = new e(z), V = new e(19), H = 0; H < R; ++H) V[a[H]] = x(t, T + H * 3, 7);
 				T += R * 3;
-				for (var te = b(B), ne = (1 << te) - 1, re = h(B, te, 1), V = 0; V < ee;) {
-					var H = re[x(t, T, ne)];
-					T += H & 15;
-					var P = H >> 4;
-					if (P < 16) z[V++] = P;
+				for (var U = b(V), W = (1 << U) - 1, ee = h(V, U, 1), H = 0; H < z;) {
+					var G = ee[x(t, T, W)];
+					T += G & 15;
+					var P = G >> 4;
+					if (P < 16) B[H++] = P;
 					else {
-						var U = 0, W = 0;
-						for (P == 16 ? (W = 3 + x(t, T, 3), T += 2, U = z[V - 1]) : P == 17 ? (W = 3 + x(t, T, 7), T += 3) : P == 18 && (W = 11 + x(t, T, 127), T += 7); W--;) z[V++] = U;
+						var K = 0, q = 0;
+						for (P == 16 ? (q = 3 + x(t, T, 3), T += 2, K = B[H - 1]) : P == 17 ? (q = 3 + x(t, T, 7), T += 3) : P == 18 && (q = 11 + x(t, T, 127), T += 7); q--;) B[H++] = K;
 					}
 				}
-				var G = z.subarray(0, L), K = z.subarray(L);
-				A = b(G), j = b(K), O = h(G, A, 1), k = h(K, j, 1);
+				var te = B.subarray(0, L), J = B.subarray(L);
+				A = b(te), j = b(J), O = h(te, A, 1), k = h(J, j, 1);
 			} else E(1);
 			if (T > M) {
 				m && E(0);
@@ -246,43 +246,43 @@ var v = /*#__PURE__*/ h(g, 9, 1), y = /*#__PURE__*/ h(_, 5, 1), b = function(e) 
 			}
 		}
 		p && g(D + 131072);
-		for (var ie = (1 << A) - 1, q = (1 << j) - 1, J = T;; J = T) {
-			var U = O[S(t, T) & ie], Y = U >> 4;
-			if (T += U & 15, T > M) {
+		for (var ne = (1 << A) - 1, Y = (1 << j) - 1, re = T;; re = T) {
+			var K = O[S(t, T) & ne], X = K >> 4;
+			if (T += K & 15, T > M) {
 				m && E(0);
 				break;
 			}
-			if (U || E(2), Y < 256) o[D++] = Y;
-			else if (Y == 256) {
-				J = T, O = null;
+			if (K || E(2), X < 256) o[D++] = X;
+			else if (X == 256) {
+				re = T, O = null;
 				break;
 			} else {
-				var X = Y - 254;
-				if (Y > 264) {
-					var V = Y - 257, Z = r[V];
-					X = x(t, T, (1 << Z) - 1) + c[V], T += Z;
+				var Z = X - 254;
+				if (X > 264) {
+					var H = X - 257, Q = r[H];
+					Z = x(t, T, (1 << Q) - 1) + c[H], T += Q;
 				}
-				var Q = k[S(t, T) & q], $ = Q >> 4;
-				Q || E(3), T += Q & 15;
-				var K = d[$];
-				if ($ > 3) {
-					var Z = i[$];
-					K += S(t, T) & (1 << Z) - 1, T += Z;
+				var $ = k[S(t, T) & Y], ie = $ >> 4;
+				$ || E(3), T += $ & 15;
+				var J = d[ie];
+				if (ie > 3) {
+					var Q = i[ie];
+					J += S(t, T) & (1 << Q) - 1, T += Q;
 				}
 				if (T > M) {
 					m && E(0);
 					break;
 				}
 				p && g(D + 131072);
-				var ae = D + X;
-				if (D < K) {
-					var oe = u - K, se = Math.min(K, ae);
+				var ae = D + Z;
+				if (D < J) {
+					var oe = u - J, se = Math.min(J, ae);
 					for (oe + D < 0 && E(3); D < se; ++D) o[D] = s[oe + D];
 				}
-				for (; D < ae; ++D) o[D] = o[D - K];
+				for (; D < ae; ++D) o[D] = o[D - J];
 			}
 		}
-		n.l = O, n.p = J, n.b = D, n.f = _, O && (_ = 1, n.m = A, n.d = k, n.n = j);
+		n.l = O, n.p = re, n.b = D, n.f = _, O && (_ = 1, n.m = A, n.d = k, n.n = j);
 	} while (!_);
 	return D != o.length && f ? w(o, 0, D) : o.subarray(0, D);
 }, O = /*#__PURE__*/ new e(0), k = function(e, t) {
@@ -348,7 +348,7 @@ var I = function(e, t) {
 		0
 	];
 };
-function ee(t, n) {
+function z(t, n) {
 	for (var r = {}, i = t.length - 22; A(t, i) != 0x6054b50; --i) (!i || t.length - i > 65558) && E(13);
 	var a = k(t, i + 8);
 	if (!a) return {};
@@ -369,7 +369,7 @@ function ee(t, n) {
 	return r;
 }
 // sdk/src/generated-validator.js
-var z = U, B = {
+var B = K, V = {
 	type: "object",
 	properties: {
 		id: {
@@ -594,63 +594,84 @@ var z = U, B = {
 		effects: {
 			type: "array",
 			maxItems: 2,
-			items: { oneOf: [{
-				type: "object",
-				properties: {
-					type: { const: "holographic" },
-					intensity: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
+			items: { oneOf: [
+				{
+					type: "object",
+					properties: {
+						type: { const: "holographic" },
+						intensity: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						},
+						foil: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						},
+						glitter: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						},
+						stars: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						},
+						glare: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						}
 					},
-					foil: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					},
-					glitter: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					},
-					stars: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					},
-					glare: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					}
+					required: ["type", "intensity"],
+					additionalProperties: !1
 				},
-				required: ["type", "intensity"],
-				additionalProperties: !1
-			}, {
-				type: "object",
-				properties: {
-					type: { const: "contourGlow" },
-					intensity: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					}
+				{
+					type: "object",
+					properties: {
+						type: { const: "contourGlow" },
+						intensity: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						}
+					},
+					required: ["type", "intensity"],
+					additionalProperties: !1
 				},
-				required: ["type", "intensity"],
-				additionalProperties: !1
-			}] }
+				{
+					type: "object",
+					properties: {
+						type: { const: "shadow" },
+						intensity: {
+							type: "number",
+							minimum: 0,
+							maximum: 1
+						},
+						softness: {
+							type: "number",
+							minimum: 0,
+							maximum: 128
+						}
+					},
+					required: ["type", "intensity"],
+					additionalProperties: !1
+				}
+			] }
 		},
 		overflow: { enum: ["transparent", "clamp"] },
 		clipToCard: { type: "boolean" }
 	},
 	required: ["id", "source"],
 	additionalProperties: !1
-}, V = ((e) => {
+}, H = ((e) => {
 	let t = 0;
 	for (let n of e) t++;
 	return t;
-}), te = Object.prototype.hasOwnProperty, ne = /* @__PURE__ */ RegExp("^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$", "u"), re = /* @__PURE__ */ RegExp("^[A-Za-z0-9_-]+$", "u"), H = /* @__PURE__ */ RegExp("^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$", "u");
-function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, rootData: i = e } = {}) {
+}), U = Object.prototype.hasOwnProperty, W = /* @__PURE__ */ RegExp("^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$", "u"), ee = /* @__PURE__ */ RegExp("^[A-Za-z0-9_-]+$", "u"), G = /* @__PURE__ */ RegExp("^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$", "u");
+function K(e, { instancePath: t = "", parentData: n, parentDataProperty: r, rootData: i = e } = {}) {
 	let a = null, o = 0;
 	if (e && typeof e == "object" && !Array.isArray(e)) {
 		if (e.version === void 0) {
@@ -716,7 +737,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 		if (e.name !== void 0) {
 			let n = e.name;
 			if (typeof n == "string") {
-				if (V(n) > 200) {
+				if (H(n) > 200) {
 					let e = {
 						instancePath: t + "/name",
 						schemaPath: "#/properties/name/maxLength",
@@ -855,7 +876,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 				if (n.background !== void 0) {
 					let e = n.background;
 					if (typeof e == "string") {
-						if (!ne.test(e)) {
+						if (!W.test(e)) {
 							let e = {
 								instancePath: t + "/canvas/background",
 								schemaPath: "#/properties/canvas/properties/background/pattern",
@@ -934,7 +955,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 							};
 							a === null ? a = [e] : a.push(e), o++;
 						}
-						for (let n in e) if (!te.call(B.properties, n)) {
+						for (let n in e) if (!U.call(V.properties, n)) {
 							let e = {
 								instancePath: t + "/layers/" + r,
 								schemaPath: "#/$defs/layer/additionalProperties",
@@ -947,7 +968,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 						if (e.id !== void 0) {
 							let n = e.id;
 							if (typeof n == "string") {
-								if (V(n) > 80) {
+								if (H(n) > 80) {
 									let e = {
 										instancePath: t + "/layers/" + r + "/id",
 										schemaPath: "#/$defs/layer/properties/id/maxLength",
@@ -957,7 +978,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 									};
 									a === null ? a = [e] : a.push(e), o++;
 								}
-								if (!re.test(n)) {
+								if (!ee.test(n)) {
 									let e = {
 										instancePath: t + "/layers/" + r + "/id",
 										schemaPath: "#/$defs/layer/properties/id/pattern",
@@ -1024,7 +1045,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 								if (n.path !== void 0) {
 									let e = n.path;
 									if (typeof e == "string") {
-										if (V(e) > 240) {
+										if (H(e) > 240) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/source/path",
 												schemaPath: "#/$defs/layer/properties/source/oneOf/0/properties/path/maxLength",
@@ -1034,7 +1055,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 											};
 											a === null ? a = [e] : a.push(e), o++;
 										}
-										if (!H.test(e)) {
+										if (!G.test(e)) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/source/path",
 												schemaPath: "#/$defs/layer/properties/source/oneOf/0/properties/path/pattern",
@@ -1136,7 +1157,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 										for (let i = 0; i < n; i++) {
 											let n = e[i];
 											if (typeof n == "string") {
-												if (V(n) > 240) {
+												if (H(n) > 240) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/source/frames/" + i,
 														schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/items/maxLength",
@@ -1146,7 +1167,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 													};
 													a === null ? a = [e] : a.push(e), o++;
 												}
-												if (!H.test(n)) {
+												if (!G.test(n)) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/source/frames/" + i,
 														schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/items/pattern",
@@ -1577,7 +1598,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 									instancePath: t + "/layers/" + r + "/blendMode",
 									schemaPath: "#/$defs/layer/properties/blendMode/enum",
 									keyword: "enum",
-									params: { allowedValues: B.properties.blendMode.enum },
+									params: { allowedValues: V.properties.blendMode.enum },
 									message: "must be equal to one of the allowed values"
 								};
 								a === null ? a = [e] : a.push(e), o++;
@@ -1761,7 +1782,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 													instancePath: t + "/layers/" + r + "/behaviors/" + i + "/axis",
 													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/axis/enum",
 													keyword: "enum",
-													params: { allowedValues: B.properties.behaviors.items.oneOf[1].properties.axis.enum },
+													params: { allowedValues: V.properties.behaviors.items.oneOf[1].properties.axis.enum },
 													message: "must be equal to one of the allowed values"
 												};
 												a === null ? a = [e] : a.push(e), o++;
@@ -1872,7 +1893,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 															instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/type",
 															schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/type/enum",
 															keyword: "enum",
-															params: { allowedValues: B.properties.behaviors.items.oneOf[1].properties.transition.properties.type.enum },
+															params: { allowedValues: V.properties.behaviors.items.oneOf[1].properties.transition.properties.type.enum },
 															message: "must be equal to one of the allowed values"
 														};
 														a === null ? a = [e] : a.push(e), o++;
@@ -2127,7 +2148,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 								if (n.holographicMask !== void 0) {
 									let e = n.holographicMask;
 									if (typeof e == "string") {
-										if (V(e) > 240) {
+										if (H(e) > 240) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/material/holographicMask",
 												schemaPath: "#/$defs/layer/properties/material/properties/holographicMask/maxLength",
@@ -2137,7 +2158,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 											};
 											a === null ? a = [e] : a.push(e), o++;
 										}
-										if (!H.test(e)) {
+										if (!G.test(e)) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/material/holographicMask",
 												schemaPath: "#/$defs/layer/properties/material/properties/holographicMask/pattern",
@@ -2161,7 +2182,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 								if (n.emissionMask !== void 0) {
 									let e = n.emissionMask;
 									if (typeof e == "string") {
-										if (V(e) > 240) {
+										if (H(e) > 240) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/material/emissionMask",
 												schemaPath: "#/$defs/layer/properties/material/properties/emissionMask/maxLength",
@@ -2171,7 +2192,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 											};
 											a === null ? a = [e] : a.push(e), o++;
 										}
-										if (!H.test(e)) {
+										if (!G.test(e)) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/material/emissionMask",
 												schemaPath: "#/$defs/layer/properties/material/properties/emissionMask/pattern",
@@ -2199,7 +2220,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 											instancePath: t + "/layers/" + r + "/material/holographicChannel",
 											schemaPath: "#/$defs/layer/properties/material/properties/holographicChannel/enum",
 											keyword: "enum",
-											params: { allowedValues: B.properties.material.properties.holographicChannel.enum },
+											params: { allowedValues: V.properties.material.properties.holographicChannel.enum },
 											message: "must be equal to one of the allowed values"
 										};
 										a === null ? a = [e] : a.push(e), o++;
@@ -2212,7 +2233,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 											instancePath: t + "/layers/" + r + "/material/emissionChannel",
 											schemaPath: "#/$defs/layer/properties/material/properties/emissionChannel/enum",
 											keyword: "enum",
-											params: { allowedValues: B.properties.material.properties.emissionChannel.enum },
+											params: { allowedValues: V.properties.material.properties.emissionChannel.enum },
 											message: "must be equal to one of the allowed values"
 										};
 										a === null ? a = [e] : a.push(e), o++;
@@ -2245,7 +2266,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 										for (let i = 0; i < n; i++) {
 											let n = e[i];
 											if (typeof n == "string") {
-												if (V(n) > 240) {
+												if (H(n) > 240) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/material/emissionFrames/" + i,
 														schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/items/maxLength",
@@ -2255,7 +2276,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 													};
 													a === null ? a = [e] : a.push(e), o++;
 												}
-												if (!H.test(n)) {
+												if (!G.test(n)) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/material/emissionFrames/" + i,
 														schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/items/pattern",
@@ -2314,7 +2335,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 										for (let i = 0; i < n; i++) {
 											let n = e[i];
 											if (typeof n == "string") {
-												if (V(n) > 240) {
+												if (H(n) > 240) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/material/holographicFrames/" + i,
 														schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/items/maxLength",
@@ -2324,7 +2345,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 													};
 													a === null ? a = [e] : a.push(e), o++;
 												}
-												if (!H.test(n)) {
+												if (!G.test(n)) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/material/holographicFrames/" + i,
 														schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/items/pattern",
@@ -2729,7 +2750,145 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 										a === null ? a = [e] : a.push(e), o++;
 									}
 									var l = f === o;
-									if (l && c ? (c = !1, u = [u, 1]) : l && (c = !0, u = 1), c) o = s, a !== null && (s ? a.length = s : a = null);
+									if (l && c) c = !1, u = [u, 1];
+									else {
+										l && (c = !0, u = 1);
+										let n = o;
+										if (e && typeof e == "object" && !Array.isArray(e)) {
+											if (e.type === void 0) {
+												let e = {
+													instancePath: t + "/layers/" + r + "/effects/" + i,
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/required",
+													keyword: "required",
+													params: { missingProperty: "type" },
+													message: "must have required property 'type'"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+											if (e.intensity === void 0) {
+												let e = {
+													instancePath: t + "/layers/" + r + "/effects/" + i,
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/required",
+													keyword: "required",
+													params: { missingProperty: "intensity" },
+													message: "must have required property 'intensity'"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+											for (let n in e) if (n !== "type" && n !== "intensity" && n !== "softness") {
+												let e = {
+													instancePath: t + "/layers/" + r + "/effects/" + i,
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/additionalProperties",
+													keyword: "additionalProperties",
+													params: { additionalProperty: n },
+													message: "must NOT have additional properties"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+											if (e.type !== void 0 && e.type !== "shadow") {
+												let e = {
+													instancePath: t + "/layers/" + r + "/effects/" + i + "/type",
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/type/const",
+													keyword: "const",
+													params: { allowedValue: "shadow" },
+													message: "must be equal to constant"
+												};
+												a === null ? a = [e] : a.push(e), o++;
+											}
+											if (e.intensity !== void 0) {
+												let n = e.intensity;
+												if (typeof n == "number" && isFinite(n)) {
+													if (n > 1 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+															schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/intensity/maximum",
+															keyword: "maximum",
+															params: {
+																comparison: "<=",
+																limit: 1
+															},
+															message: "must be <= 1"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+													if (n < 0 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+															schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/intensity/minimum",
+															keyword: "minimum",
+															params: {
+																comparison: ">=",
+																limit: 0
+															},
+															message: "must be >= 0"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+												} else {
+													let e = {
+														instancePath: t + "/layers/" + r + "/effects/" + i + "/intensity",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/intensity/type",
+														keyword: "type",
+														params: { type: "number" },
+														message: "must be number"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											}
+											if (e.softness !== void 0) {
+												let n = e.softness;
+												if (typeof n == "number" && isFinite(n)) {
+													if (n > 128 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + r + "/effects/" + i + "/softness",
+															schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/softness/maximum",
+															keyword: "maximum",
+															params: {
+																comparison: "<=",
+																limit: 128
+															},
+															message: "must be <= 128"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+													if (n < 0 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + r + "/effects/" + i + "/softness",
+															schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/softness/minimum",
+															keyword: "minimum",
+															params: {
+																comparison: ">=",
+																limit: 0
+															},
+															message: "must be >= 0"
+														};
+														a === null ? a = [e] : a.push(e), o++;
+													}
+												} else {
+													let e = {
+														instancePath: t + "/layers/" + r + "/effects/" + i + "/softness",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/softness/type",
+														keyword: "type",
+														params: { type: "number" },
+														message: "must be number"
+													};
+													a === null ? a = [e] : a.push(e), o++;
+												}
+											}
+										} else {
+											let e = {
+												instancePath: t + "/layers/" + r + "/effects/" + i,
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/type",
+												keyword: "type",
+												params: { type: "object" },
+												message: "must be object"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										var l = n === o;
+										l && c ? (c = !1, u = [u, 2]) : l && (c = !0, u = 2);
+									}
+									if (c) o = s, a !== null && (s ? a.length = s : a = null);
 									else {
 										let e = {
 											instancePath: t + "/layers/" + r + "/effects/" + i,
@@ -2759,7 +2918,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 									instancePath: t + "/layers/" + r + "/overflow",
 									schemaPath: "#/$defs/layer/properties/overflow/enum",
 									keyword: "enum",
-									params: { allowedValues: B.properties.overflow.enum },
+									params: { allowedValues: V.properties.overflow.enum },
 									message: "must be equal to one of the allowed values"
 								};
 								a === null ? a = [e] : a.push(e), o++;
@@ -3032,7 +3191,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 				if (n.back !== void 0) {
 					let e = n.back;
 					if (typeof e == "string") {
-						if (V(e) > 240) {
+						if (H(e) > 240) {
 							let e = {
 								instancePath: t + "/presentation/back",
 								schemaPath: "#/properties/presentation/properties/back/maxLength",
@@ -3042,7 +3201,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 							};
 							a === null ? a = [e] : a.push(e), o++;
 						}
-						if (!H.test(e)) {
+						if (!G.test(e)) {
 							let e = {
 								instancePath: t + "/presentation/back",
 								schemaPath: "#/properties/presentation/properties/back/pattern",
@@ -3077,7 +3236,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 		if (e.clipMask !== void 0) {
 			let n = e.clipMask;
 			if (typeof n == "string") {
-				if (V(n) > 240) {
+				if (H(n) > 240) {
 					let e = {
 						instancePath: t + "/clipMask",
 						schemaPath: "#/properties/clipMask/maxLength",
@@ -3087,7 +3246,7 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 					};
 					a === null ? a = [e] : a.push(e), o++;
 				}
-				if (!H.test(n)) {
+				if (!G.test(n)) {
 					let e = {
 						instancePath: t + "/clipMask",
 						schemaPath: "#/properties/clipMask/pattern",
@@ -3242,17 +3401,18 @@ function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 		};
 		a === null ? a = [e] : a.push(e), o++;
 	}
-	return U.errors = a, o === 0;
+	return K.errors = a, o === 0;
 }
 // sdk/src/scene.ts
-function W(e) {
-	if (!z(e)) throw Error("Invalid scene: " + JSON.stringify(z.errors));
+function q(e) {
+	if (!B(e)) throw Error("Invalid scene: " + JSON.stringify(B.errors));
 	let t = e, n = /* @__PURE__ */ new Set();
 	for (let e of t.layers) {
 		if (n.has(e.id)) throw Error("Duplicate layer id: " + e.id);
 		n.add(e.id);
 		let t = (e.effects ?? []).map((e) => e.type);
 		if (new Set(t).size !== t.length) throw Error("Duplicate effect: " + e.id);
+		if (t.includes("shadow") && t.length !== 1) throw Error("Shadow requires a dedicated layer");
 		let r = (e.behaviors ?? []).filter((e) => e.type !== "parallax");
 		if (r.length > 1) throw Error("Only one frame driver per layer: " + e.id);
 		if (r.length && e.source.type !== "sequence") throw Error("Frame driver requires sequence");
@@ -3260,14 +3420,14 @@ function W(e) {
 		for (let t of [e.material?.emissionFrames, e.material?.holographicFrames]) if (t && (e.source.type !== "sequence" || t.length !== e.source.frames.length)) throw Error("Auxiliary frame count mismatch");
 	}
 }
-function G(e) {
+function te(e) {
 	return [.../* @__PURE__ */ new Set([
-		...e.layers.flatMap((e) => [...e.source.type === "image" ? [e.source.path] : e.source.frames, ...K(e.material)]),
+		...e.layers.flatMap((e) => [...e.source.type === "image" ? [e.source.path] : e.source.frames, ...J(e.material)]),
 		...e.presentation?.back ? [e.presentation.back] : [],
 		...e.clipMask ? [e.clipMask] : []
 	])];
 }
-function K(e) {
+function J(e) {
 	return [
 		e?.holographicMask,
 		e?.emissionMask,
@@ -3276,7 +3436,7 @@ function K(e) {
 	].filter((e) => e !== void 0);
 }
 // sdk/src/behavior.ts
-function ie(e, t, n) {
+function ne(e, t, n) {
 	let r = e.transform, i = r?.position?.[0] ?? t.canvas.width / 2, a = r?.position?.[1] ?? t.canvas.height / 2, o = 0, s = 0, c = 0, l = 0, u = e.source.type === "sequence" ? e.source.frames.length : 1;
 	for (let r of e.behaviors ?? []) {
 		if (r.type === "parallax" && (i += Math.sin(n.yaw % 360 * Math.PI / 180) * r.strength * t.canvas.width, a += Math.sin(n.pitch % 360 * Math.PI / 180) * r.strength * t.canvas.height), r.type === "animation") {
@@ -3302,7 +3462,7 @@ function ie(e, t, n) {
 	};
 }
 // sdk/src/projection.ts
-function q(e, t) {
+function Y(e, t) {
 	let n = /* @__PURE__ */ new Float32Array(16);
 	for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) {
 		let a = 0;
@@ -3311,7 +3471,7 @@ function q(e, t) {
 	}
 	return n;
 }
-function J(e, t, n) {
+function re(e, t, n) {
 	let r = -t.pitch * Math.PI / 180, i = t.yaw * Math.PI / 180, a = Math.sin(r), o = Math.cos(r), s = Math.sin(i), c = Math.cos(i), l = [
 		1,
 		0,
@@ -3348,7 +3508,7 @@ function J(e, t, n) {
 		1
 	], d = e.camera?.distance ?? 6, f = .1, p = Math.max(30, d * 5), m = d / (e.canvas.height / e.canvas.width * (e.camera?.framing ?? 1.12));
 	return {
-		matrix: q([
+		matrix: Y([
 			m / n,
 			0,
 			0,
@@ -3365,7 +3525,7 @@ function J(e, t, n) {
 			0,
 			2 * p * f / (f - p),
 			0
-		], q([
+		], Y([
 			1,
 			0,
 			0,
@@ -3382,12 +3542,12 @@ function J(e, t, n) {
 			0,
 			-d,
 			1
-		], q(l, u))),
+		], Y(l, u))),
 		front: o * c >= 0,
 		view: [-s * o, a]
 	};
 }
-function Y(e) {
+function X(e) {
 	let [t, n, r, i, a, o, s, c, l] = e, u = a * l - c * o, d = s * o - i * l, f = i * c - s * a, p = c * r - n * l, m = t * l - s * r, h = s * n - t * c, g = n * o - a * r, _ = i * r - t * o, v = t * a - i * n, y = t * u + i * p + s * g;
 	if (!(Math.abs(y) < 1e-12)) return new Float32Array([
 		u,
@@ -3401,7 +3561,7 @@ function Y(e) {
 		v
 	].map((e) => e / y));
 }
-function X(e, t, n, r, i) {
+function Z(e, t, n, r, i) {
 	let a = Math.cos(n.rotation), o = Math.sin(n.rotation), s = t.canvas.width / 2, c = (c, l) => {
 		let u = (c - n.anchor[0]) * r * n.scale[0], d = (l - n.anchor[1]) * i * n.scale[1], f = (n.x + a * u - o * d - s) / s, p = -(n.y + o * u + a * d - t.canvas.height / 2) / s, m = (n.z ?? 0) / s, h = e[0] * f + e[4] * p + e[8] * m + e[12], g = e[1] * f + e[5] * p + e[9] * m + e[13], _ = e[3] * f + e[7] * p + e[11] * m + e[15];
 		return [
@@ -3410,14 +3570,14 @@ function X(e, t, n, r, i) {
 			_
 		];
 	}, l = c(0, 0), u = c(1, 0), d = c(0, 1);
-	if (!(Math.max(l[2], u[2], d[2]) <= 0)) return Y([
+	if (!(Math.max(l[2], u[2], d[2]) <= 0)) return X([
 		...u.map((e, t) => e - l[t]),
 		...d.map((e, t) => e - l[t]),
 		...l
 	]);
 }
 // sdk/src/shaders.ts
-var Z = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", Q = "#version 300 es\nprecision highp float;in vec2 uv;layout(location=0) out vec4 color;layout(location=1) out vec4 emitted;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform float foilStrength,glitterStrength,starsStrength,glareStrength;\nuniform sampler2D previousEmission;uniform float emissionEnabled;\nuniform int holoChannel,emissionChannel;\nfloat maskCoverage(vec4 mask,int channel){return channel==1?mask.a:channel==2?dot(mask.rgb,vec3(.2126,.7152,.0722))*mask.a:mask.r*mask.a;}\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n vec3 sourceEmission=vec3(0);float sourceLine=0.;\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float bandPhase=optical.x*.65+optical.y*.4+view.x*1.9+view.y*.85;\n  float band=pow(max(0.,1.-abs(fract(bandPhase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){coverage=maskCoverage(texture(holoMask,q),holoChannel);if(fm>0.)coverage=mix(coverage,maskCoverage(texture(nextHoloMask,q),holoChannel),fm);}\n   // Reference optics modulate artwork in display color, before the\n   // independently composed linear HDR light. Do not tint linear texels.\n   vec3 base=srgb(src.rgb/max(src.a,.000001));\n   base=mix(base,base*(.64+spectrum*.7)+spectrum*.07,band*.48*holographic*coverage*foilStrength);\n   float micro=pow(hash(floor(optical*vec2(620.,868.))),28.);\n   vec2 cell=fract(optical*vec2(24.,34.))-.5;\n   float seed=hash(floor(optical*vec2(24.,34.)));\n   float star=pow(max(0.,1.-abs(cell.x)*18.),14.)*pow(max(0.,1.-abs(cell.y)*2.),6.)+pow(max(0.,1.-abs(cell.y)*18.),14.)*pow(max(0.,1.-abs(cell.x)*2.),6.);\n   base+=spectrum*(star*step(.965,seed)*starsStrength+micro*glitterStrength)*band*holographic*coverage;\n   float glare=pow(max(0.,1.-length((optical-vec2(.5+view.x,.6+view.y))*vec2(1.,.75))),5.);\n   base+=vec3(glare*glareStrength*holographic*coverage);\n   src.rgb=linearize(clamp(base,0.,1.))*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){line=maskCoverage(texture(emissionMask,q),emissionChannel);if(fm>0.)line=mix(line,maskCoverage(texture(nextEmissionMask,q),emissionChannel),fm);}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   sourceLine=line*src.a;\n   sourceEmission=(spectrum*.85+vec3(.15))*sourceLine*contour*40.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));\n vec4 previousLight=emissionEnabled>.5?texture(previousEmission,uv):vec4(0);\n emitted=vec4(sourceEmission*opacity+previousLight.rgb*(1.-src.a),sourceLine*opacity+previousLight.a*(1.-src.a));}", $ = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,bloom,bloomWide,emissionTexture,aperture,backImage;\nuniform mat3 screenToCard;\nuniform float bloomIntensity,hdrEnabled,cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){\n float coverage=1.;\n if(cameraEnabled>.5){\n  if(cardVisible<.5){color=vec4(0);return;}\n  vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;\n  vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));\n  float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;\n  float aa=max(fwidth(distance),.000001);\n  coverage=1.-smoothstep(-aa*.5,aa*.5,distance);\n  if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);\n  if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}\n  if(clipOnOutput<.5)coverage=1.;\n }\n vec4 c=texture(image,uv);\n vec3 base=clamp(c.rgb/max(c.a,.000001),0.,1.);\n if(hdrEnabled>.5){\n  vec4 emission=texture(emissionTexture,uv);\n  vec3 halo=vec3(0);\n  if(bloomIntensity>0.)halo=(texture(bloom,uv).rgb*.55+texture(bloomWide,uv).rgb*.8)*emission.a*bloomIntensity*.85;\n  vec3 light=emission.rgb*.38+halo;\n  // Reference display mapping AFTER the independent HDR emission and both\n  // bloom scales. Base artwork stays unchanged wherever there is no light.\n  if(any(greaterThan(light,vec3(0))))base=1.-(1.-base)*exp(-max(light,vec3(0)));\n }\n color=vec4(srgb(base)*c.a,c.a)*coverage;\n}", ae = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
+var Q = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", $ = "#version 300 es\nprecision highp float;in vec2 uv;layout(location=0) out vec4 color;layout(location=1) out vec4 emitted;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform float foilStrength,glitterStrength,starsStrength,glareStrength;\nuniform sampler2D previousEmission;uniform float emissionEnabled;\nuniform int holoChannel,emissionChannel;\nuniform float shadowOpacity,shadowSoftness;\nfloat maskCoverage(vec4 mask,int channel){return channel==1?mask.a:channel==2?dot(mask.rgb,vec3(.2126,.7152,.0722))*mask.a:mask.r*mask.a;}\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nfloat alphaAt(vec2 p,float fm){return sampleAlpha(p,fm)*step(0.,p.x)*step(p.x,1.)*step(0.,p.y)*step(p.y,1.);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src;\n if(shadowOpacity>=0.){vec2 r=shadowSoftness/imageSize;float a=(alphaAt(q,fm)*4.+alphaAt(q+vec2(r.x,0.),fm)*2.+alphaAt(q-vec2(r.x,0.),fm)*2.+alphaAt(q+vec2(0.,r.y),fm)*2.+alphaAt(q-vec2(0.,r.y),fm)*2.+alphaAt(q+r,fm)+alphaAt(q-r,fm)+alphaAt(q+vec2(r.x,-r.y),fm)+alphaAt(q+vec2(-r.x,r.y),fm))/16.;src=vec4(0.,0.,0.,a*shadowOpacity);}\n else{src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);}\nif(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n vec3 sourceEmission=vec3(0);float sourceLine=0.;\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float bandPhase=optical.x*.65+optical.y*.4+view.x*1.9+view.y*.85;\n  float band=pow(max(0.,1.-abs(fract(bandPhase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){coverage=maskCoverage(texture(holoMask,q),holoChannel);if(fm>0.)coverage=mix(coverage,maskCoverage(texture(nextHoloMask,q),holoChannel),fm);}\n   // Reference optics modulate artwork in display color, before the\n   // independently composed linear HDR light. Do not tint linear texels.\n   vec3 base=srgb(src.rgb/max(src.a,.000001));\n   base=mix(base,base*(.64+spectrum*.7)+spectrum*.07,band*.48*holographic*coverage*foilStrength);\n   float micro=pow(hash(floor(optical*vec2(620.,868.))),28.);\n   vec2 cell=fract(optical*vec2(24.,34.))-.5;\n   float seed=hash(floor(optical*vec2(24.,34.)));\n   float star=pow(max(0.,1.-abs(cell.x)*18.),14.)*pow(max(0.,1.-abs(cell.y)*2.),6.)+pow(max(0.,1.-abs(cell.y)*18.),14.)*pow(max(0.,1.-abs(cell.x)*2.),6.);\n   base+=spectrum*(star*step(.965,seed)*starsStrength+micro*glitterStrength)*band*holographic*coverage;\n   float glare=pow(max(0.,1.-length((optical-vec2(.5+view.x,.6+view.y))*vec2(1.,.75))),5.);\n   base+=vec3(glare*glareStrength*holographic*coverage);\n   src.rgb=linearize(clamp(base,0.,1.))*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){line=maskCoverage(texture(emissionMask,q),emissionChannel);if(fm>0.)line=mix(line,maskCoverage(texture(nextEmissionMask,q),emissionChannel),fm);}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   sourceLine=line*src.a;\n   sourceEmission=(spectrum*.85+vec3(.15))*sourceLine*contour*40.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));\n vec4 previousLight=emissionEnabled>.5?texture(previousEmission,uv):vec4(0);\n emitted=vec4(sourceEmission*opacity+previousLight.rgb*(1.-src.a),sourceLine*opacity+previousLight.a*(1.-src.a));}", ie = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,bloom,bloomWide,emissionTexture,aperture,backImage;\nuniform mat3 screenToCard;\nuniform float bloomIntensity,hdrEnabled,cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){\n float coverage=1.;\n if(cameraEnabled>.5){\n  if(cardVisible<.5){color=vec4(0);return;}\n  vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;\n  vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));\n  float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;\n  float aa=max(fwidth(distance),.000001);\n  coverage=1.-smoothstep(-aa*.5,aa*.5,distance);\n  if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);\n  if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}\n  if(clipOnOutput<.5)coverage=1.;\n }\n vec4 c=texture(image,uv);\n vec3 base=clamp(c.rgb/max(c.a,.000001),0.,1.);\n if(hdrEnabled>.5){\n  vec4 emission=texture(emissionTexture,uv);\n  vec3 halo=vec3(0);\n  if(bloomIntensity>0.)halo=(texture(bloom,uv).rgb*.55+texture(bloomWide,uv).rgb*.8)*emission.a*bloomIntensity*.85;\n  vec3 light=emission.rgb*.38+halo;\n  // Reference display mapping AFTER the independent HDR emission and both\n  // bloom scales. Base artwork stays unchanged wherever there is no light.\n  if(any(greaterThan(light,vec3(0))))base=1.-(1.-base)*exp(-max(light,vec3(0)));\n }\n color=vec4(srgb(base)*c.a,c.a)*coverage;\n}", ae = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
 // sdk/src/renderer.ts
 function oe({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	let r = e.getContext("webgl2", {
@@ -3444,12 +3604,12 @@ function oe({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	}
 	function y(e) {
 		let t = r.createProgram();
-		if (g.push(t), r.attachShader(t, v(r.VERTEX_SHADER, Z)), r.attachShader(t, v(r.FRAGMENT_SHADER, e)), r.linkProgram(t), !r.getProgramParameter(t, r.LINK_STATUS)) throw Error(r.getProgramInfoLog(t) || "Link error");
+		if (g.push(t), r.attachShader(t, v(r.VERTEX_SHADER, Q)), r.attachShader(t, v(r.FRAGMENT_SHADER, e)), r.linkProgram(t), !r.getProgramParameter(t, r.LINK_STATUS)) throw Error(r.getProgramInfoLog(t) || "Link error");
 		return t;
 	}
 	let b, x, S;
 	try {
-		b = y(Q), x = y($), S = y(ae);
+		b = y($), x = y(ie), S = y(ae);
 	} catch (e) {
 		throw h.forEach((e) => r.deleteShader(e)), g.forEach((e) => r.deleteProgram(e)), e;
 	}
@@ -3499,12 +3659,12 @@ function oe({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	}
 	return {
 		async loadScene(t, i) {
-			_(), W(t);
+			_(), q(t);
 			let f = structuredClone(t), p = !!f.postEffects?.some((e) => e.intensity > 0) || f.layers.some((e) => e.effects?.some((e) => e.type === "contourGlow" && e.intensity > 0));
 			if (p && !r.getExtension("EXT_color_buffer_float")) throw Error("HDR/Bloom requires EXT_color_buffer_float");
 			let m = ++a, h = /* @__PURE__ */ new Map(), g = 0;
 			try {
-				for (let t of G(f)) {
+				for (let t of te(f)) {
 					let o;
 					try {
 						o = await i(t);
@@ -3532,7 +3692,7 @@ function oe({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 				}
 				for (let e of f.layers) {
 					let t = e.source.type === "image" ? e.source.path : e.source.frames[0], n = h.get(t);
-					for (let t of K(e.material)) {
+					for (let t of J(e.material)) {
 						let r = h.get(t);
 						if (r.width !== n.width || r.height !== n.height) throw Error("Material dimensions mismatch: " + e.id);
 					}
@@ -3582,7 +3742,7 @@ function oe({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 				0,
 				0
 			]));
-			let a = o.camera ? J(o, m, e.width / e.height) : void 0, d = a ? X(a.matrix, o, {
+			let a = o.camera ? re(o, m, e.width / e.height) : void 0, d = a ? Z(a.matrix, o, {
 				x: o.canvas.width / 2,
 				y: o.canvas.height / 2,
 				rotation: 0,
@@ -3592,34 +3752,36 @@ function oe({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 			r.useProgram(b), r.uniform1i(O(b, "aperture"), 7), k(o.clipMask ? s.get(o.clipMask).texture : s.values().next().value.texture, 7), d && r.uniformMatrix3fv(O(b, "screenToCard"), !1, d), r.uniform1f(O(b, "hasAperture"), +!!o.clipMask), r.uniform1f(O(b, "cornerRadius"), (o.presentation?.cornerRadius ?? 0) / o.canvas.width), r.uniform1f(O(b, "cardAspect"), o.canvas.height / o.canvas.width), r.uniform1i(O(b, "image"), 0), r.uniform1i(O(b, "previous"), 1), r.uniform1i(O(b, "previousEmission"), 8), r.uniform1f(O(b, "emissionEnabled"), +!!u), r.uniform2f(O(b, "canvasSize"), o.canvas.width, o.canvas.height);
 			for (let e of o.layers) {
 				if (a && !a.front) continue;
-				r.uniform1f(O(b, "applyCardClip"), h && e.clipToCard !== !1 ? 1 : 0);
-				let t = ie(e, o, m), n = e.source.type === "image" ? [e.source.path] : e.source.frames, i = s.get(n[t.frameIndex]), l = s.get(n[t.nextFrame]), u = a ? X(a.matrix, o, {
-					...t,
+				let t = e.effects?.find((e) => e.type === "shadow");
+				if (t?.intensity === 0) continue;
+				r.uniform1f(O(b, "shadowOpacity"), t?.intensity ?? -1), r.uniform1f(O(b, "shadowSoftness"), t?.softness ?? 2), r.uniform1f(O(b, "applyCardClip"), h && e.clipToCard !== !1 ? 1 : 0);
+				let n = ne(e, o, m), i = e.source.type === "image" ? [e.source.path] : e.source.frames, l = s.get(i[n.frameIndex]), u = s.get(i[n.nextFrame]), d = a ? Z(a.matrix, o, {
+					...n,
 					z: e.transform?.z
-				}, i.width, i.height) : void 0;
-				if (a && !u) continue;
-				r.uniform1f(O(b, "projected"), +!!a), u && r.uniformMatrix3fv(O(b, "screenToLayer"), !1, u), r.uniform1f(O(b, "clampOutside"), +(e.overflow === "clamp"));
-				let d = e.material ?? {};
+				}, l.width, l.height) : void 0;
+				if (a && !d) continue;
+				r.uniform1f(O(b, "projected"), +!!a), d && r.uniformMatrix3fv(O(b, "screenToLayer"), !1, d), r.uniform1f(O(b, "clampOutside"), +(e.overflow === "clamp"));
+				let f = e.material ?? {};
 				r.uniform1i(O(b, "holoChannel"), [
 					"coverage",
 					"alpha",
 					"luminance"
-				].indexOf(d.holographicChannel ?? "coverage")), r.uniform1i(O(b, "emissionChannel"), [
+				].indexOf(f.holographicChannel ?? "coverage")), r.uniform1i(O(b, "emissionChannel"), [
 					"coverage",
 					"alpha",
 					"luminance"
-				].indexOf(d.emissionChannel ?? "coverage"));
-				let f = d.holographicFrames?.[t.frameIndex] ?? d.holographicMask, p = d.emissionFrames?.[t.frameIndex] ?? d.emissionMask, _ = f ? s.get(f) : i, v = p ? s.get(p) : i, y = d.holographicFrames?.[t.nextFrame] ?? d.holographicMask, x = d.emissionFrames?.[t.nextFrame] ?? d.emissionMask;
-				k(l.texture, 4), k(y ? s.get(y).texture : l.texture, 5), k(x ? s.get(x).texture : l.texture, 6), r.uniform1i(O(b, "nextImage"), 4), r.uniform1i(O(b, "nextHoloMask"), 5), r.uniform1i(O(b, "nextEmissionMask"), 6), r.uniform1f(O(b, "frameMix"), t.mix), r.uniform1f(O(b, "stripeDensity"), t.stripeDensity), k(_.texture, 2), k(v.texture, 3), r.uniform1i(O(b, "holoMask"), 2), r.uniform1i(O(b, "emissionMask"), 3), r.uniform1f(O(b, "hasHoloMask"), +!!f), r.uniform1f(O(b, "hasEmissionMask"), +!!p);
-				let S = e.effects?.find((e) => e.type === "holographic");
-				r.uniform1f(O(b, "foilStrength"), S?.foil ?? 1), r.uniform1f(O(b, "glitterStrength"), S?.glitter ?? .12), r.uniform1f(O(b, "starsStrength"), S?.stars ?? .65), r.uniform1f(O(b, "glareStrength"), S?.glare ?? .12), r.uniform1f(O(b, "holographic"), S?.intensity ?? 0), r.uniform1f(O(b, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(O(b, "view"), a?.view[0] ?? Math.sin(m.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(m.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(O(b, "blendMode"), [
+				].indexOf(f.emissionChannel ?? "coverage"));
+				let p = f.holographicFrames?.[n.frameIndex] ?? f.holographicMask, _ = f.emissionFrames?.[n.frameIndex] ?? f.emissionMask, v = p ? s.get(p) : l, y = _ ? s.get(_) : l, x = f.holographicFrames?.[n.nextFrame] ?? f.holographicMask, S = f.emissionFrames?.[n.nextFrame] ?? f.emissionMask;
+				k(u.texture, 4), k(x ? s.get(x).texture : u.texture, 5), k(S ? s.get(S).texture : u.texture, 6), r.uniform1i(O(b, "nextImage"), 4), r.uniform1i(O(b, "nextHoloMask"), 5), r.uniform1i(O(b, "nextEmissionMask"), 6), r.uniform1f(O(b, "frameMix"), n.mix), r.uniform1f(O(b, "stripeDensity"), n.stripeDensity), k(v.texture, 2), k(y.texture, 3), r.uniform1i(O(b, "holoMask"), 2), r.uniform1i(O(b, "emissionMask"), 3), r.uniform1f(O(b, "hasHoloMask"), +!!p), r.uniform1f(O(b, "hasEmissionMask"), +!!_);
+				let C = e.effects?.find((e) => e.type === "holographic");
+				r.uniform1f(O(b, "foilStrength"), C?.foil ?? 1), r.uniform1f(O(b, "glitterStrength"), C?.glitter ?? .12), r.uniform1f(O(b, "starsStrength"), C?.stars ?? .65), r.uniform1f(O(b, "glareStrength"), C?.glare ?? .12), r.uniform1f(O(b, "holographic"), C?.intensity ?? 0), r.uniform1f(O(b, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(O(b, "view"), a?.view[0] ?? Math.sin(m.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(m.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(O(b, "blendMode"), [
 					"normal",
 					"add",
 					"multiply",
 					"screen"
-				].indexOf(e.blendMode ?? "normal")), k(i.texture), k(c[g].texture, 1), k(c[g].emission ?? i.texture, 8);
-				let C = 1 - g;
-				r.bindFramebuffer(r.FRAMEBUFFER, c[C].framebuffer), r.uniform2f(O(b, "imageSize"), i.width, i.height), r.uniform2f(O(b, "position"), t.x, t.y), r.uniform2fv(O(b, "anchor"), t.anchor), r.uniform2fv(O(b, "scale"), t.scale), r.uniform1f(O(b, "angle"), t.rotation), r.uniform1f(O(b, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), g = C;
+				].indexOf(e.blendMode ?? "normal")), k(l.texture), k(c[g].texture, 1), k(c[g].emission ?? l.texture, 8);
+				let w = 1 - g;
+				r.bindFramebuffer(r.FRAMEBUFFER, c[w].framebuffer), r.uniform2f(O(b, "imageSize"), l.width, l.height), r.uniform2f(O(b, "position"), n.x, n.y), r.uniform2fv(O(b, "anchor"), n.anchor), r.uniform2fv(O(b, "scale"), n.scale), r.uniform1f(O(b, "angle"), n.rotation), r.uniform1f(O(b, "opacity"), n.opacity), r.drawArrays(r.TRIANGLES, 0, 3), g = w;
 			}
 			let v = a && !a.front ? 0 : o.postEffects?.[0]?.intensity ?? 0;
 			if (v > 0) {
@@ -3653,121 +3815,205 @@ function oe({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 		}
 	};
 }
+function se(e, t, n, r = !1) {
+	if (r) return t;
+	let i = 1 - .885 ** (Math.max(0, n) / (1e3 / 60)), a = e + (t - e) * i;
+	return Math.abs(t - a) < .015 ? t : a;
+}
 // frontend/viewer/mount.ts
-async function se(e, t, n) {
-	let r = document.createElement("canvas");
-	r.style.cssText = "width:100%;height:100%;object-fit:contain;touch-action:none;display:block", r.tabIndex = 0, r.setAttribute("aria-label", "Interactive scene. Move or drag; arrows rotate; Enter flips card.");
-	let i = t.presentation, a = document.createElement("div"), o = document.createElement("div");
-	a.style.cssText = "width:100%;height:100%;display:grid;place-items:center;perspective:1000px", o.style.cssText = "position:relative;transform-style:preserve-3d;touch-action:none", a.append(o);
-	let s = document.createElement("div");
-	s.style.cssText = "position:absolute;inset:0;backface-visibility:hidden;overflow:hidden", s.append(r), o.append(s), s.style.borderRadius = "inherit", t.camera && (a.style.perspective = "none", s.style.overflow = "visible");
-	let c, l = document.createElement("div");
-	l.style.cssText = "position:absolute;bottom:6px;left:6px;display:flex;gap:6px;z-index:2;font:12px system-ui";
-	let u = document.createElement("button");
-	u.textContent = "启用倾斜", u.setAttribute("aria-pressed", "false"), l.append(u), e.style.position = "relative", e.replaceChildren(a, l);
-	let d = oe({
-		canvas: r,
-		pixelRatio: Math.min(devicePixelRatio || 1, 2)
-	}), f = new AbortController(), p = f.signal, m = t.layers.some((e) => e.behaviors?.some((e) => e.type === "animation")), h = performance.now(), g = 0, _ = !1, v = 0, y = 0, b = !1, x, S = !1, C = (e) => {
-		u.textContent = e;
-	}, w = () => {
-		_ || (d.setInput({
-			yaw: t.camera && b ? v + 180 : v,
-			pitch: y,
-			time: (performance.now() - h) / 1e3
-		}), i && !t.camera && (o.style.transform = `rotateX(${-y}deg) rotateY(${v + (b ? 180 : 0)}deg)`), d.render());
-	}, T = () => {
-		if (_) return;
-		let n = Math.max(1, e.clientWidth), r = Math.max(1, e.clientHeight), a = t.canvas.width / t.canvas.height, s = Math.min(n, r * a), c = s / a;
-		o.style.width = s + "px", o.style.borderRadius = (i?.cornerRadius ?? 0) * s / t.canvas.width + "px", o.style.height = c + "px", d.resize(s, c), d.render();
-	}, E = new ResizeObserver(T), D = () => {
-		_ || (_ = !0, S = !1, f.abort(), cancelAnimationFrame(g), E.disconnect(), d.dispose(), c && URL.revokeObjectURL(c));
+async function ce(e, t, n, r = {}) {
+	let i = document.createElement("canvas");
+	i.style.cssText = "width:100%;height:100%;object-fit:contain;touch-action:none;display:block", i.tabIndex = -1;
+	let a = t.presentation, o = !!a?.back, s = o ? "Interactive card. Drag to rotate; arrows adjust; Enter flips." : "Interactive scene. Move or drag; arrows adjust.";
+	i.setAttribute("aria-label", s);
+	let c = document.createElement("div"), l = document.createElement("div"), u = document.createElement("div");
+	c.style.cssText = "width:100%;height:100%;display:grid;place-items:center", l.style.cssText = "position:relative;transform-style:preserve-3d;touch-action:none;user-select:none;cursor:grab", l.tabIndex = 0, l.setAttribute("role", o ? "button" : "group"), l.setAttribute("aria-label", s), u.style.cssText = "position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border-radius:inherit", t.camera && (u.style.overflow = "visible"), a && (u.style.filter = "drop-shadow(0 18px 30px #000a)"), u.append(i), l.append(u), c.append(l);
+	let d, f, p = document.createElement("div"), m = document.createElement("button"), h = document.createElement("button"), g = document.createElement("div");
+	p.style.cssText = "position:absolute;bottom:6px;left:6px;display:flex;gap:6px;z-index:2;font:12px system-ui", m.textContent = "启用倾斜", m.dataset.action = "motion", m.setAttribute("aria-pressed", "false"), h.textContent = "回正", h.dataset.action = "recenter", p.append(m, h), g.hidden = !0, g.setAttribute("role", "alert"), g.style.cssText = "position:absolute;inset:20px 12px auto;text-align:center;background:#222d;padding:12px;z-index:3;font:13px system-ui", e.style.position = "relative", e.replaceChildren(c, p, g);
+	let _ = oe({
+		canvas: i,
+		pixelRatio: r.pixelRatio ?? Math.min(devicePixelRatio || 1, 2),
+		maxTextureBytes: r.maxTextureBytes
+	}), v = new AbortController(), y = v.signal, b = matchMedia("(prefers-reduced-motion: reduce)"), x = a?.maxRotation ?? 30, S = (e, t = x) => Math.max(-t, Math.min(t, e)), C = a ? -Math.min(20, x) : 0, w = a ? Math.min(10, x) : 0, T = t.layers.filter((e) => e.source.type === "sequence" && e.source.frames.length > 1 && e.behaviors?.some((e) => e.type === "animation")), E = {
+		yaw: C,
+		pitch: w,
+		targetYaw: C,
+		targetPitch: w,
+		base: 0,
+		pointer: null,
+		startX: 0,
+		startY: 0,
+		px: 0,
+		py: 0,
+		moved: !1
+	}, D = 0, O = 0, k = 0, A = !1, j = !1, M = !0, N = NaN, P = NaN, F = "", I = 0, L = 0, R = !1, z = !1, B, V, H = () => {
+		B !== void 0 && window.clearTimeout(B), B = void 0;
+	}, U = () => {
+		cancelAnimationFrame(D), D = 0, O = 0;
+	}, W = () => {
+		j || (j = !0, R = !1, H(), U(), v.abort(), $.disconnect(), _.dispose(), r.signal?.removeEventListener("abort", W), d && URL.revokeObjectURL(d));
+	}, ee = (e) => {
+		W(), m.disabled = h.disabled = !0, i.removeAttribute("data-ready"), g.textContent = "预览渲染失败：" + String(e), g.hidden = !1;
+	}, G = () => Math.max(0, (performance.now() - k) / 1e3), K = () => Math.cos(E.yaw * Math.PI / 180) * Math.cos(E.pitch * Math.PI / 180) > .001, q = (e) => T.map((n) => ne(n, t, {
+		yaw: E.yaw,
+		pitch: E.pitch,
+		time: e
+	}).frameIndex).join(":"), te = (e) => K() && T.some((t) => t.behaviors?.some((n) => n.type === "animation" && (n.loop !== !1 || t.source.type === "sequence" && e * n.fps < t.source.frames.length - 1))), J = (e) => {
+		_.setInput({
+			yaw: E.yaw,
+			pitch: E.pitch,
+			time: e
+		}), a && !t.camera && (l.style.transform = `rotateX(${-E.pitch}deg) rotateY(${E.yaw}deg)`, u.style.visibility = K() ? "visible" : "hidden", f && (f.style.visibility = K() ? "hidden" : "visible")), (!a || t.camera || K()) && _.render(), N = E.yaw, P = E.pitch, F = q(e), M = !1;
+	}, Y = () => {
+		!j && A && !document.hidden && !D && (D = requestAnimationFrame(re));
 	};
-	try {
-		if (await d.loadScene(t, n), _) throw Error("Mount removed");
-		if (i?.back && !t.camera) {
-			let e = await n(i.back);
-			c = URL.createObjectURL(e);
-			let t = document.createElement("img");
-			t.src = c, await t.decode(), t.alt = "Card back", t.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;transform:rotateY(180deg)", t.style.borderRadius = "inherit", o.append(t);
+	function re(e) {
+		if (D = 0, j || document.hidden) return;
+		let t = O ? Math.min(100, Math.max(0, e - O)) : 1e3 / 60;
+		O = e;
+		let n = b.matches && !R;
+		E.yaw = se(E.yaw, E.targetYaw, t, n), E.pitch = se(E.pitch, E.targetPitch, t, n);
+		let r = G();
+		if (M || Math.abs(E.yaw - N) > 1e-6 || Math.abs(E.pitch - P) > 1e-6 || q(r) !== F) try {
+			J(r);
+		} catch (e) {
+			ee(e);
+			return;
 		}
-		T(), E.observe(e);
-		let s = i?.maxRotation ?? 30, l = (e) => Math.max(-s, Math.min(s, e));
-		a.addEventListener("pointermove", (e) => {
-			if (e.pointerType === "touch" && e.buttons === 0) return;
-			let t = a.getBoundingClientRect();
-			v = l(((e.clientX - t.left) / t.width - .5) * s * 2), y = l(((e.clientY - t.top) / t.height - .5) * s * 2), w();
-		}, { signal: p });
-		let f;
-		if (a.addEventListener("pointerdown", (e) => {
-			o.contains(e.target) && (f = {
-				x: e.clientX,
-				y: e.clientY
-			}, a.setPointerCapture(e.pointerId));
-		}, { signal: p }), a.addEventListener("pointerup", (e) => {
-			i?.back && f && Math.hypot(e.clientX - f.x, e.clientY - f.y) < 5 && (b = !b, w()), f = void 0;
-		}, { signal: p }), a.addEventListener("pointerleave", () => {
-			S || (v = y = 0, w());
-		}, { signal: p }), r.addEventListener("keydown", (e) => {
-			(e.key === "Enter" || e.key === " ") && i?.back && (e.preventDefault(), b = !b, w()), e.key.startsWith("Arrow") && (e.preventDefault(), v = l(v + (e.key === "ArrowLeft" ? -5 : e.key === "ArrowRight" ? 5 : 0)), y = l(y + (e.key === "ArrowUp" ? -5 : e.key === "ArrowDown" ? 5 : 0)), w());
-		}, { signal: p }), window.addEventListener("deviceorientation", (e) => {
-			if (!S || document.hidden || f || e.beta === null || e.gamma === null || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
-			x ??= {
+		E.yaw !== E.targetYaw || E.pitch !== E.targetPitch || te(r) ? Y() : O = 0;
+	}
+	let X = (e, t) => {
+		(E.targetYaw !== e || E.targetPitch !== t) && (E.targetYaw = e, E.targetPitch = t, Y());
+	}, Z = () => {
+		o && (E.base += 180, V = void 0, X(E.base, 0), l.focus({ preventScroll: !0 }));
+	}, Q = () => {
+		if (j || !A) return;
+		let n = t.canvas.width / t.canvas.height, r = Math.min(Math.max(1, e.clientWidth), Math.max(1, e.clientHeight) * n), i = r / n;
+		(r !== I || i !== L) && (I = r, L = i, l.style.width = r + "px", l.style.height = i + "px", l.style.borderRadius = (a?.cornerRadius ?? 0) * r / t.canvas.width + "px", c.style.perspective = t.camera ? "none" : `${3 * r}px`, _.resize(r, i), J(G()), Y());
+	}, $ = new ResizeObserver(() => {
+		try {
+			Q();
+		} catch (e) {
+			ee(e);
+		}
+	});
+	r.signal?.addEventListener("abort", W, { once: !0 });
+	try {
+		if (r.signal?.aborted || (await _.loadScene(t, n), j)) throw new DOMException("Preview aborted", "AbortError");
+		if (a?.back && !t.camera) {
+			let e = await n(a.back);
+			if (j) throw new DOMException("Preview aborted", "AbortError");
+			d = URL.createObjectURL(e), f = new Image(), f.src = d, await f.decode(), f.alt = "Card back", f.draggable = !1, f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;transform:rotateY(180deg);border-radius:inherit;filter:drop-shadow(0 18px 30px #000a)", l.append(f);
+		}
+		if (j) throw new DOMException("Preview aborted", "AbortError");
+		A = !0, k = performance.now(), Q(), $.observe(e), l.addEventListener("pointerdown", (e) => {
+			E.pointer !== null || e.pointerType === "mouse" && e.button !== 0 || (E.pointer = e.pointerId, E.startX = E.px = e.clientX, E.startY = E.py = e.clientY, E.moved = !1, l.style.cursor = "grabbing", l.focus({ preventScroll: !0 }), l.setPointerCapture(e.pointerId));
+		}, { signal: y }), l.addEventListener("pointermove", (e) => {
+			if (E.pointer === e.pointerId) {
+				Math.hypot(e.clientX - E.startX, e.clientY - E.startY) > 5 && (E.moved = !0);
+				let t = E.targetYaw + (e.clientX - E.px) * .62;
+				X(o ? t : S(t), S(E.targetPitch + (e.clientY - E.py) * .3, Math.min(x, 50))), E.px = e.clientX, E.py = e.clientY;
+			} else if (E.pointer === null && !R && e.pointerType === "mouse") {
+				let t = c.getBoundingClientRect(), n = S((e.clientX - t.left - t.width / 2) / (Math.max(1, I) / 2), 1), r = S((e.clientY - t.top - t.height / 2) / (Math.max(1, L) / 2), 1);
+				X(E.base + n * Math.min(x, 32), r * Math.min(x, 26));
+			}
+		}, { signal: y });
+		let s = () => {
+			E.pointer = null, E.base = o ? Math.round(E.targetYaw / 180) * 180 : 0, V = void 0, l.style.cursor = "grab";
+		};
+		l.addEventListener("pointerup", (e) => {
+			if (E.pointer !== e.pointerId) return;
+			let t = E.moved;
+			s(), l.hasPointerCapture(e.pointerId) && l.releasePointerCapture(e.pointerId), t || Z();
+		}, { signal: y }), l.addEventListener("pointercancel", (e) => {
+			E.pointer === e.pointerId && s();
+		}, { signal: y }), l.addEventListener("lostpointercapture", () => {
+			E.pointer !== null && s();
+		}, { signal: y }), l.addEventListener("pointerleave", () => {
+			E.pointer === null && !R && X(E.base + C, w);
+		}, { signal: y }), l.addEventListener("keydown", (e) => {
+			if ((e.key === "Enter" || e.key === " ") && o && (e.preventDefault(), Z()), e.key.startsWith("Arrow")) {
+				e.preventDefault();
+				let t = E.targetYaw + (e.key === "ArrowLeft" ? -8 : e.key === "ArrowRight" ? 8 : 0);
+				X(o ? t : S(t), S(E.targetPitch + (e.key === "ArrowUp" ? -8 : e.key === "ArrowDown" ? 8 : 0), Math.min(x, 45))), V = void 0;
+			}
+		}, { signal: y }), h.addEventListener("click", () => {
+			V = void 0, X(E.base, 0);
+		}, { signal: y });
+		let u = () => {
+			H(), B = window.setTimeout(() => {
+				!j && R && !z && (R = !1, m.setAttribute("aria-pressed", "false"), m.textContent = "未收到倾斜数据，可拖动");
+			}, 6e3);
+		};
+		return window.addEventListener("deviceorientation", (e) => {
+			if (!R || document.hidden || E.pointer !== null || e.beta === null || e.gamma === null || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
+			V ??= {
 				beta: e.beta,
-				gamma: e.gamma
+				gamma: e.gamma,
+				yaw: E.targetYaw - E.base,
+				pitch: E.targetPitch
 			};
-			let t = (e) => ((e + 180) % 360 + 360) % 360 - 180, n = t(e.beta - x.beta), r = t(e.gamma - x.gamma), i = (screen.orientation?.angle ?? 0) * Math.PI / 180;
-			v = l(r * Math.cos(i) - n * Math.sin(i)), y = l(n * Math.cos(i) + r * Math.sin(i)), w();
-		}, { signal: p }), screen.orientation?.addEventListener("change", () => {
-			x = void 0;
-		}, { signal: p }), document.addEventListener("visibilitychange", () => {
-			x = void 0;
-		}, { signal: p }), u.addEventListener("click", async () => {
-			if (S) {
-				S = !1, u.setAttribute("aria-pressed", "false"), C("启用倾斜");
+			let t = (e) => ((e + 180) % 360 + 360) % 360 - 180, n = t(e.beta - V.beta), r = t(e.gamma - V.gamma), i = (screen.orientation?.angle ?? 0) * Math.PI / 180, a = (e) => Math.abs(e) < .3 ? 0 : S(e, Math.min(x, 28));
+			X(E.base + V.yaw + a((r * Math.cos(i) - n * Math.sin(i)) * .85), S(V.pitch + a((n * Math.cos(i) + r * Math.sin(i)) * .85), Math.min(x, 50))), H(), z = !0, m.textContent = "关闭倾斜", m.setAttribute("aria-pressed", "true");
+		}, { signal: y }), screen.orientation?.addEventListener("change", () => {
+			V = void 0;
+		}, { signal: y }), m.addEventListener("click", async () => {
+			if (R) {
+				R = !1, z = !1, V = void 0, H(), m.setAttribute("aria-pressed", "false"), m.textContent = "启用倾斜";
 				return;
 			}
 			if (!isSecureContext) {
-				C("倾斜需要 HTTPS");
+				m.textContent = "倾斜需要 HTTPS";
 				return;
 			}
 			let e = globalThis.DeviceOrientationEvent;
-			if (!e) C("设备无倾斜传感器");
-			else try {
-				if ((e.requestPermission ? await e.requestPermission() : "granted") !== "granted") {
-					C("倾斜权限未获允许");
-					return;
+			if (!e) m.textContent = "设备无倾斜传感器";
+			else {
+				m.disabled = !0;
+				try {
+					let t = e.requestPermission ? await e.requestPermission() : "granted";
+					if (j) return;
+					if (t !== "granted") {
+						m.textContent = "倾斜权限未获允许";
+						return;
+					}
+					R = !0, z = !1, V = void 0, m.textContent = "等待倾斜数据", m.setAttribute("aria-pressed", "false"), u();
+				} catch {
+					j || (m.textContent = "倾斜权限不可用");
+				} finally {
+					j || (m.disabled = !1);
 				}
-				S = !0, x = void 0, u.setAttribute("aria-pressed", "true"), C("倾斜已启用（待设备数据）");
-			} catch {
-				C("倾斜权限不可用");
 			}
-		}, { signal: p }), m) {
-			let e = () => {
-				_ || (document.hidden || w(), g = requestAnimationFrame(e));
-			};
-			g = requestAnimationFrame(e);
-		}
-		return r.dataset.ready = "true", {
-			renderer: d,
-			canvas: r,
-			dispose: D
+		}, { signal: y }), document.addEventListener("visibilitychange", () => {
+			V = void 0, document.hidden ? (U(), H()) : (M = !0, R && !z && u(), Y());
+		}, { signal: y }), b.addEventListener("change", () => {
+			M = !0, Y();
+		}, { signal: y }), window.addEventListener("pagehide", (e) => {
+			e.persisted ? U() : W();
+		}, { signal: y }), window.addEventListener("pageshow", (e) => {
+			e.persisted && (M = !0, Y());
+		}, { signal: y }), i.addEventListener("webglcontextlost", (e) => {
+			e.preventDefault(), ee("图形上下文已丢失，请重新加载预览");
+		}, { signal: y }), i.dataset.ready = "true", Y(), {
+			renderer: _,
+			canvas: i,
+			dispose: W
 		};
 	} catch (t) {
-		throw D(), e.contains(r) && (e.textContent = String(t)), t;
+		throw W(), !r.signal?.aborted && e.contains(i) && (e.textContent = String(t)), r.signal?.aborted ? new DOMException("Preview aborted", "AbortError") : t;
 	}
 }
 // frontend/viewer/viewer.ts
-async function ce(e, t) {
+async function le(e, t) {
 	if (t.size > 0x8000000) throw Error("Package exceeds 128 MiB");
-	let n = 0, r = ee(new Uint8Array(await t.arrayBuffer()), { filter: (e) => {
+	let n = 0, r = z(new Uint8Array(await t.arrayBuffer()), { filter: (e) => {
 		if (n += e.originalSize, n > 268435456 || e.originalSize > 67108864) throw Error("Expanded package too large");
 		return e.name === "manifest.json" || /^assets\/[A-Za-z0-9_./-]+$/.test(e.name);
 	} });
 	if (!r["manifest.json"]) throw Error("Missing manifest.json");
 	let i = JSON.parse(new TextDecoder().decode(r["manifest.json"]));
-	W(i);
-	for (let e of G(i)) if (!r[e]) throw Error("Missing asset: " + e);
-	return se(e, i, async (e) => new Blob([new Uint8Array(r[e])], { type: /\.webp$/.test(e) ? "image/webp" : /\.jpe?g$/.test(e) ? "image/jpeg" : "image/png" }));
+	q(i);
+	for (let e of te(i)) if (!r[e]) throw Error("Missing asset: " + e);
+	return ce(e, i, async (e) => new Blob([new Uint8Array(r[e])], { type: /\.webp$/.test(e) ? "image/webp" : /\.jpe?g$/.test(e) ? "image/jpeg" : "image/png" }));
 }
-export { se as mountScene, ce as openPackage };
+export { ce as mountScene, le as openPackage };

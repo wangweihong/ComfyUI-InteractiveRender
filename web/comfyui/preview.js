@@ -251,51 +251,72 @@ var t = c, n = {
 		effects: {
 			type: "array",
 			maxItems: 2,
-			items: { oneOf: [{
-				type: "object",
-				properties: {
-					type: { const: "holographic" },
-					intensity: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
+			items: { oneOf: [
+				{
+					type: "object",
+					properties: {
+						type: { const: "holographic" },
+						intensity: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						},
+						foil: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						},
+						glitter: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						},
+						stars: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						},
+						glare: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						}
 					},
-					foil: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					},
-					glitter: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					},
-					stars: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					},
-					glare: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					}
+					required: ["type", "intensity"],
+					additionalProperties: !1
 				},
-				required: ["type", "intensity"],
-				additionalProperties: !1
-			}, {
-				type: "object",
-				properties: {
-					type: { const: "contourGlow" },
-					intensity: {
-						type: "number",
-						minimum: 0,
-						maximum: 3
-					}
+				{
+					type: "object",
+					properties: {
+						type: { const: "contourGlow" },
+						intensity: {
+							type: "number",
+							minimum: 0,
+							maximum: 3
+						}
+					},
+					required: ["type", "intensity"],
+					additionalProperties: !1
 				},
-				required: ["type", "intensity"],
-				additionalProperties: !1
-			}] }
+				{
+					type: "object",
+					properties: {
+						type: { const: "shadow" },
+						intensity: {
+							type: "number",
+							minimum: 0,
+							maximum: 1
+						},
+						softness: {
+							type: "number",
+							minimum: 0,
+							maximum: 128
+						}
+					},
+					required: ["type", "intensity"],
+					additionalProperties: !1
+				}
+			] }
 		},
 		overflow: { enum: ["transparent", "clamp"] },
 		clipToCard: { type: "boolean" }
@@ -2386,7 +2407,145 @@ function c(e, { instancePath: t = "", parentData: l, parentDataProperty: u, root
 										f === null ? f = [e] : f.push(e), p++;
 									}
 									var g = l === p;
-									if (g && a ? (a = !1, o = [o, 1]) : g && (a = !0, o = 1), a) p = i, f !== null && (i ? f.length = i : f = null);
+									if (g && a) a = !1, o = [o, 1];
+									else {
+										g && (a = !0, o = 1);
+										let n = p;
+										if (e && typeof e == "object" && !Array.isArray(e)) {
+											if (e.type === void 0) {
+												let e = {
+													instancePath: t + "/layers/" + c + "/effects/" + r,
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/required",
+													keyword: "required",
+													params: { missingProperty: "type" },
+													message: "must have required property 'type'"
+												};
+												f === null ? f = [e] : f.push(e), p++;
+											}
+											if (e.intensity === void 0) {
+												let e = {
+													instancePath: t + "/layers/" + c + "/effects/" + r,
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/required",
+													keyword: "required",
+													params: { missingProperty: "intensity" },
+													message: "must have required property 'intensity'"
+												};
+												f === null ? f = [e] : f.push(e), p++;
+											}
+											for (let n in e) if (n !== "type" && n !== "intensity" && n !== "softness") {
+												let e = {
+													instancePath: t + "/layers/" + c + "/effects/" + r,
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/additionalProperties",
+													keyword: "additionalProperties",
+													params: { additionalProperty: n },
+													message: "must NOT have additional properties"
+												};
+												f === null ? f = [e] : f.push(e), p++;
+											}
+											if (e.type !== void 0 && e.type !== "shadow") {
+												let e = {
+													instancePath: t + "/layers/" + c + "/effects/" + r + "/type",
+													schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/type/const",
+													keyword: "const",
+													params: { allowedValue: "shadow" },
+													message: "must be equal to constant"
+												};
+												f === null ? f = [e] : f.push(e), p++;
+											}
+											if (e.intensity !== void 0) {
+												let n = e.intensity;
+												if (typeof n == "number" && isFinite(n)) {
+													if (n > 1 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + c + "/effects/" + r + "/intensity",
+															schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/intensity/maximum",
+															keyword: "maximum",
+															params: {
+																comparison: "<=",
+																limit: 1
+															},
+															message: "must be <= 1"
+														};
+														f === null ? f = [e] : f.push(e), p++;
+													}
+													if (n < 0 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + c + "/effects/" + r + "/intensity",
+															schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/intensity/minimum",
+															keyword: "minimum",
+															params: {
+																comparison: ">=",
+																limit: 0
+															},
+															message: "must be >= 0"
+														};
+														f === null ? f = [e] : f.push(e), p++;
+													}
+												} else {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/intensity",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/intensity/type",
+														keyword: "type",
+														params: { type: "number" },
+														message: "must be number"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+											}
+											if (e.softness !== void 0) {
+												let n = e.softness;
+												if (typeof n == "number" && isFinite(n)) {
+													if (n > 128 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + c + "/effects/" + r + "/softness",
+															schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/softness/maximum",
+															keyword: "maximum",
+															params: {
+																comparison: "<=",
+																limit: 128
+															},
+															message: "must be <= 128"
+														};
+														f === null ? f = [e] : f.push(e), p++;
+													}
+													if (n < 0 || isNaN(n)) {
+														let e = {
+															instancePath: t + "/layers/" + c + "/effects/" + r + "/softness",
+															schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/softness/minimum",
+															keyword: "minimum",
+															params: {
+																comparison: ">=",
+																limit: 0
+															},
+															message: "must be >= 0"
+														};
+														f === null ? f = [e] : f.push(e), p++;
+													}
+												} else {
+													let e = {
+														instancePath: t + "/layers/" + c + "/effects/" + r + "/softness",
+														schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/properties/softness/type",
+														keyword: "type",
+														params: { type: "number" },
+														message: "must be number"
+													};
+													f === null ? f = [e] : f.push(e), p++;
+												}
+											}
+										} else {
+											let e = {
+												instancePath: t + "/layers/" + c + "/effects/" + r,
+												schemaPath: "#/$defs/layer/properties/effects/items/oneOf/2/type",
+												keyword: "type",
+												params: { type: "object" },
+												message: "must be object"
+											};
+											f === null ? f = [e] : f.push(e), p++;
+										}
+										var g = n === p;
+										g && a ? (a = !1, o = [o, 2]) : g && (a = !0, o = 2);
+									}
+									if (a) p = i, f !== null && (i ? f.length = i : f = null);
 									else {
 										let e = {
 											instancePath: t + "/layers/" + c + "/effects/" + r,
@@ -2910,6 +3069,7 @@ function l(e) {
 		r.add(e.id);
 		let t = (e.effects ?? []).map((e) => e.type);
 		if (new Set(t).size !== t.length) throw Error("Duplicate effect: " + e.id);
+		if (t.includes("shadow") && t.length !== 1) throw Error("Shadow requires a dedicated layer");
 		let n = (e.behaviors ?? []).filter((e) => e.type !== "parallax");
 		if (n.length > 1) throw Error("Only one frame driver per layer: " + e.id);
 		if (n.length && e.source.type !== "sequence") throw Error("Frame driver requires sequence");
@@ -3074,7 +3234,7 @@ function g(e, t, n, r, i) {
 	]);
 }
 // sdk/src/shaders.ts
-var _ = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", v = "#version 300 es\nprecision highp float;in vec2 uv;layout(location=0) out vec4 color;layout(location=1) out vec4 emitted;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform float foilStrength,glitterStrength,starsStrength,glareStrength;\nuniform sampler2D previousEmission;uniform float emissionEnabled;\nuniform int holoChannel,emissionChannel;\nfloat maskCoverage(vec4 mask,int channel){return channel==1?mask.a:channel==2?dot(mask.rgb,vec3(.2126,.7152,.0722))*mask.a:mask.r*mask.a;}\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n vec3 sourceEmission=vec3(0);float sourceLine=0.;\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float bandPhase=optical.x*.65+optical.y*.4+view.x*1.9+view.y*.85;\n  float band=pow(max(0.,1.-abs(fract(bandPhase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){coverage=maskCoverage(texture(holoMask,q),holoChannel);if(fm>0.)coverage=mix(coverage,maskCoverage(texture(nextHoloMask,q),holoChannel),fm);}\n   // Reference optics modulate artwork in display color, before the\n   // independently composed linear HDR light. Do not tint linear texels.\n   vec3 base=srgb(src.rgb/max(src.a,.000001));\n   base=mix(base,base*(.64+spectrum*.7)+spectrum*.07,band*.48*holographic*coverage*foilStrength);\n   float micro=pow(hash(floor(optical*vec2(620.,868.))),28.);\n   vec2 cell=fract(optical*vec2(24.,34.))-.5;\n   float seed=hash(floor(optical*vec2(24.,34.)));\n   float star=pow(max(0.,1.-abs(cell.x)*18.),14.)*pow(max(0.,1.-abs(cell.y)*2.),6.)+pow(max(0.,1.-abs(cell.y)*18.),14.)*pow(max(0.,1.-abs(cell.x)*2.),6.);\n   base+=spectrum*(star*step(.965,seed)*starsStrength+micro*glitterStrength)*band*holographic*coverage;\n   float glare=pow(max(0.,1.-length((optical-vec2(.5+view.x,.6+view.y))*vec2(1.,.75))),5.);\n   base+=vec3(glare*glareStrength*holographic*coverage);\n   src.rgb=linearize(clamp(base,0.,1.))*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){line=maskCoverage(texture(emissionMask,q),emissionChannel);if(fm>0.)line=mix(line,maskCoverage(texture(nextEmissionMask,q),emissionChannel),fm);}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   sourceLine=line*src.a;\n   sourceEmission=(spectrum*.85+vec3(.15))*sourceLine*contour*40.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));\n vec4 previousLight=emissionEnabled>.5?texture(previousEmission,uv):vec4(0);\n emitted=vec4(sourceEmission*opacity+previousLight.rgb*(1.-src.a),sourceLine*opacity+previousLight.a*(1.-src.a));}", y = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,bloom,bloomWide,emissionTexture,aperture,backImage;\nuniform mat3 screenToCard;\nuniform float bloomIntensity,hdrEnabled,cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){\n float coverage=1.;\n if(cameraEnabled>.5){\n  if(cardVisible<.5){color=vec4(0);return;}\n  vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;\n  vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));\n  float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;\n  float aa=max(fwidth(distance),.000001);\n  coverage=1.-smoothstep(-aa*.5,aa*.5,distance);\n  if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);\n  if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}\n  if(clipOnOutput<.5)coverage=1.;\n }\n vec4 c=texture(image,uv);\n vec3 base=clamp(c.rgb/max(c.a,.000001),0.,1.);\n if(hdrEnabled>.5){\n  vec4 emission=texture(emissionTexture,uv);\n  vec3 halo=vec3(0);\n  if(bloomIntensity>0.)halo=(texture(bloom,uv).rgb*.55+texture(bloomWide,uv).rgb*.8)*emission.a*bloomIntensity*.85;\n  vec3 light=emission.rgb*.38+halo;\n  // Reference display mapping AFTER the independent HDR emission and both\n  // bloom scales. Base artwork stays unchanged wherever there is no light.\n  if(any(greaterThan(light,vec3(0))))base=1.-(1.-base)*exp(-max(light,vec3(0)));\n }\n color=vec4(srgb(base)*c.a,c.a)*coverage;\n}", b = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
+var _ = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", v = "#version 300 es\nprecision highp float;in vec2 uv;layout(location=0) out vec4 color;layout(location=1) out vec4 emitted;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform float foilStrength,glitterStrength,starsStrength,glareStrength;\nuniform sampler2D previousEmission;uniform float emissionEnabled;\nuniform int holoChannel,emissionChannel;\nuniform float shadowOpacity,shadowSoftness;\nfloat maskCoverage(vec4 mask,int channel){return channel==1?mask.a:channel==2?dot(mask.rgb,vec3(.2126,.7152,.0722))*mask.a:mask.r*mask.a;}\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nfloat alphaAt(vec2 p,float fm){return sampleAlpha(p,fm)*step(0.,p.x)*step(p.x,1.)*step(0.,p.y)*step(p.y,1.);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src;\n if(shadowOpacity>=0.){vec2 r=shadowSoftness/imageSize;float a=(alphaAt(q,fm)*4.+alphaAt(q+vec2(r.x,0.),fm)*2.+alphaAt(q-vec2(r.x,0.),fm)*2.+alphaAt(q+vec2(0.,r.y),fm)*2.+alphaAt(q-vec2(0.,r.y),fm)*2.+alphaAt(q+r,fm)+alphaAt(q-r,fm)+alphaAt(q+vec2(r.x,-r.y),fm)+alphaAt(q+vec2(-r.x,r.y),fm))/16.;src=vec4(0.,0.,0.,a*shadowOpacity);}\n else{src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);}\nif(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n vec3 sourceEmission=vec3(0);float sourceLine=0.;\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float bandPhase=optical.x*.65+optical.y*.4+view.x*1.9+view.y*.85;\n  float band=pow(max(0.,1.-abs(fract(bandPhase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){coverage=maskCoverage(texture(holoMask,q),holoChannel);if(fm>0.)coverage=mix(coverage,maskCoverage(texture(nextHoloMask,q),holoChannel),fm);}\n   // Reference optics modulate artwork in display color, before the\n   // independently composed linear HDR light. Do not tint linear texels.\n   vec3 base=srgb(src.rgb/max(src.a,.000001));\n   base=mix(base,base*(.64+spectrum*.7)+spectrum*.07,band*.48*holographic*coverage*foilStrength);\n   float micro=pow(hash(floor(optical*vec2(620.,868.))),28.);\n   vec2 cell=fract(optical*vec2(24.,34.))-.5;\n   float seed=hash(floor(optical*vec2(24.,34.)));\n   float star=pow(max(0.,1.-abs(cell.x)*18.),14.)*pow(max(0.,1.-abs(cell.y)*2.),6.)+pow(max(0.,1.-abs(cell.y)*18.),14.)*pow(max(0.,1.-abs(cell.x)*2.),6.);\n   base+=spectrum*(star*step(.965,seed)*starsStrength+micro*glitterStrength)*band*holographic*coverage;\n   float glare=pow(max(0.,1.-length((optical-vec2(.5+view.x,.6+view.y))*vec2(1.,.75))),5.);\n   base+=vec3(glare*glareStrength*holographic*coverage);\n   src.rgb=linearize(clamp(base,0.,1.))*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){line=maskCoverage(texture(emissionMask,q),emissionChannel);if(fm>0.)line=mix(line,maskCoverage(texture(nextEmissionMask,q),emissionChannel),fm);}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   sourceLine=line*src.a;\n   sourceEmission=(spectrum*.85+vec3(.15))*sourceLine*contour*40.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));\n vec4 previousLight=emissionEnabled>.5?texture(previousEmission,uv):vec4(0);\n emitted=vec4(sourceEmission*opacity+previousLight.rgb*(1.-src.a),sourceLine*opacity+previousLight.a*(1.-src.a));}", y = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,bloom,bloomWide,emissionTexture,aperture,backImage;\nuniform mat3 screenToCard;\nuniform float bloomIntensity,hdrEnabled,cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){\n float coverage=1.;\n if(cameraEnabled>.5){\n  if(cardVisible<.5){color=vec4(0);return;}\n  vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;\n  vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));\n  float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;\n  float aa=max(fwidth(distance),.000001);\n  coverage=1.-smoothstep(-aa*.5,aa*.5,distance);\n  if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);\n  if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}\n  if(clipOnOutput<.5)coverage=1.;\n }\n vec4 c=texture(image,uv);\n vec3 base=clamp(c.rgb/max(c.a,.000001),0.,1.);\n if(hdrEnabled>.5){\n  vec4 emission=texture(emissionTexture,uv);\n  vec3 halo=vec3(0);\n  if(bloomIntensity>0.)halo=(texture(bloom,uv).rgb*.55+texture(bloomWide,uv).rgb*.8)*emission.a*bloomIntensity*.85;\n  vec3 light=emission.rgb*.38+halo;\n  // Reference display mapping AFTER the independent HDR emission and both\n  // bloom scales. Base artwork stays unchanged wherever there is no light.\n  if(any(greaterThan(light,vec3(0))))base=1.-(1.-base)*exp(-max(light,vec3(0)));\n }\n color=vec4(srgb(base)*c.a,c.a)*coverage;\n}", b = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
 // sdk/src/renderer.ts
 function x({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	let r = e.getContext("webgl2", {
@@ -3249,34 +3409,36 @@ function x({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 			r.useProgram(A), r.uniform1i(R(A, "aperture"), 7), z(o.clipMask ? s.get(o.clipMask).texture : s.values().next().value.texture, 7), l && r.uniformMatrix3fv(R(A, "screenToCard"), !1, l), r.uniform1f(R(A, "hasAperture"), +!!o.clipMask), r.uniform1f(R(A, "cornerRadius"), (o.presentation?.cornerRadius ?? 0) / o.canvas.width), r.uniform1f(R(A, "cardAspect"), o.canvas.height / o.canvas.width), r.uniform1i(R(A, "image"), 0), r.uniform1i(R(A, "previous"), 1), r.uniform1i(R(A, "previousEmission"), 8), r.uniform1f(R(A, "emissionEnabled"), +!!h), r.uniform2f(R(A, "canvasSize"), o.canvas.width, o.canvas.height);
 			for (let e of o.layers) {
 				if (a && !a.front) continue;
-				r.uniform1f(R(A, "applyCardClip"), u && e.clipToCard !== !1 ? 1 : 0);
-				let t = f(e, o, w), n = e.source.type === "image" ? [e.source.path] : e.source.frames, i = s.get(n[t.frameIndex]), l = s.get(n[t.nextFrame]), p = a ? g(a.matrix, o, {
-					...t,
+				let t = e.effects?.find((e) => e.type === "shadow");
+				if (t?.intensity === 0) continue;
+				r.uniform1f(R(A, "shadowOpacity"), t?.intensity ?? -1), r.uniform1f(R(A, "shadowSoftness"), t?.softness ?? 2), r.uniform1f(R(A, "applyCardClip"), u && e.clipToCard !== !1 ? 1 : 0);
+				let n = f(e, o, w), i = e.source.type === "image" ? [e.source.path] : e.source.frames, l = s.get(i[n.frameIndex]), p = s.get(i[n.nextFrame]), m = a ? g(a.matrix, o, {
+					...n,
 					z: e.transform?.z
-				}, i.width, i.height) : void 0;
-				if (a && !p) continue;
-				r.uniform1f(R(A, "projected"), +!!a), p && r.uniformMatrix3fv(R(A, "screenToLayer"), !1, p), r.uniform1f(R(A, "clampOutside"), +(e.overflow === "clamp"));
-				let m = e.material ?? {};
+				}, l.width, l.height) : void 0;
+				if (a && !m) continue;
+				r.uniform1f(R(A, "projected"), +!!a), m && r.uniformMatrix3fv(R(A, "screenToLayer"), !1, m), r.uniform1f(R(A, "clampOutside"), +(e.overflow === "clamp"));
+				let h = e.material ?? {};
 				r.uniform1i(R(A, "holoChannel"), [
 					"coverage",
 					"alpha",
 					"luminance"
-				].indexOf(m.holographicChannel ?? "coverage")), r.uniform1i(R(A, "emissionChannel"), [
+				].indexOf(h.holographicChannel ?? "coverage")), r.uniform1i(R(A, "emissionChannel"), [
 					"coverage",
 					"alpha",
 					"luminance"
-				].indexOf(m.emissionChannel ?? "coverage"));
-				let h = m.holographicFrames?.[t.frameIndex] ?? m.holographicMask, _ = m.emissionFrames?.[t.frameIndex] ?? m.emissionMask, v = h ? s.get(h) : i, y = _ ? s.get(_) : i, b = m.holographicFrames?.[t.nextFrame] ?? m.holographicMask, x = m.emissionFrames?.[t.nextFrame] ?? m.emissionMask;
-				z(l.texture, 4), z(b ? s.get(b).texture : l.texture, 5), z(x ? s.get(x).texture : l.texture, 6), r.uniform1i(R(A, "nextImage"), 4), r.uniform1i(R(A, "nextHoloMask"), 5), r.uniform1i(R(A, "nextEmissionMask"), 6), r.uniform1f(R(A, "frameMix"), t.mix), r.uniform1f(R(A, "stripeDensity"), t.stripeDensity), z(v.texture, 2), z(y.texture, 3), r.uniform1i(R(A, "holoMask"), 2), r.uniform1i(R(A, "emissionMask"), 3), r.uniform1f(R(A, "hasHoloMask"), +!!h), r.uniform1f(R(A, "hasEmissionMask"), +!!_);
-				let S = e.effects?.find((e) => e.type === "holographic");
-				r.uniform1f(R(A, "foilStrength"), S?.foil ?? 1), r.uniform1f(R(A, "glitterStrength"), S?.glitter ?? .12), r.uniform1f(R(A, "starsStrength"), S?.stars ?? .65), r.uniform1f(R(A, "glareStrength"), S?.glare ?? .12), r.uniform1f(R(A, "holographic"), S?.intensity ?? 0), r.uniform1f(R(A, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(R(A, "view"), a?.view[0] ?? Math.sin(w.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(w.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(R(A, "blendMode"), [
+				].indexOf(h.emissionChannel ?? "coverage"));
+				let _ = h.holographicFrames?.[n.frameIndex] ?? h.holographicMask, v = h.emissionFrames?.[n.frameIndex] ?? h.emissionMask, y = _ ? s.get(_) : l, b = v ? s.get(v) : l, x = h.holographicFrames?.[n.nextFrame] ?? h.holographicMask, S = h.emissionFrames?.[n.nextFrame] ?? h.emissionMask;
+				z(p.texture, 4), z(x ? s.get(x).texture : p.texture, 5), z(S ? s.get(S).texture : p.texture, 6), r.uniform1i(R(A, "nextImage"), 4), r.uniform1i(R(A, "nextHoloMask"), 5), r.uniform1i(R(A, "nextEmissionMask"), 6), r.uniform1f(R(A, "frameMix"), n.mix), r.uniform1f(R(A, "stripeDensity"), n.stripeDensity), z(y.texture, 2), z(b.texture, 3), r.uniform1i(R(A, "holoMask"), 2), r.uniform1i(R(A, "emissionMask"), 3), r.uniform1f(R(A, "hasHoloMask"), +!!_), r.uniform1f(R(A, "hasEmissionMask"), +!!v);
+				let C = e.effects?.find((e) => e.type === "holographic");
+				r.uniform1f(R(A, "foilStrength"), C?.foil ?? 1), r.uniform1f(R(A, "glitterStrength"), C?.glitter ?? .12), r.uniform1f(R(A, "starsStrength"), C?.stars ?? .65), r.uniform1f(R(A, "glareStrength"), C?.glare ?? .12), r.uniform1f(R(A, "holographic"), C?.intensity ?? 0), r.uniform1f(R(A, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(R(A, "view"), a?.view[0] ?? Math.sin(w.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(w.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(R(A, "blendMode"), [
 					"normal",
 					"add",
 					"multiply",
 					"screen"
-				].indexOf(e.blendMode ?? "normal")), z(i.texture), z(c[d].texture, 1), z(c[d].emission ?? i.texture, 8);
-				let C = 1 - d;
-				r.bindFramebuffer(r.FRAMEBUFFER, c[C].framebuffer), r.uniform2f(R(A, "imageSize"), i.width, i.height), r.uniform2f(R(A, "position"), t.x, t.y), r.uniform2fv(R(A, "anchor"), t.anchor), r.uniform2fv(R(A, "scale"), t.scale), r.uniform1f(R(A, "angle"), t.rotation), r.uniform1f(R(A, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), d = C;
+				].indexOf(e.blendMode ?? "normal")), z(l.texture), z(c[d].texture, 1), z(c[d].emission ?? l.texture, 8);
+				let T = 1 - d;
+				r.bindFramebuffer(r.FRAMEBUFFER, c[T].framebuffer), r.uniform2f(R(A, "imageSize"), l.width, l.height), r.uniform2f(R(A, "position"), n.x, n.y), r.uniform2fv(R(A, "anchor"), n.anchor), r.uniform2fv(R(A, "scale"), n.scale), r.uniform1f(R(A, "angle"), n.rotation), r.uniform1f(R(A, "opacity"), n.opacity), r.drawArrays(r.TRIANGLES, 0, 3), d = T;
 			}
 			let _ = a && !a.front ? 0 : o.postEffects?.[0]?.intensity ?? 0;
 			if (_ > 0) {
@@ -3310,108 +3472,192 @@ function x({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 		}
 	};
 }
+function S(e, t, n, r = !1) {
+	if (r) return t;
+	let i = 1 - .885 ** (Math.max(0, n) / (1e3 / 60)), a = e + (t - e) * i;
+	return Math.abs(t - a) < .015 ? t : a;
+}
 // frontend/viewer/mount.ts
-async function S(e, t, n) {
-	let r = document.createElement("canvas");
-	r.style.cssText = "width:100%;height:100%;object-fit:contain;touch-action:none;display:block", r.tabIndex = 0, r.setAttribute("aria-label", "Interactive scene. Move or drag; arrows rotate; Enter flips card.");
-	let i = t.presentation, a = document.createElement("div"), o = document.createElement("div");
-	a.style.cssText = "width:100%;height:100%;display:grid;place-items:center;perspective:1000px", o.style.cssText = "position:relative;transform-style:preserve-3d;touch-action:none", a.append(o);
-	let s = document.createElement("div");
-	s.style.cssText = "position:absolute;inset:0;backface-visibility:hidden;overflow:hidden", s.append(r), o.append(s), s.style.borderRadius = "inherit", t.camera && (a.style.perspective = "none", s.style.overflow = "visible");
-	let c, l = document.createElement("div");
-	l.style.cssText = "position:absolute;bottom:6px;left:6px;display:flex;gap:6px;z-index:2;font:12px system-ui";
-	let u = document.createElement("button");
-	u.textContent = "启用倾斜", u.setAttribute("aria-pressed", "false"), l.append(u), e.style.position = "relative", e.replaceChildren(a, l);
-	let d = x({
-		canvas: r,
-		pixelRatio: Math.min(devicePixelRatio || 1, 2)
-	}), f = new AbortController(), p = f.signal, m = t.layers.some((e) => e.behaviors?.some((e) => e.type === "animation")), h = performance.now(), g = 0, _ = !1, v = 0, y = 0, b = !1, S, C = !1, w = (e) => {
-		u.textContent = e;
-	}, T = () => {
-		_ || (d.setInput({
-			yaw: t.camera && b ? v + 180 : v,
-			pitch: y,
-			time: (performance.now() - h) / 1e3
-		}), i && !t.camera && (o.style.transform = `rotateX(${-y}deg) rotateY(${v + (b ? 180 : 0)}deg)`), d.render());
-	}, E = () => {
-		if (_) return;
-		let n = Math.max(1, e.clientWidth), r = Math.max(1, e.clientHeight), a = t.canvas.width / t.canvas.height, s = Math.min(n, r * a), c = s / a;
-		o.style.width = s + "px", o.style.borderRadius = (i?.cornerRadius ?? 0) * s / t.canvas.width + "px", o.style.height = c + "px", d.resize(s, c), d.render();
-	}, D = new ResizeObserver(E), O = () => {
-		_ || (_ = !0, C = !1, f.abort(), cancelAnimationFrame(g), D.disconnect(), d.dispose(), c && URL.revokeObjectURL(c));
+async function C(e, t, n, r = {}) {
+	let i = document.createElement("canvas");
+	i.style.cssText = "width:100%;height:100%;object-fit:contain;touch-action:none;display:block", i.tabIndex = -1;
+	let a = t.presentation, o = !!a?.back, s = o ? "Interactive card. Drag to rotate; arrows adjust; Enter flips." : "Interactive scene. Move or drag; arrows adjust.";
+	i.setAttribute("aria-label", s);
+	let c = document.createElement("div"), l = document.createElement("div"), u = document.createElement("div");
+	c.style.cssText = "width:100%;height:100%;display:grid;place-items:center", l.style.cssText = "position:relative;transform-style:preserve-3d;touch-action:none;user-select:none;cursor:grab", l.tabIndex = 0, l.setAttribute("role", o ? "button" : "group"), l.setAttribute("aria-label", s), u.style.cssText = "position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border-radius:inherit", t.camera && (u.style.overflow = "visible"), a && (u.style.filter = "drop-shadow(0 18px 30px #000a)"), u.append(i), l.append(u), c.append(l);
+	let d, p, m = document.createElement("div"), h = document.createElement("button"), g = document.createElement("button"), _ = document.createElement("div");
+	m.style.cssText = "position:absolute;bottom:6px;left:6px;display:flex;gap:6px;z-index:2;font:12px system-ui", h.textContent = "启用倾斜", h.dataset.action = "motion", h.setAttribute("aria-pressed", "false"), g.textContent = "回正", g.dataset.action = "recenter", m.append(h, g), _.hidden = !0, _.setAttribute("role", "alert"), _.style.cssText = "position:absolute;inset:20px 12px auto;text-align:center;background:#222d;padding:12px;z-index:3;font:13px system-ui", e.style.position = "relative", e.replaceChildren(c, m, _);
+	let v = x({
+		canvas: i,
+		pixelRatio: r.pixelRatio ?? Math.min(devicePixelRatio || 1, 2),
+		maxTextureBytes: r.maxTextureBytes
+	}), y = new AbortController(), b = y.signal, C = matchMedia("(prefers-reduced-motion: reduce)"), w = a?.maxRotation ?? 30, T = (e, t = w) => Math.max(-t, Math.min(t, e)), E = a ? -Math.min(20, w) : 0, D = a ? Math.min(10, w) : 0, O = t.layers.filter((e) => e.source.type === "sequence" && e.source.frames.length > 1 && e.behaviors?.some((e) => e.type === "animation")), k = {
+		yaw: E,
+		pitch: D,
+		targetYaw: E,
+		targetPitch: D,
+		base: 0,
+		pointer: null,
+		startX: 0,
+		startY: 0,
+		px: 0,
+		py: 0,
+		moved: !1
+	}, A = 0, j = 0, M = 0, N = !1, P = !1, F = !0, I = NaN, L = NaN, R = "", z = 0, B = 0, V = !1, H = !1, U, W, G = () => {
+		U !== void 0 && window.clearTimeout(U), U = void 0;
+	}, K = () => {
+		cancelAnimationFrame(A), A = 0, j = 0;
+	}, q = () => {
+		P || (P = !0, V = !1, G(), K(), y.abort(), ae.disconnect(), v.dispose(), r.signal?.removeEventListener("abort", q), d && URL.revokeObjectURL(d));
+	}, J = (e) => {
+		q(), h.disabled = g.disabled = !0, i.removeAttribute("data-ready"), _.textContent = "预览渲染失败：" + String(e), _.hidden = !1;
+	}, Y = () => Math.max(0, (performance.now() - M) / 1e3), X = () => Math.cos(k.yaw * Math.PI / 180) * Math.cos(k.pitch * Math.PI / 180) > .001, Z = (e) => O.map((n) => f(n, t, {
+		yaw: k.yaw,
+		pitch: k.pitch,
+		time: e
+	}).frameIndex).join(":"), ee = (e) => X() && O.some((t) => t.behaviors?.some((n) => n.type === "animation" && (n.loop !== !1 || t.source.type === "sequence" && e * n.fps < t.source.frames.length - 1))), te = (e) => {
+		v.setInput({
+			yaw: k.yaw,
+			pitch: k.pitch,
+			time: e
+		}), a && !t.camera && (l.style.transform = `rotateX(${-k.pitch}deg) rotateY(${k.yaw}deg)`, u.style.visibility = X() ? "visible" : "hidden", p && (p.style.visibility = X() ? "hidden" : "visible")), (!a || t.camera || X()) && v.render(), I = k.yaw, L = k.pitch, R = Z(e), F = !1;
+	}, Q = () => {
+		!P && N && !document.hidden && !A && (A = requestAnimationFrame(ne));
 	};
-	try {
-		if (await d.loadScene(t, n), _) throw Error("Mount removed");
-		if (i?.back && !t.camera) {
-			let e = await n(i.back);
-			c = URL.createObjectURL(e);
-			let t = document.createElement("img");
-			t.src = c, await t.decode(), t.alt = "Card back", t.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;transform:rotateY(180deg)", t.style.borderRadius = "inherit", o.append(t);
+	function ne(e) {
+		if (A = 0, P || document.hidden) return;
+		let t = j ? Math.min(100, Math.max(0, e - j)) : 1e3 / 60;
+		j = e;
+		let n = C.matches && !V;
+		k.yaw = S(k.yaw, k.targetYaw, t, n), k.pitch = S(k.pitch, k.targetPitch, t, n);
+		let r = Y();
+		if (F || Math.abs(k.yaw - I) > 1e-6 || Math.abs(k.pitch - L) > 1e-6 || Z(r) !== R) try {
+			te(r);
+		} catch (e) {
+			J(e);
+			return;
 		}
-		E(), D.observe(e);
-		let s = i?.maxRotation ?? 30, l = (e) => Math.max(-s, Math.min(s, e));
-		a.addEventListener("pointermove", (e) => {
-			if (e.pointerType === "touch" && e.buttons === 0) return;
-			let t = a.getBoundingClientRect();
-			v = l(((e.clientX - t.left) / t.width - .5) * s * 2), y = l(((e.clientY - t.top) / t.height - .5) * s * 2), T();
-		}, { signal: p });
-		let f;
-		if (a.addEventListener("pointerdown", (e) => {
-			o.contains(e.target) && (f = {
-				x: e.clientX,
-				y: e.clientY
-			}, a.setPointerCapture(e.pointerId));
-		}, { signal: p }), a.addEventListener("pointerup", (e) => {
-			i?.back && f && Math.hypot(e.clientX - f.x, e.clientY - f.y) < 5 && (b = !b, T()), f = void 0;
-		}, { signal: p }), a.addEventListener("pointerleave", () => {
-			C || (v = y = 0, T());
-		}, { signal: p }), r.addEventListener("keydown", (e) => {
-			(e.key === "Enter" || e.key === " ") && i?.back && (e.preventDefault(), b = !b, T()), e.key.startsWith("Arrow") && (e.preventDefault(), v = l(v + (e.key === "ArrowLeft" ? -5 : e.key === "ArrowRight" ? 5 : 0)), y = l(y + (e.key === "ArrowUp" ? -5 : e.key === "ArrowDown" ? 5 : 0)), T());
-		}, { signal: p }), window.addEventListener("deviceorientation", (e) => {
-			if (!C || document.hidden || f || e.beta === null || e.gamma === null || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
-			S ??= {
+		k.yaw !== k.targetYaw || k.pitch !== k.targetPitch || ee(r) ? Q() : j = 0;
+	}
+	let $ = (e, t) => {
+		(k.targetYaw !== e || k.targetPitch !== t) && (k.targetYaw = e, k.targetPitch = t, Q());
+	}, re = () => {
+		o && (k.base += 180, W = void 0, $(k.base, 0), l.focus({ preventScroll: !0 }));
+	}, ie = () => {
+		if (P || !N) return;
+		let n = t.canvas.width / t.canvas.height, r = Math.min(Math.max(1, e.clientWidth), Math.max(1, e.clientHeight) * n), i = r / n;
+		(r !== z || i !== B) && (z = r, B = i, l.style.width = r + "px", l.style.height = i + "px", l.style.borderRadius = (a?.cornerRadius ?? 0) * r / t.canvas.width + "px", c.style.perspective = t.camera ? "none" : `${3 * r}px`, v.resize(r, i), te(Y()), Q());
+	}, ae = new ResizeObserver(() => {
+		try {
+			ie();
+		} catch (e) {
+			J(e);
+		}
+	});
+	r.signal?.addEventListener("abort", q, { once: !0 });
+	try {
+		if (r.signal?.aborted || (await v.loadScene(t, n), P)) throw new DOMException("Preview aborted", "AbortError");
+		if (a?.back && !t.camera) {
+			let e = await n(a.back);
+			if (P) throw new DOMException("Preview aborted", "AbortError");
+			d = URL.createObjectURL(e), p = new Image(), p.src = d, await p.decode(), p.alt = "Card back", p.draggable = !1, p.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:fill;backface-visibility:hidden;transform:rotateY(180deg);border-radius:inherit;filter:drop-shadow(0 18px 30px #000a)", l.append(p);
+		}
+		if (P) throw new DOMException("Preview aborted", "AbortError");
+		N = !0, M = performance.now(), ie(), ae.observe(e), l.addEventListener("pointerdown", (e) => {
+			k.pointer !== null || e.pointerType === "mouse" && e.button !== 0 || (k.pointer = e.pointerId, k.startX = k.px = e.clientX, k.startY = k.py = e.clientY, k.moved = !1, l.style.cursor = "grabbing", l.focus({ preventScroll: !0 }), l.setPointerCapture(e.pointerId));
+		}, { signal: b }), l.addEventListener("pointermove", (e) => {
+			if (k.pointer === e.pointerId) {
+				Math.hypot(e.clientX - k.startX, e.clientY - k.startY) > 5 && (k.moved = !0);
+				let t = k.targetYaw + (e.clientX - k.px) * .62;
+				$(o ? t : T(t), T(k.targetPitch + (e.clientY - k.py) * .3, Math.min(w, 50))), k.px = e.clientX, k.py = e.clientY;
+			} else if (k.pointer === null && !V && e.pointerType === "mouse") {
+				let t = c.getBoundingClientRect(), n = T((e.clientX - t.left - t.width / 2) / (Math.max(1, z) / 2), 1), r = T((e.clientY - t.top - t.height / 2) / (Math.max(1, B) / 2), 1);
+				$(k.base + n * Math.min(w, 32), r * Math.min(w, 26));
+			}
+		}, { signal: b });
+		let s = () => {
+			k.pointer = null, k.base = o ? Math.round(k.targetYaw / 180) * 180 : 0, W = void 0, l.style.cursor = "grab";
+		};
+		l.addEventListener("pointerup", (e) => {
+			if (k.pointer !== e.pointerId) return;
+			let t = k.moved;
+			s(), l.hasPointerCapture(e.pointerId) && l.releasePointerCapture(e.pointerId), t || re();
+		}, { signal: b }), l.addEventListener("pointercancel", (e) => {
+			k.pointer === e.pointerId && s();
+		}, { signal: b }), l.addEventListener("lostpointercapture", () => {
+			k.pointer !== null && s();
+		}, { signal: b }), l.addEventListener("pointerleave", () => {
+			k.pointer === null && !V && $(k.base + E, D);
+		}, { signal: b }), l.addEventListener("keydown", (e) => {
+			if ((e.key === "Enter" || e.key === " ") && o && (e.preventDefault(), re()), e.key.startsWith("Arrow")) {
+				e.preventDefault();
+				let t = k.targetYaw + (e.key === "ArrowLeft" ? -8 : e.key === "ArrowRight" ? 8 : 0);
+				$(o ? t : T(t), T(k.targetPitch + (e.key === "ArrowUp" ? -8 : e.key === "ArrowDown" ? 8 : 0), Math.min(w, 45))), W = void 0;
+			}
+		}, { signal: b }), g.addEventListener("click", () => {
+			W = void 0, $(k.base, 0);
+		}, { signal: b });
+		let u = () => {
+			G(), U = window.setTimeout(() => {
+				!P && V && !H && (V = !1, h.setAttribute("aria-pressed", "false"), h.textContent = "未收到倾斜数据，可拖动");
+			}, 6e3);
+		};
+		return window.addEventListener("deviceorientation", (e) => {
+			if (!V || document.hidden || k.pointer !== null || e.beta === null || e.gamma === null || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
+			W ??= {
 				beta: e.beta,
-				gamma: e.gamma
+				gamma: e.gamma,
+				yaw: k.targetYaw - k.base,
+				pitch: k.targetPitch
 			};
-			let t = (e) => ((e + 180) % 360 + 360) % 360 - 180, n = t(e.beta - S.beta), r = t(e.gamma - S.gamma), i = (screen.orientation?.angle ?? 0) * Math.PI / 180;
-			v = l(r * Math.cos(i) - n * Math.sin(i)), y = l(n * Math.cos(i) + r * Math.sin(i)), T();
-		}, { signal: p }), screen.orientation?.addEventListener("change", () => {
-			S = void 0;
-		}, { signal: p }), document.addEventListener("visibilitychange", () => {
-			S = void 0;
-		}, { signal: p }), u.addEventListener("click", async () => {
-			if (C) {
-				C = !1, u.setAttribute("aria-pressed", "false"), w("启用倾斜");
+			let t = (e) => ((e + 180) % 360 + 360) % 360 - 180, n = t(e.beta - W.beta), r = t(e.gamma - W.gamma), i = (screen.orientation?.angle ?? 0) * Math.PI / 180, a = (e) => Math.abs(e) < .3 ? 0 : T(e, Math.min(w, 28));
+			$(k.base + W.yaw + a((r * Math.cos(i) - n * Math.sin(i)) * .85), T(W.pitch + a((n * Math.cos(i) + r * Math.sin(i)) * .85), Math.min(w, 50))), G(), H = !0, h.textContent = "关闭倾斜", h.setAttribute("aria-pressed", "true");
+		}, { signal: b }), screen.orientation?.addEventListener("change", () => {
+			W = void 0;
+		}, { signal: b }), h.addEventListener("click", async () => {
+			if (V) {
+				V = !1, H = !1, W = void 0, G(), h.setAttribute("aria-pressed", "false"), h.textContent = "启用倾斜";
 				return;
 			}
 			if (!isSecureContext) {
-				w("倾斜需要 HTTPS");
+				h.textContent = "倾斜需要 HTTPS";
 				return;
 			}
 			let e = globalThis.DeviceOrientationEvent;
-			if (!e) w("设备无倾斜传感器");
-			else try {
-				if ((e.requestPermission ? await e.requestPermission() : "granted") !== "granted") {
-					w("倾斜权限未获允许");
-					return;
+			if (!e) h.textContent = "设备无倾斜传感器";
+			else {
+				h.disabled = !0;
+				try {
+					let t = e.requestPermission ? await e.requestPermission() : "granted";
+					if (P) return;
+					if (t !== "granted") {
+						h.textContent = "倾斜权限未获允许";
+						return;
+					}
+					V = !0, H = !1, W = void 0, h.textContent = "等待倾斜数据", h.setAttribute("aria-pressed", "false"), u();
+				} catch {
+					P || (h.textContent = "倾斜权限不可用");
+				} finally {
+					P || (h.disabled = !1);
 				}
-				C = !0, S = void 0, u.setAttribute("aria-pressed", "true"), w("倾斜已启用（待设备数据）");
-			} catch {
-				w("倾斜权限不可用");
 			}
-		}, { signal: p }), m) {
-			let e = () => {
-				_ || (document.hidden || T(), g = requestAnimationFrame(e));
-			};
-			g = requestAnimationFrame(e);
-		}
-		return r.dataset.ready = "true", {
-			renderer: d,
-			canvas: r,
-			dispose: O
+		}, { signal: b }), document.addEventListener("visibilitychange", () => {
+			W = void 0, document.hidden ? (K(), G()) : (F = !0, V && !H && u(), Q());
+		}, { signal: b }), C.addEventListener("change", () => {
+			F = !0, Q();
+		}, { signal: b }), window.addEventListener("pagehide", (e) => {
+			e.persisted ? K() : q();
+		}, { signal: b }), window.addEventListener("pageshow", (e) => {
+			e.persisted && (F = !0, Q());
+		}, { signal: b }), i.addEventListener("webglcontextlost", (e) => {
+			e.preventDefault(), J("图形上下文已丢失，请重新加载预览");
+		}, { signal: b }), i.dataset.ready = "true", Q(), {
+			renderer: v,
+			canvas: i,
+			dispose: q
 		};
 	} catch (t) {
-		throw O(), e.contains(r) && (e.textContent = String(t)), t;
+		throw q(), !r.signal?.aborted && e.contains(i) && (e.textContent = String(t)), r.signal?.aborted ? new DOMException("Preview aborted", "AbortError") : t;
 	}
 }
 // frontend/comfyui/preview.ts
@@ -3434,23 +3680,25 @@ e.registerExtension({
 		e.prototype.onExecuted = async function(e) {
 			r?.apply(this, arguments);
 			let t = ++this.irVersion;
-			this.irMounted?.dispose(), this.irMounted = void 0;
+			this.irController?.abort();
+			let n = new AbortController();
+			this.irController = n, this.irMounted?.dispose(), this.irMounted = void 0;
 			try {
-				let n = await S(this.irRoot, e.ir_scene[0], async (t) => {
-					let n = e.ir_assets[0][t];
-					if (!n) throw Error("Missing preview asset: " + t);
-					let r = await fetch(n);
-					if (!r.ok) throw Error("Preview asset failed: " + t);
-					return r.blob();
-				});
-				t === this.irVersion ? this.irMounted = n : n.dispose();
+				let r = await C(this.irRoot, e.ir_scene[0], async (t) => {
+					let r = e.ir_assets[0][t];
+					if (!r) throw Error("Missing preview asset: " + t);
+					let i = await fetch(r, { signal: n.signal });
+					if (!i.ok) throw Error("Preview asset failed: " + t);
+					return i.blob();
+				}, { signal: n.signal });
+				t === this.irVersion ? this.irMounted = r : r.dispose();
 			} catch (e) {
-				t === this.irVersion && (this.irRoot.textContent = String(e)), console.error(e);
+				n.signal.aborted || (t === this.irVersion && (this.irRoot.textContent = String(e)), console.error(e));
 			}
 		};
 		let i = e.prototype.onRemoved;
 		e.prototype.onRemoved = function() {
-			this.irVersion++, this.irMounted?.dispose(), i?.apply(this, arguments);
+			this.irVersion++, this.irController?.abort(), this.irMounted?.dispose(), i?.apply(this, arguments);
 		};
 	}
 });

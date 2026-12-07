@@ -25,6 +25,9 @@ app.registerExtension({
     type.prototype.onExecuted = async function (message: any) {
       execute?.apply(this, arguments);
       const version = ++this.irVersion;
+      this.irController?.abort();
+      const controller = new AbortController();
+      this.irController = controller;
       this.irMounted?.dispose();
       this.irMounted = undefined;
       try {
@@ -34,21 +37,25 @@ app.registerExtension({
           async (p) => {
             const url = message.ir_assets[0][p];
             if (!url) throw Error("Missing preview asset: " + p);
-            const res = await fetch(url);
+            const res = await fetch(url, { signal: controller.signal });
             if (!res.ok) throw Error("Preview asset failed: " + p);
             return res.blob();
           },
+          { signal: controller.signal },
         );
         if (version !== this.irVersion) mounted.dispose();
         else this.irMounted = mounted;
       } catch (e) {
-        if (version === this.irVersion) this.irRoot.textContent = String(e);
-        console.error(e);
+        if (!controller.signal.aborted) {
+          if (version === this.irVersion) this.irRoot.textContent = String(e);
+          console.error(e);
+        }
       }
     };
     const removed = type.prototype.onRemoved;
     type.prototype.onRemoved = function () {
       this.irVersion++;
+      this.irController?.abort();
       this.irMounted?.dispose();
       removed?.apply(this, arguments);
     };

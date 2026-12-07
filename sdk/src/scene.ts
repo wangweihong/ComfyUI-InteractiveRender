@@ -11,6 +11,8 @@ export function validateScene(value: unknown): asserts value is SceneManifest {
     const effects = (l.effects ?? []).map((e) => e.type);
     if (new Set(effects).size !== effects.length)
       throw Error("Duplicate effect: " + l.id);
+    if (effects.includes("shadow") && effects.length !== 1)
+      throw Error("Shadow requires a dedicated layer");
     const drivers = (l.behaviors ?? []).filter((b) => b.type !== "parallax");
     if (drivers.length > 1)
       throw Error("Only one frame driver per layer: " + l.id);

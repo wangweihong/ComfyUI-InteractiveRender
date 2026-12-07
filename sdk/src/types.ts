@@ -41,7 +41,8 @@ export type LayerEffect =
       stars?: number;
       glare?: number;
     }
-  | { type: "contourGlow"; intensity: number };
+  | { type: "contourGlow"; intensity: number }
+  | { type: "shadow"; intensity: number; softness?: number };
 export type MaskChannel = "coverage" | "alpha" | "luminance";
 export interface Layer {
   id: string;

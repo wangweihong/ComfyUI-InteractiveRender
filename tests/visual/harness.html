@@ -154,6 +154,34 @@
             ? [holographic, { type: "contourGlow", intensity: 0.15 }]
             : [holographic];
       });
+      const [plate, subject, text, frame] = scene.layers;
+      const shadow = (caster, receiver, offset, softness, intensity) => ({
+        id: "shadow-" + caster.id,
+        source: caster.source,
+        transform: {
+          position: [
+            fixture.width / 2 + offset[0],
+            fixture.height / 2 + offset[1],
+          ],
+          z: receiver.transform.z + fixture.width * 0.0005,
+        },
+        effects: [{ type: "shadow", intensity, softness }],
+      });
+      scene.layers = [
+        plate,
+        shadow(
+          subject,
+          plate,
+          [gap * 0.12, gap * 0.18],
+          2 + 1.6 * 0.18 * 8,
+          0.32,
+        ),
+        subject,
+        shadow(text, subject, [gap * 0.03, gap * 0.04], 2, 0.18),
+        text,
+        shadow(frame, text, [gap * 0.02, gap * 0.025], 2, 0.18),
+        frame,
+      ];
       face.style.width = width + "px";
       face.style.height = height + "px";
       canvas.style.borderRadius = "0";

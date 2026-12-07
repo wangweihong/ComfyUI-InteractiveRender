@@ -51,6 +51,10 @@ export type LayerEffect = {
 } | {
     type: "contourGlow";
     intensity: number;
+} | {
+    type: "shadow";
+    intensity: number;
+    softness?: number;
 };
 export type MaskChannel = "coverage" | "alpha" | "luminance";
 export interface Layer {
