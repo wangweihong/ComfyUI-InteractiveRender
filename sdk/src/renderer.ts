@@ -7,6 +7,7 @@ import type {
 } from "./types";
 import { validateScene, assetPaths } from "./scene";
 import { evaluateLayer } from "./behavior";
+import { perspective, planeUV } from "./projection";
 import { vertex, layerFragment, outputFragment, blurFragment } from "./shaders";
 type Texture = { texture: WebGLTexture; width: number; height: number };
 type Target = Texture & { framebuffer: WebGLFramebuffer };
@@ -299,8 +300,46 @@ export function createRenderer({
         rgba[3],
       );
       gl.clear(gl.COLOR_BUFFER_BIT);
+      const cameraState = manifest.camera
+        ? perspective(manifest, input, canvas.width / canvas.height)
+        : undefined;
+      const cardUV = cameraState
+        ? planeUV(
+            cameraState.matrix,
+            manifest,
+            {
+              x: manifest.canvas.width / 2,
+              y: manifest.canvas.height / 2,
+              rotation: 0,
+              anchor: [0.5, 0.5],
+              scale: [1, 1],
+            },
+            manifest.canvas.width,
+            manifest.canvas.height,
+          )
+        : undefined;
+      const mixedClipping =
+        !!cameraState && manifest.layers.some((l) => l.clipToCard === false);
       let current = 0;
       gl.useProgram(layer);
+      gl.uniform1i(uniform(layer, "aperture"), 7);
+      bind(
+        manifest.clipMask
+          ? textures.get(manifest.clipMask)!.texture
+          : textures.values().next().value!.texture,
+        7,
+      );
+      if (cardUV)
+        gl.uniformMatrix3fv(uniform(layer, "screenToCard"), false, cardUV);
+      gl.uniform1f(uniform(layer, "hasAperture"), manifest.clipMask ? 1 : 0);
+      gl.uniform1f(
+        uniform(layer, "cornerRadius"),
+        (manifest.presentation?.cornerRadius ?? 0) / manifest.canvas.width,
+      );
+      gl.uniform1f(
+        uniform(layer, "cardAspect"),
+        manifest.canvas.height / manifest.canvas.width,
+      );
       gl.uniform1i(uniform(layer, "image"), 0);
       gl.uniform1i(uniform(layer, "previous"), 1);
       gl.uniform2f(
@@ -309,11 +348,33 @@ export function createRenderer({
         manifest.canvas.height,
       );
       for (const l of manifest.layers) {
+        if (cameraState && !cameraState.front) continue;
+        gl.uniform1f(
+          uniform(layer, "applyCardClip"),
+          mixedClipping && l.clipToCard !== false ? 1 : 0,
+        );
         const state = evaluateLayer(l, manifest, input);
         const paths =
           l.source.type === "image" ? [l.source.path] : l.source.frames;
         const t = textures.get(paths[state.frameIndex])!,
           nt = textures.get(paths[state.nextFrame])!;
+        const sourceUV = cameraState
+          ? planeUV(
+              cameraState.matrix,
+              manifest,
+              { ...state, z: l.transform?.z },
+              t.width,
+              t.height,
+            )
+          : undefined;
+        if (cameraState && !sourceUV) continue;
+        gl.uniform1f(uniform(layer, "projected"), cameraState ? 1 : 0);
+        if (sourceUV)
+          gl.uniformMatrix3fv(uniform(layer, "screenToLayer"), false, sourceUV);
+        gl.uniform1f(
+          uniform(layer, "clampOutside"),
+          l.overflow === "clamp" ? 1 : 0,
+        );
         const material = l.material ?? {};
         const hPath =
             material.holographicFrames?.[state.frameIndex] ??
@@ -352,8 +413,10 @@ export function createRenderer({
         );
         gl.uniform2f(
           uniform(layer, "view"),
-          Math.sin(((input.yaw % 360) * Math.PI) / 180) * 0.65,
-          Math.sin(((input.pitch % 360) * Math.PI) / 180) * 0.65,
+          cameraState?.view[0] ??
+            Math.sin(((input.yaw % 360) * Math.PI) / 180) * 0.65,
+          cameraState?.view[1] ??
+            Math.sin(((input.pitch % 360) * Math.PI) / 180) * 0.65,
         );
         gl.uniform1i(
           uniform(layer, "blendMode"),
@@ -374,7 +437,10 @@ export function createRenderer({
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         current = dest;
       }
-      const bloomIntensity = manifest.postEffects?.[0]?.intensity ?? 0;
+      const bloomIntensity =
+        cameraState && !cameraState.front
+          ? 0
+          : (manifest.postEffects?.[0]?.intensity ?? 0);
       if (bloomIntensity > 0) {
         if (!bloomTargets.length) {
           for (let i = 0; i < 2; i++) {
@@ -437,6 +503,35 @@ export function createRenderer({
       gl.uniform1i(uniform(output, "bloom"), 1);
       gl.uniform1f(uniform(output, "bloomIntensity"), bloomIntensity);
       gl.uniform1i(uniform(output, "image"), 0);
+      gl.uniform1f(uniform(output, "cameraEnabled"), cameraState ? 1 : 0);
+      gl.uniform1f(uniform(output, "clipOnOutput"), mixedClipping ? 0 : 1);
+      gl.uniform1f(uniform(output, "cardVisible"), cardUV ? 1 : 0);
+      gl.uniform1f(
+        uniform(output, "isBack"),
+        cameraState && !cameraState.front ? 1 : 0,
+      );
+      if (cardUV)
+        gl.uniformMatrix3fv(uniform(output, "screenToCard"), false, cardUV);
+      bind(
+        manifest.clipMask
+          ? textures.get(manifest.clipMask)!.texture
+          : targets[current].texture,
+        2,
+      );
+      gl.uniform1i(uniform(output, "aperture"), 2);
+      gl.uniform1f(uniform(output, "hasAperture"), manifest.clipMask ? 1 : 0);
+      const back = manifest.presentation?.back;
+      bind(back ? textures.get(back)!.texture : targets[current].texture, 3);
+      gl.uniform1i(uniform(output, "backImage"), 3);
+      gl.uniform1f(uniform(output, "hasBack"), back ? 1 : 0);
+      gl.uniform1f(
+        uniform(output, "cornerRadius"),
+        (manifest.presentation?.cornerRadius ?? 0) / manifest.canvas.width,
+      );
+      gl.uniform1f(
+        uniform(output, "cardAspect"),
+        manifest.canvas.height / manifest.canvas.width,
+      );
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     dispose() {

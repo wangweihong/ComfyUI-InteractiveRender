@@ -110,6 +110,8 @@ def checked_assets(scene):
             paths.update(value if isinstance(value, list) else [value])
     if scene.manifest.get("presentation", {}).get("back"):
         paths.add(scene.manifest["presentation"]["back"])
+    if scene.manifest.get("clipMask"):
+        paths.add(scene.manifest["clipMask"])
     result = {}
     for name in sorted(paths):
         if name not in scene.assets or not Path(scene.assets[name]).is_file():

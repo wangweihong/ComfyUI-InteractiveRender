@@ -168,6 +168,16 @@ for key in ["emissionFrames", "holographicFrames"]:
         "minItems": 1,
         "maxItems": 256,
     }
+# P4.5 optional generic camera/plane geometry. Existing 2D manifests stay valid.
+schema["properties"]["clipMask"] = path
+schema["properties"]["camera"] = obj({
+    "type": {"const": "perspective"},
+    "distance": num(2, 100),
+    "framing": num(1, 3),
+}, ["type"])
+layer["properties"]["transform"]["properties"]["z"] = num(-32768, 32768)
+layer["properties"]["overflow"] = {"enum": ["transparent", "clamp"]}
+layer["properties"]["clipToCard"] = {"type": "boolean"}
 (root / "spec/scene.schema.json").write_text(json.dumps(schema, indent=2) + "\n")
 (root / "spec/layer.schema.json").write_text(
     json.dumps({"$schema": schema["$schema"], **layer}, indent=2) + "\n"

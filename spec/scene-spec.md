@@ -4,7 +4,9 @@ JSON Schema is authoritative for fields/ranges. version must be "1.0"; unknown f
 
 Assets are relative package-root paths restricted to assets/ and PNG/JPEG/WebP. No URLs, absolute paths, traversal, scripts or shaders. Missing assets are errors. Image bytes are straight-alpha sRGB. GPU uploads preserve straight alpha, shader converts RGB using the piecewise IEC sRGB transfer function, composites linear premultiplied values, and final output re-encodes sRGB with premultiplied alpha for browser composition. Transparent texels must have suitable edge RGB; interpolation of contaminated matte colors can cause fringes.
 
-P0 intermediate targets are RGBA8 linear (quantization limitation); P1 HDR requires explicit capability verification. Parallax adds sin(yaw/pitch in degrees) × strength × canvas dimension to position. Multiple offsets sum in array order. Input time unit is seconds. Pixel ratio only changes raster resolution, not logical coordinates.
+Ordinary intermediate targets are SRGB8_ALPHA8: fragment operations remain linear-premultiplied, attachment encoding and texture decoding retain low-light sRGB precision. P1 HDR requires explicit capability verification. Parallax adds sin(yaw/pitch in degrees) × strength × canvas dimension to position. Multiple offsets sum in array order. Input time unit is seconds. Pixel ratio only changes raster resolution, not logical coordinates.
+
+P4.5 optional geometry fields preserve the existing 2D default: `camera:{type:"perspective",distance:6,framing:1.12}` adds one shared perspective camera, with distance in half-canvas-width units and framing as the canvas fit margin. `transform.z` is signed depth in logical canvas pixels; positive moves toward the camera, never changes layer order. In this mode yaw rotates Y and pitch rotates -X, both geometry and optical view vectors derive from the same camera convention. `clipMask` is an optional relative asset whose Alpha defines the canvas-plane aperture (including the back); without one the canvas rectangle/cornerRadius supplies the boundary. `overflow:"clamp"` extends edge texels beyond a source rectangle for a covered background, preserving its original composition. It does not zoom or blur the source. Default `overflow:"transparent"` keeps normal layer bounds. `clipToCard:false` explicitly permits a foreground plane to break beyond the aperture, while ordinary planes stay clipped. All fields are portable JSON; existing 2D manifests retain their behavior.
 
 Package: manifest.json plus referenced assets/. No workflow, Python objects, tensors or WebGL handles. Workflows are separate production records. SDK accepts a host-supplied AssetResolver, never takes ownership of pointer/sensor input. Offline HTML embeds bytes and a resolver, no fetch required.
 
@@ -12,7 +14,7 @@ P1: 图层 effects 支持 holographic / contourGlow，intensity [0,3]，每种�
 
 postEffects 支持单个 bloom，先在完整图层合成后提取 RGB > 1 的亮区，半分辨率两次 9-tap Gaussian blur，再合成一次。HDR 使用 RGBA16F + EXT_color_buffer_float，缺失则明确报错；没有静默 LDR 降级。当前显示映射为线性夹取到 [0,1] 后编码 sRGB，不宣称与原 Holo Card RGBM/多尺度映射逐像素一致。
 
-presentation 是宿主可选展示元数据：card/cornerRadius/maxRotation/back。圆角/3D 倾斜与正反面隔离由共享宿主处理，Renderer 无卡片或特定图层 ID 分支。直接使用 Renderer 的宿主可自行实现 presentation。
+presentation 是可选展示元数据：card/cornerRadius/maxRotation/back。旧 2D 场景的 CSS 倾斜/翻面由共享宿主处理。指定 camera 时，SDK 统一投影图层、Alpha aperture 和背面，宿主不再重复 CSS 投影。Renderer 仍无人物/背景/边框等图层 ID 分支。
 
 Sequence source: `{ "type": "sequence", "frames": ["assets/f-0.png", "assets/f-1.png"] }`，1–256 帧且尺寸一致。`animation` 使用 fps 与 loop（默认 true），time 以秒驱动，非循环时钳到尾帧。`lenticular` 使用 axis（yaw/pitch）、严格递增的 angleRange 与 transition；flip 选择最近帧，crossfade/stripe 在相邻帧边界附近用 widthDegrees（默认 6）定义过渡区，stripe 的 lensDensity（默认 120）为图层宽度上的条纹数量。角度范围外钳制到端点。
 

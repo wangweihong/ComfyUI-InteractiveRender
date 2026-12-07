@@ -125,16 +125,36 @@
       ],
       postEffects: [{ type: "bloom", intensity: 0.4 }],
     };
-    // Parameters are current shipped example defaults, not a claim of optical
-    // equivalence. Current public spec cannot represent the reference camera.
+    if (engine === "actual") {
+      // FIX-02: the minimal optional camera/aperture/depth fields now express
+      // the exact primary reference geometry. The frozen before stays intact.
+      scene.canvas = { width: fixture.width, height: fixture.height };
+      scene.camera = { type: "perspective", distance: 6, framing: 1.12 };
+      scene.clipMask = "assets/cardMask.png";
+      scene.presentation = { type: "card", back: "assets/back.png" };
+      const gap = (1.6 * 0.18 * fixture.width) / 2;
+      scene.layers.forEach((layer, index) => {
+        layer.transform = { z: [-gap, -gap * 0.25, -gap * 0.08, 0][index] };
+        delete layer.behaviors;
+      });
+      scene.layers[0].overflow = "clamp";
+      face.style.width = width + "px";
+      face.style.height = height + "px";
+      canvas.style.borderRadius = "0";
+      back.style.display = "none";
+    }
+    // Optical defaults remain unchanged until FIX-03/04; geometry is now
+    // equivalent on the current path, not on the frozen before path.
     await renderer.loadScene(scene, async (path) =>
       (await fetch(`fixtures/${id}/${path}`)).blob(),
     );
     window.draw = (yaw, pitch) => {
       renderer.setInput({ yaw, pitch, time: 0 });
-      face.style.transform = `rotateX(${-pitch}deg) rotateY(${yaw}deg)`;
+      if (!scene.camera)
+        face.style.transform = `rotateX(${-pitch}deg) rotateY(${yaw}deg)`;
       renderer.render();
     };
+    window.scene = scene;
   }
   window.dispose = () => renderer.dispose();
   window.capture = (yaw, pitch) => {

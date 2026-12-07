@@ -27,6 +27,12 @@ export async function mountScene(
   front.append(canvas);
   card.append(front);
   front.style.borderRadius = "inherit";
+  if (manifest.camera) {
+    // Perspective and the frame aperture are already composed by the SDK.
+    // Applying a second CSS projection would magnify/crop the same card twice.
+    stage.style.perspective = "none";
+    front.style.overflow = "visible";
+  }
   let backUrl: string | undefined;
   const controls = document.createElement("div");
   controls.style.cssText =
@@ -60,11 +66,11 @@ export async function mountScene(
   const update = () => {
     if (disposed) return;
     renderer.setInput({
-      yaw,
+      yaw: manifest.camera && flipped ? yaw + 180 : yaw,
       pitch,
       time: (performance.now() - started) / 1000,
     });
-    if (presentation)
+    if (presentation && !manifest.camera)
       card.style.transform = `rotateX(${-pitch}deg) rotateY(${yaw + (flipped ? 180 : 0)}deg)`;
     renderer.render();
   };
@@ -97,7 +103,7 @@ export async function mountScene(
   try {
     await renderer.loadScene(manifest, resolve);
     if (disposed) throw Error("Mount removed");
-    if (presentation?.back) {
+    if (presentation?.back && !manifest.camera) {
       const blob = await resolve(presentation.back);
       backUrl = URL.createObjectURL(blob);
       const back = document.createElement("img");

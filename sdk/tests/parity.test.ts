@@ -21,6 +21,16 @@ it("Python and TypeScript accept identical public-contract corpus", () => {
   change((m) => (m.layers[0].opacity = -0.1));
   change((m) => (m.layers[0].transform = { anchor: [1.1, 0] }));
   change((m) => (m.layers[0].transform = { rotation: 90 }));
+  change((m) => {
+    m.camera = { type: "perspective", distance: 6, framing: 1.12 };
+    m.clipMask = "assets/aperture.png";
+    m.layers[0].transform = { z: -40 };
+    m.layers[0].overflow = "clamp";
+    m.layers[1].clipToCard = false;
+  });
+  change((m) => (m.clipMask = "../private.png"));
+  change((m) => (m.camera = { type: "perspective", distance: 0 }));
+  change((m) => (m.layers[0].clipToCard = "false"));
   change((m) => (m.name = "🌙".repeat(200)));
   change((m) => (m.name = "🌙".repeat(201)));
   const js = cases.map((m) => {

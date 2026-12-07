@@ -18,3 +18,5 @@
 SDK 独立检查已实际执行：在 sdk 目录运行 npm run build 与 npm test，后者 8 项纯 TypeScript 测试不加载 Python/ComfyUI；仓库级测试另外检验 Python/TypeScript Schema 一致性。预构建类型入口在 sdk/dist/types/sdk/src/index.d.ts。
 
 web/viewer/index.html 为自包含 ZIP Viewer，支持 file:// + 文件选择器，整个过程不发起 HTTP 请求。ComfyUI 只自动加载 web/comfyui/preview.js；导出器的 web/lib/host.global.js 与 Viewer 单独构建，不随扩展入口自动执行。
+
+P4.5 的可选透视场景见 `spec/scene-spec.md`：`camera` 使用统一相机，`transform.z` 为画布像素深度，`clipMask` 为相对路径 Alpha aperture，`overflow:"clamp"` 为背景边缘延伸，`clipToCard:false` 允许前景突破边界。没有 camera 的既有场景保持原 2D 行为。指定 camera 后由 SDK 绘制相机投影与背面；共享宿主不会再施加第二次 CSS 投影。

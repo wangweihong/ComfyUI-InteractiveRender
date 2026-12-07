@@ -90,6 +90,33 @@
         "type"
       ],
       "additionalProperties": false
+    },
+    "clipMask": {
+      "type": "string",
+      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
+      "maxLength": 240
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "perspective"
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 100
+        },
+        "framing": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -190,6 +217,11 @@
               "type": "number",
               "minimum": -36000,
               "maximum": 36000
+            },
+            "z": {
+              "type": "number",
+              "minimum": -32768,
+              "maximum": 32768
             }
           },
           "required": [],
@@ -392,6 +424,15 @@
               }
             ]
           }
+        },
+        "overflow": {
+          "enum": [
+            "transparent",
+            "clamp"
+          ]
+        },
+        "clipToCard": {
+          "type": "boolean"
         }
       },
       "required": [

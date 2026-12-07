@@ -10,6 +10,8 @@ export interface Transform {
   anchor?: [number, number];
   scale?: [number, number];
   rotation?: number;
+  /** Depth in logical canvas pixels; positive is toward the camera. */
+  z?: number;
 }
 export interface Parallax {
   type: "parallax";
@@ -34,6 +36,10 @@ export interface Layer {
   id: string;
   source: Source;
   transform?: Transform;
+  /** Extend edge texels beyond the source rectangle, for covered back plates. */
+  overflow?: "transparent" | "clamp";
+  /** False allows a foreground plane to extend beyond the scene aperture. */
+  clipToCard?: boolean;
   opacity?: number;
   blendMode?: "normal" | "add" | "multiply" | "screen";
   behaviors?: Behavior[];
@@ -50,6 +56,9 @@ export interface SceneManifest {
   name: string;
   canvas: { width: number; height: number; background?: string };
   layers: Layer[];
+  camera?: { type: "perspective"; distance?: number; framing?: number };
+  /** Alpha aperture at the canvas plane; relative portable asset path. */
+  clipMask?: string;
   postEffects?: { type: "bloom"; intensity: number }[];
   presentation?: {
     type: "card";

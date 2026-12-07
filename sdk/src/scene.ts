@@ -39,6 +39,7 @@ export function assetPaths(m: SceneManifest): string[] {
         ...Object.values(l.material ?? {}).flat(),
       ]),
       ...(m.presentation?.back ? [m.presentation.back] : []),
+      ...(m.clipMask ? [m.clipMask] : []),
     ]),
   ];
 }

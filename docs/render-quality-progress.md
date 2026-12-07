@@ -2,6 +2,13 @@
 
 2026-12-07, Asia/Shanghai. The existing Phase 0–4 functional results are not visual acceptance. P5 remains deferred.
 
+| Gate | Status |
+|---|---|
+| FIX-00 reference | VERIFIED (user-selected illustrations, Chromium) |
+| FIX-01 base fidelity | VERIFIED |
+| FIX-02 perspective/clipping | VERIFIED |
+| FIX-03–10 | TODO |
+
 ## FIX-00: Establish the actual local visual reference
 
 ### Status
@@ -92,3 +99,40 @@ No hardware/mobile claim from SwiftShader checks. Source resampling remains a di
 
 ### Acceptance
 PASS for the base-image gate; proceed to FIX-02. No claim of complete P4.5 visual parity.
+
+## FIX-02: Shared perspective, depth and aperture
+
+### Status
+VERIFIED
+
+### Problem
+At the fixed diagonal view, the old large CSS surface enlarged and cropped the near edge, displaced lettering and lost the intended frame outline. Translating independent 2D planes could not express the reference's camera/depth geometry.
+
+### Root Cause
+The old public fields had no Z coordinate, shared projection or frame Alpha aperture. The local primary reference's `createCardScene` uses actual projected Z planes, not the supplemental upstream's moving UV/2× center crop. Per the plan's source-first rule, the local camera algorithm is the accepted target; background edge extension matches that primary reference rather than silently substituting upstream's zoomed crop.
+
+### Reference Implementation
+Frozen primary `createCardScene`, `geometry`, final projected `maskFragment`. `sdk/src/projection.ts` retains the same matrix, viewing-vector and face conventions and makes plane coordinates generic. It has no image role/ID branch.
+
+### Changes
+Minimal optional portable fields: `camera`, `transform.z`, `clipMask`, `overflow`, `clipToCard`. Existing 2D behavior remains intact. Fragment sampling uses each generic projected plane's inverse homography; the same camera projects the frame aperture and back. Camera geometry and optical coordinates share the reference convention. The shared host skips duplicate CSS projection and flips the actual SDK back face. Edge extension preserves background composition. `clipToCard:false` enables positive-depth foreground breakout, while ordinary/recessed layers remain clipped. Both canonical schema generator and generated Python/TypeScript schemas were updated; clip assets are included in portable exports.
+
+The local reference's default aperture constrains all planes even at positive depth. That default is preserved; the optional breakout setting covers the additional upstream behavior without adding a second renderer or sorting layers by Z.
+
+### Before
+Frozen `tests/visual/baseline/interactive-render/captures/chromium/<fixture>/<angle>.png`.
+
+### After
+Phase-specific results retained at `.local/quality/fix02/chromium/<fixture>/<angle>.png`, with framebuffer captures and `geometry.json`. Primary reference and before images remain unchanged. A compact inspected example is `.local/p45-fix02-preview.jpg`.
+
+### Comparison
+The same-size diagonal card now aligns with the primary reference's frame and layer placement, while the frozen before crops the top/near edge. Four real-image fixtures × seven angles: **0 interior opacity errors and 0 exterior coverage leaks**, checked exactly away from the single-pixel rasterized boundary. Boundary alpha differences are reported, not hidden by a similarity score. Remaining optical brightness/contour differences are expected work for FIX-03/04.
+
+### Test Results
+Build/typecheck PASS; Vitest **11 passed**, including exact reference camera matrices and view vectors at all fixed angles and signed-depth inverse mapping; Python/TypeScript public-contract corpus includes new valid/invalid fields; real ComfyUI pytest **31 passed**. Chromium SDK/fidelity/breakout selection **15 passed**; separate camera host + breakout **2 passed**; four full-resolution actual capture cases **4 passed**; `python3 scripts/check-geometry.py` **28 cases passed**. No Firefox rerun.
+
+### Remaining Issues
+Existing example workflows still need camera/material calibration and installation in FIX-09; this gate verifies the SDK/shared host and real-material comparison scene. Reference contact shadows are not yet restored; optical and appearance work is separate. Real mobile/GPU performance unverified.
+
+### Acceptance
+PASS. Begin FIX-03; do not declare optical/HDR fidelity from these geometry checks.

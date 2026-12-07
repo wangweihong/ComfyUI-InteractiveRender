@@ -223,22 +223,22 @@ var v = /*#__PURE__*/ h(g, 9, 1), y = /*#__PURE__*/ h(_, 5, 1), b = function(e) 
 			}
 			if (N == 1) O = v, k = y, A = 9, j = 5;
 			else if (N == 2) {
-				var L = x(t, T, 31) + 257, R = x(t, T + 10, 15) + 4, z = L + x(t, T + 5, 31) + 1;
+				var L = x(t, T, 31) + 257, R = x(t, T + 10, 15) + 4, ee = L + x(t, T + 5, 31) + 1;
 				T += 14;
-				for (var B = new e(z), V = new e(19), H = 0; H < R; ++H) V[a[H]] = x(t, T + H * 3, 7);
+				for (var z = new e(ee), B = new e(19), V = 0; V < R; ++V) B[a[V]] = x(t, T + V * 3, 7);
 				T += R * 3;
-				for (var U = b(V), ee = (1 << U) - 1, W = h(V, U, 1), H = 0; H < z;) {
-					var G = W[x(t, T, ee)];
-					T += G & 15;
-					var P = G >> 4;
-					if (P < 16) B[H++] = P;
+				for (var te = b(B), ne = (1 << te) - 1, re = h(B, te, 1), V = 0; V < ee;) {
+					var H = re[x(t, T, ne)];
+					T += H & 15;
+					var P = H >> 4;
+					if (P < 16) z[V++] = P;
 					else {
-						var K = 0, q = 0;
-						for (P == 16 ? (q = 3 + x(t, T, 3), T += 2, K = B[H - 1]) : P == 17 ? (q = 3 + x(t, T, 7), T += 3) : P == 18 && (q = 11 + x(t, T, 127), T += 7); q--;) B[H++] = K;
+						var U = 0, W = 0;
+						for (P == 16 ? (W = 3 + x(t, T, 3), T += 2, U = z[V - 1]) : P == 17 ? (W = 3 + x(t, T, 7), T += 3) : P == 18 && (W = 11 + x(t, T, 127), T += 7); W--;) z[V++] = U;
 					}
 				}
-				var J = B.subarray(0, L), Y = B.subarray(L);
-				A = b(J), j = b(Y), O = h(J, A, 1), k = h(Y, j, 1);
+				var G = z.subarray(0, L), K = z.subarray(L);
+				A = b(G), j = b(K), O = h(G, A, 1), k = h(K, j, 1);
 			} else E(1);
 			if (T > M) {
 				m && E(0);
@@ -246,43 +246,43 @@ var v = /*#__PURE__*/ h(g, 9, 1), y = /*#__PURE__*/ h(_, 5, 1), b = function(e) 
 			}
 		}
 		p && g(D + 131072);
-		for (var te = (1 << A) - 1, ne = (1 << j) - 1, X = T;; X = T) {
-			var K = O[S(t, T) & te], Z = K >> 4;
-			if (T += K & 15, T > M) {
+		for (var q = (1 << A) - 1, ie = (1 << j) - 1, J = T;; J = T) {
+			var U = O[S(t, T) & q], Y = U >> 4;
+			if (T += U & 15, T > M) {
 				m && E(0);
 				break;
 			}
-			if (K || E(2), Z < 256) o[D++] = Z;
-			else if (Z == 256) {
-				X = T, O = null;
+			if (U || E(2), Y < 256) o[D++] = Y;
+			else if (Y == 256) {
+				J = T, O = null;
 				break;
 			} else {
-				var Q = Z - 254;
-				if (Z > 264) {
-					var H = Z - 257, $ = r[H];
-					Q = x(t, T, (1 << $) - 1) + c[H], T += $;
+				var ae = Y - 254;
+				if (Y > 264) {
+					var V = Y - 257, X = r[V];
+					ae = x(t, T, (1 << X) - 1) + c[V], T += X;
 				}
-				var re = k[S(t, T) & ne], ie = re >> 4;
-				re || E(3), T += re & 15;
-				var Y = d[ie];
-				if (ie > 3) {
-					var $ = i[ie];
-					Y += S(t, T) & (1 << $) - 1, T += $;
+				var Z = k[S(t, T) & ie], Q = Z >> 4;
+				Z || E(3), T += Z & 15;
+				var K = d[Q];
+				if (Q > 3) {
+					var X = i[Q];
+					K += S(t, T) & (1 << X) - 1, T += X;
 				}
 				if (T > M) {
 					m && E(0);
 					break;
 				}
 				p && g(D + 131072);
-				var ae = D + Q;
-				if (D < Y) {
-					var oe = u - Y, se = Math.min(Y, ae);
-					for (oe + D < 0 && E(3); D < se; ++D) o[D] = s[oe + D];
+				var oe = D + ae;
+				if (D < K) {
+					var $ = u - K, se = Math.min(K, oe);
+					for ($ + D < 0 && E(3); D < se; ++D) o[D] = s[$ + D];
 				}
-				for (; D < ae; ++D) o[D] = o[D - Y];
+				for (; D < oe; ++D) o[D] = o[D - K];
 			}
 		}
-		n.l = O, n.p = X, n.b = D, n.f = _, O && (_ = 1, n.m = A, n.d = k, n.n = j);
+		n.l = O, n.p = J, n.b = D, n.f = _, O && (_ = 1, n.m = A, n.d = k, n.n = j);
 	} while (!_);
 	return D != o.length && f ? w(o, 0, D) : o.subarray(0, D);
 }, O = /*#__PURE__*/ new e(0), k = function(e, t) {
@@ -348,7 +348,7 @@ var I = function(e, t) {
 		0
 	];
 };
-function z(t, n) {
+function ee(t, n) {
 	for (var r = {}, i = t.length - 22; A(t, i) != 0x6054b50; --i) (!i || t.length - i > 65558) && E(13);
 	var a = k(t, i + 8);
 	if (!a) return {};
@@ -369,7 +369,7 @@ function z(t, n) {
 	return r;
 }
 // sdk/src/generated-validator.js
-var B = G, V = {
+var z = U, B = {
 	type: "object",
 	properties: {
 		id: {
@@ -444,6 +444,11 @@ var B = G, V = {
 					type: "number",
 					minimum: -36e3,
 					maximum: 36e3
+				},
+				z: {
+					type: "number",
+					minimum: -32768,
+					maximum: 32768
 				}
 			},
 			required: [],
@@ -604,16 +609,18 @@ var B = G, V = {
 				required: ["type", "intensity"],
 				additionalProperties: !1
 			}] }
-		}
+		},
+		overflow: { enum: ["transparent", "clamp"] },
+		clipToCard: { type: "boolean" }
 	},
 	required: ["id", "source"],
 	additionalProperties: !1
-}, H = ((e) => {
+}, V = ((e) => {
 	let t = 0;
 	for (let n of e) t++;
 	return t;
-}), U = /* @__PURE__ */ RegExp("^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$", "u"), ee = /* @__PURE__ */ RegExp("^[A-Za-z0-9_-]+$", "u"), W = /* @__PURE__ */ RegExp("^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$", "u");
-function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, rootData: i = e } = {}) {
+}), te = Object.prototype.hasOwnProperty, ne = /* @__PURE__ */ RegExp("^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$", "u"), re = /* @__PURE__ */ RegExp("^[A-Za-z0-9_-]+$", "u"), H = /* @__PURE__ */ RegExp("^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$", "u");
+function U(e, { instancePath: t = "", parentData: n, parentDataProperty: r, rootData: i = e } = {}) {
 	let a = null, o = 0;
 	if (e && typeof e == "object" && !Array.isArray(e)) {
 		if (e.version === void 0) {
@@ -656,7 +663,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 			};
 			a === null ? a = [e] : a.push(e), o++;
 		}
-		for (let n in e) if (n !== "version" && n !== "name" && n !== "canvas" && n !== "layers" && n !== "postEffects" && n !== "presentation") {
+		for (let n in e) if (n !== "version" && n !== "name" && n !== "canvas" && n !== "layers" && n !== "postEffects" && n !== "presentation" && n !== "clipMask" && n !== "camera") {
 			let e = {
 				instancePath: t,
 				schemaPath: "#/additionalProperties",
@@ -679,7 +686,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 		if (e.name !== void 0) {
 			let n = e.name;
 			if (typeof n == "string") {
-				if (H(n) > 200) {
+				if (V(n) > 200) {
 					let e = {
 						instancePath: t + "/name",
 						schemaPath: "#/properties/name/maxLength",
@@ -818,7 +825,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 				if (n.background !== void 0) {
 					let e = n.background;
 					if (typeof e == "string") {
-						if (!U.test(e)) {
+						if (!ne.test(e)) {
 							let e = {
 								instancePath: t + "/canvas/background",
 								schemaPath: "#/properties/canvas/properties/background/pattern",
@@ -897,7 +904,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 							};
 							a === null ? a = [e] : a.push(e), o++;
 						}
-						for (let n in e) if (n !== "id" && n !== "source" && n !== "transform" && n !== "opacity" && n !== "blendMode" && n !== "behaviors" && n !== "material" && n !== "effects") {
+						for (let n in e) if (!te.call(B.properties, n)) {
 							let e = {
 								instancePath: t + "/layers/" + r,
 								schemaPath: "#/$defs/layer/additionalProperties",
@@ -910,7 +917,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 						if (e.id !== void 0) {
 							let n = e.id;
 							if (typeof n == "string") {
-								if (H(n) > 80) {
+								if (V(n) > 80) {
 									let e = {
 										instancePath: t + "/layers/" + r + "/id",
 										schemaPath: "#/$defs/layer/properties/id/maxLength",
@@ -920,7 +927,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 									};
 									a === null ? a = [e] : a.push(e), o++;
 								}
-								if (!ee.test(n)) {
+								if (!re.test(n)) {
 									let e = {
 										instancePath: t + "/layers/" + r + "/id",
 										schemaPath: "#/$defs/layer/properties/id/pattern",
@@ -987,7 +994,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 								if (n.path !== void 0) {
 									let e = n.path;
 									if (typeof e == "string") {
-										if (H(e) > 240) {
+										if (V(e) > 240) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/source/path",
 												schemaPath: "#/$defs/layer/properties/source/oneOf/0/properties/path/maxLength",
@@ -997,7 +1004,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 											};
 											a === null ? a = [e] : a.push(e), o++;
 										}
-										if (!W.test(e)) {
+										if (!H.test(e)) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/source/path",
 												schemaPath: "#/$defs/layer/properties/source/oneOf/0/properties/path/pattern",
@@ -1099,7 +1106,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 										for (let i = 0; i < n; i++) {
 											let n = e[i];
 											if (typeof n == "string") {
-												if (H(n) > 240) {
+												if (V(n) > 240) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/source/frames/" + i,
 														schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/items/maxLength",
@@ -1109,7 +1116,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 													};
 													a === null ? a = [e] : a.push(e), o++;
 												}
-												if (!W.test(n)) {
+												if (!H.test(n)) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/source/frames/" + i,
 														schemaPath: "#/$defs/layer/properties/source/oneOf/1/properties/frames/items/pattern",
@@ -1167,7 +1174,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 						if (e.transform !== void 0) {
 							let n = e.transform;
 							if (n && typeof n == "object" && !Array.isArray(n)) {
-								for (let e in n) if (e !== "position" && e !== "anchor" && e !== "scale" && e !== "rotation") {
+								for (let e in n) if (e !== "position" && e !== "anchor" && e !== "scale" && e !== "rotation" && e !== "z") {
 									let n = {
 										instancePath: t + "/layers/" + r + "/transform",
 										schemaPath: "#/$defs/layer/properties/transform/additionalProperties",
@@ -1442,6 +1449,46 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 										a === null ? a = [e] : a.push(e), o++;
 									}
 								}
+								if (n.z !== void 0) {
+									let e = n.z;
+									if (typeof e == "number" && isFinite(e)) {
+										if (e > 32768 || isNaN(e)) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/z",
+												schemaPath: "#/$defs/layer/properties/transform/properties/z/maximum",
+												keyword: "maximum",
+												params: {
+													comparison: "<=",
+													limit: 32768
+												},
+												message: "must be <= 32768"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+										if (e < -32768 || isNaN(e)) {
+											let e = {
+												instancePath: t + "/layers/" + r + "/transform/z",
+												schemaPath: "#/$defs/layer/properties/transform/properties/z/minimum",
+												keyword: "minimum",
+												params: {
+													comparison: ">=",
+													limit: -32768
+												},
+												message: "must be >= -32768"
+											};
+											a === null ? a = [e] : a.push(e), o++;
+										}
+									} else {
+										let e = {
+											instancePath: t + "/layers/" + r + "/transform/z",
+											schemaPath: "#/$defs/layer/properties/transform/properties/z/type",
+											keyword: "type",
+											params: { type: "number" },
+											message: "must be number"
+										};
+										a === null ? a = [e] : a.push(e), o++;
+									}
+								}
 							} else {
 								let e = {
 									instancePath: t + "/layers/" + r + "/transform",
@@ -1500,7 +1547,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 									instancePath: t + "/layers/" + r + "/blendMode",
 									schemaPath: "#/$defs/layer/properties/blendMode/enum",
 									keyword: "enum",
-									params: { allowedValues: V.properties.blendMode.enum },
+									params: { allowedValues: B.properties.blendMode.enum },
 									message: "must be equal to one of the allowed values"
 								};
 								a === null ? a = [e] : a.push(e), o++;
@@ -1684,7 +1731,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 													instancePath: t + "/layers/" + r + "/behaviors/" + i + "/axis",
 													schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/axis/enum",
 													keyword: "enum",
-													params: { allowedValues: V.properties.behaviors.items.oneOf[1].properties.axis.enum },
+													params: { allowedValues: B.properties.behaviors.items.oneOf[1].properties.axis.enum },
 													message: "must be equal to one of the allowed values"
 												};
 												a === null ? a = [e] : a.push(e), o++;
@@ -1795,7 +1842,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 															instancePath: t + "/layers/" + r + "/behaviors/" + i + "/transition/type",
 															schemaPath: "#/$defs/layer/properties/behaviors/items/oneOf/1/properties/transition/properties/type/enum",
 															keyword: "enum",
-															params: { allowedValues: V.properties.behaviors.items.oneOf[1].properties.transition.properties.type.enum },
+															params: { allowedValues: B.properties.behaviors.items.oneOf[1].properties.transition.properties.type.enum },
 															message: "must be equal to one of the allowed values"
 														};
 														a === null ? a = [e] : a.push(e), o++;
@@ -2050,7 +2097,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 								if (n.holographicMask !== void 0) {
 									let e = n.holographicMask;
 									if (typeof e == "string") {
-										if (H(e) > 240) {
+										if (V(e) > 240) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/material/holographicMask",
 												schemaPath: "#/$defs/layer/properties/material/properties/holographicMask/maxLength",
@@ -2060,7 +2107,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 											};
 											a === null ? a = [e] : a.push(e), o++;
 										}
-										if (!W.test(e)) {
+										if (!H.test(e)) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/material/holographicMask",
 												schemaPath: "#/$defs/layer/properties/material/properties/holographicMask/pattern",
@@ -2084,7 +2131,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 								if (n.emissionMask !== void 0) {
 									let e = n.emissionMask;
 									if (typeof e == "string") {
-										if (H(e) > 240) {
+										if (V(e) > 240) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/material/emissionMask",
 												schemaPath: "#/$defs/layer/properties/material/properties/emissionMask/maxLength",
@@ -2094,7 +2141,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 											};
 											a === null ? a = [e] : a.push(e), o++;
 										}
-										if (!W.test(e)) {
+										if (!H.test(e)) {
 											let e = {
 												instancePath: t + "/layers/" + r + "/material/emissionMask",
 												schemaPath: "#/$defs/layer/properties/material/properties/emissionMask/pattern",
@@ -2142,7 +2189,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 										for (let i = 0; i < n; i++) {
 											let n = e[i];
 											if (typeof n == "string") {
-												if (H(n) > 240) {
+												if (V(n) > 240) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/material/emissionFrames/" + i,
 														schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/items/maxLength",
@@ -2152,7 +2199,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 													};
 													a === null ? a = [e] : a.push(e), o++;
 												}
-												if (!W.test(n)) {
+												if (!H.test(n)) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/material/emissionFrames/" + i,
 														schemaPath: "#/$defs/layer/properties/material/properties/emissionFrames/items/pattern",
@@ -2211,7 +2258,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 										for (let i = 0; i < n; i++) {
 											let n = e[i];
 											if (typeof n == "string") {
-												if (H(n) > 240) {
+												if (V(n) > 240) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/material/holographicFrames/" + i,
 														schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/items/maxLength",
@@ -2221,7 +2268,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 													};
 													a === null ? a = [e] : a.push(e), o++;
 												}
-												if (!W.test(n)) {
+												if (!H.test(n)) {
 													let e = {
 														instancePath: t + "/layers/" + r + "/material/holographicFrames/" + i,
 														schemaPath: "#/$defs/layer/properties/material/properties/holographicFrames/items/pattern",
@@ -2489,6 +2536,29 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 								a === null ? a = [e] : a.push(e), o++;
 							}
 						}
+						if (e.overflow !== void 0) {
+							let n = e.overflow;
+							if (n !== "transparent" && n !== "clamp") {
+								let e = {
+									instancePath: t + "/layers/" + r + "/overflow",
+									schemaPath: "#/$defs/layer/properties/overflow/enum",
+									keyword: "enum",
+									params: { allowedValues: B.properties.overflow.enum },
+									message: "must be equal to one of the allowed values"
+								};
+								a === null ? a = [e] : a.push(e), o++;
+							}
+						}
+						if (e.clipToCard !== void 0 && typeof e.clipToCard != "boolean") {
+							let e = {
+								instancePath: t + "/layers/" + r + "/clipToCard",
+								schemaPath: "#/$defs/layer/properties/clipToCard/type",
+								keyword: "type",
+								params: { type: "boolean" },
+								message: "must be boolean"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
 					} else {
 						let e = {
 							instancePath: t + "/layers/" + r,
@@ -2746,7 +2816,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 				if (n.back !== void 0) {
 					let e = n.back;
 					if (typeof e == "string") {
-						if (H(e) > 240) {
+						if (V(e) > 240) {
 							let e = {
 								instancePath: t + "/presentation/back",
 								schemaPath: "#/properties/presentation/properties/back/maxLength",
@@ -2756,7 +2826,7 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 							};
 							a === null ? a = [e] : a.push(e), o++;
 						}
-						if (!W.test(e)) {
+						if (!H.test(e)) {
 							let e = {
 								instancePath: t + "/presentation/back",
 								schemaPath: "#/properties/presentation/properties/back/pattern",
@@ -2788,6 +2858,164 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 				a === null ? a = [e] : a.push(e), o++;
 			}
 		}
+		if (e.clipMask !== void 0) {
+			let n = e.clipMask;
+			if (typeof n == "string") {
+				if (V(n) > 240) {
+					let e = {
+						instancePath: t + "/clipMask",
+						schemaPath: "#/properties/clipMask/maxLength",
+						keyword: "maxLength",
+						params: { limit: 240 },
+						message: "must NOT have more than 240 characters"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				if (!H.test(n)) {
+					let e = {
+						instancePath: t + "/clipMask",
+						schemaPath: "#/properties/clipMask/pattern",
+						keyword: "pattern",
+						params: { pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$" },
+						message: "must match pattern \"^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$\""
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+			} else {
+				let e = {
+					instancePath: t + "/clipMask",
+					schemaPath: "#/properties/clipMask/type",
+					keyword: "type",
+					params: { type: "string" },
+					message: "must be string"
+				};
+				a === null ? a = [e] : a.push(e), o++;
+			}
+		}
+		if (e.camera !== void 0) {
+			let n = e.camera;
+			if (n && typeof n == "object" && !Array.isArray(n)) {
+				if (n.type === void 0) {
+					let e = {
+						instancePath: t + "/camera",
+						schemaPath: "#/properties/camera/required",
+						keyword: "required",
+						params: { missingProperty: "type" },
+						message: "must have required property 'type'"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				for (let e in n) if (e !== "type" && e !== "distance" && e !== "framing") {
+					let n = {
+						instancePath: t + "/camera",
+						schemaPath: "#/properties/camera/additionalProperties",
+						keyword: "additionalProperties",
+						params: { additionalProperty: e },
+						message: "must NOT have additional properties"
+					};
+					a === null ? a = [n] : a.push(n), o++;
+				}
+				if (n.type !== void 0 && n.type !== "perspective") {
+					let e = {
+						instancePath: t + "/camera/type",
+						schemaPath: "#/properties/camera/properties/type/const",
+						keyword: "const",
+						params: { allowedValue: "perspective" },
+						message: "must be equal to constant"
+					};
+					a === null ? a = [e] : a.push(e), o++;
+				}
+				if (n.distance !== void 0) {
+					let e = n.distance;
+					if (typeof e == "number" && isFinite(e)) {
+						if (e > 100 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/camera/distance",
+								schemaPath: "#/properties/camera/properties/distance/maximum",
+								keyword: "maximum",
+								params: {
+									comparison: "<=",
+									limit: 100
+								},
+								message: "must be <= 100"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e < 2 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/camera/distance",
+								schemaPath: "#/properties/camera/properties/distance/minimum",
+								keyword: "minimum",
+								params: {
+									comparison: ">=",
+									limit: 2
+								},
+								message: "must be >= 2"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+					} else {
+						let e = {
+							instancePath: t + "/camera/distance",
+							schemaPath: "#/properties/camera/properties/distance/type",
+							keyword: "type",
+							params: { type: "number" },
+							message: "must be number"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+				}
+				if (n.framing !== void 0) {
+					let e = n.framing;
+					if (typeof e == "number" && isFinite(e)) {
+						if (e > 3 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/camera/framing",
+								schemaPath: "#/properties/camera/properties/framing/maximum",
+								keyword: "maximum",
+								params: {
+									comparison: "<=",
+									limit: 3
+								},
+								message: "must be <= 3"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+						if (e < 1 || isNaN(e)) {
+							let e = {
+								instancePath: t + "/camera/framing",
+								schemaPath: "#/properties/camera/properties/framing/minimum",
+								keyword: "minimum",
+								params: {
+									comparison: ">=",
+									limit: 1
+								},
+								message: "must be >= 1"
+							};
+							a === null ? a = [e] : a.push(e), o++;
+						}
+					} else {
+						let e = {
+							instancePath: t + "/camera/framing",
+							schemaPath: "#/properties/camera/properties/framing/type",
+							keyword: "type",
+							params: { type: "number" },
+							message: "must be number"
+						};
+						a === null ? a = [e] : a.push(e), o++;
+					}
+				}
+			} else {
+				let e = {
+					instancePath: t + "/camera",
+					schemaPath: "#/properties/camera/type",
+					keyword: "type",
+					params: { type: "object" },
+					message: "must be object"
+				};
+				a === null ? a = [e] : a.push(e), o++;
+			}
+		}
 	} else {
 		let e = {
 			instancePath: t,
@@ -2798,11 +3026,11 @@ function G(e, { instancePath: t = "", parentData: n, parentDataProperty: r, root
 		};
 		a === null ? a = [e] : a.push(e), o++;
 	}
-	return G.errors = a, o === 0;
+	return U.errors = a, o === 0;
 }
 // sdk/src/scene.ts
-function K(e) {
-	if (!B(e)) throw Error("Invalid scene: " + JSON.stringify(B.errors));
+function W(e) {
+	if (!z(e)) throw Error("Invalid scene: " + JSON.stringify(z.errors));
 	let t = e, n = /* @__PURE__ */ new Set();
 	for (let e of t.layers) {
 		if (n.has(e.id)) throw Error("Duplicate layer id: " + e.id);
@@ -2816,11 +3044,15 @@ function K(e) {
 		for (let t of [e.material?.emissionFrames, e.material?.holographicFrames]) if (t && (e.source.type !== "sequence" || t.length !== e.source.frames.length)) throw Error("Auxiliary frame count mismatch");
 	}
 }
-function q(e) {
-	return [.../* @__PURE__ */ new Set([...e.layers.flatMap((e) => [...e.source.type === "image" ? [e.source.path] : e.source.frames, ...Object.values(e.material ?? {}).flat()]), ...e.presentation?.back ? [e.presentation.back] : []])];
+function G(e) {
+	return [.../* @__PURE__ */ new Set([
+		...e.layers.flatMap((e) => [...e.source.type === "image" ? [e.source.path] : e.source.frames, ...Object.values(e.material ?? {}).flat()]),
+		...e.presentation?.back ? [e.presentation.back] : [],
+		...e.clipMask ? [e.clipMask] : []
+	])];
 }
 // sdk/src/behavior.ts
-function J(e, t, n) {
+function K(e, t, n) {
 	let r = e.transform, i = r?.position?.[0] ?? t.canvas.width / 2, a = r?.position?.[1] ?? t.canvas.height / 2, o = 0, s = 0, c = 0, l = 0, u = e.source.type === "sequence" ? e.source.frames.length : 1;
 	for (let r of e.behaviors ?? []) {
 		if (r.type === "parallax" && (i += Math.sin(n.yaw % 360 * Math.PI / 180) * r.strength * t.canvas.width, a += Math.sin(n.pitch % 360 * Math.PI / 180) * r.strength * t.canvas.height), r.type === "animation") {
@@ -2845,10 +3077,125 @@ function J(e, t, n) {
 		stripeDensity: l
 	};
 }
+// sdk/src/projection.ts
+function q(e, t) {
+	let n = /* @__PURE__ */ new Float32Array(16);
+	for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) {
+		let a = 0;
+		for (let n = 0; n < 4; n++) a += e[n * 4 + i] * t[r * 4 + n];
+		n[r * 4 + i] = a;
+	}
+	return n;
+}
+function ie(e, t, n) {
+	let r = -t.pitch * Math.PI / 180, i = t.yaw * Math.PI / 180, a = Math.sin(r), o = Math.cos(r), s = Math.sin(i), c = Math.cos(i), l = [
+		1,
+		0,
+		0,
+		0,
+		0,
+		o,
+		a,
+		0,
+		0,
+		-a,
+		o,
+		0,
+		0,
+		0,
+		0,
+		1
+	], u = [
+		c,
+		0,
+		-s,
+		0,
+		0,
+		1,
+		0,
+		0,
+		s,
+		0,
+		c,
+		0,
+		0,
+		0,
+		0,
+		1
+	], d = e.camera?.distance ?? 6, f = .1, p = Math.max(30, d * 5), m = d / (e.canvas.height / e.canvas.width * (e.camera?.framing ?? 1.12));
+	return {
+		matrix: q([
+			m / n,
+			0,
+			0,
+			0,
+			0,
+			m,
+			0,
+			0,
+			0,
+			0,
+			(p + f) / (f - p),
+			-1,
+			0,
+			0,
+			2 * p * f / (f - p),
+			0
+		], q([
+			1,
+			0,
+			0,
+			0,
+			0,
+			1,
+			0,
+			0,
+			0,
+			0,
+			1,
+			0,
+			0,
+			0,
+			-d,
+			1
+		], q(l, u))),
+		front: o * c >= 0,
+		view: [-s * o, a]
+	};
+}
+function J(e) {
+	let [t, n, r, i, a, o, s, c, l] = e, u = a * l - c * o, d = s * o - i * l, f = i * c - s * a, p = c * r - n * l, m = t * l - s * r, h = s * n - t * c, g = n * o - a * r, _ = i * r - t * o, v = t * a - i * n, y = t * u + i * p + s * g;
+	if (!(Math.abs(y) < 1e-12)) return new Float32Array([
+		u,
+		p,
+		g,
+		d,
+		m,
+		_,
+		f,
+		h,
+		v
+	].map((e) => e / y));
+}
+function Y(e, t, n, r, i) {
+	let a = Math.cos(n.rotation), o = Math.sin(n.rotation), s = t.canvas.width / 2, c = (c, l) => {
+		let u = (c - n.anchor[0]) * r * n.scale[0], d = (l - n.anchor[1]) * i * n.scale[1], f = (n.x + a * u - o * d - s) / s, p = -(n.y + o * u + a * d - t.canvas.height / 2) / s, m = (n.z ?? 0) / s, h = e[0] * f + e[4] * p + e[8] * m + e[12], g = e[1] * f + e[5] * p + e[9] * m + e[13], _ = e[3] * f + e[7] * p + e[11] * m + e[15];
+		return [
+			(h + _) * .5,
+			(g + _) * .5,
+			_
+		];
+	}, l = c(0, 0), u = c(1, 0), d = c(0, 1);
+	if (!(Math.max(l[2], u[2], d[2]) <= 0)) return J([
+		...u.map((e, t) => e - l[t]),
+		...d.map((e, t) => e - l[t]),
+		...l
+	]);
+}
 // sdk/src/shaders.ts
-var Y = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", te = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1))))src=vec4(0);\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  float phase=q.x*.62+q.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float band=pow(max(0.,1.-abs(fract(phase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){vec4 hm=texture(holoMask,q);if(fm>0.)hm=mix(hm,texture(nextHoloMask,q),fm);coverage=hm.r*hm.a;}\n   vec3 straight=src.rgb/max(src.a,.000001);\n   straight=mix(straight,straight*(.64+spectrum*.7)+spectrum*.07,clamp(band*.48*holographic*coverage,0.,1.));\n   src.rgb=straight*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){vec4 em=texture(emissionMask,q);if(fm>0.)em=mix(em,texture(nextEmissionMask,q),fm);line=em.r*em.a;}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   src.rgb+=(spectrum*.85+vec3(.15))*line*src.a*contour*8.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));}", ne = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image,bloom;uniform float bloomIntensity;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){vec4 c=texture(image,uv);vec3 glow=bloomIntensity>0.?texture(bloom,uv).rgb*bloomIntensity:vec3(0);float a=clamp(c.a+max(max(glow.r,glow.g),glow.b),0.,1.);color=vec4(srgb(clamp((c.rgb+glow)/max(a,.000001),0.,1.))*a,a);}", X = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
+var ae = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", X = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float band=pow(max(0.,1.-abs(fract(phase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){vec4 hm=texture(holoMask,q);if(fm>0.)hm=mix(hm,texture(nextHoloMask,q),fm);coverage=hm.r*hm.a;}\n   vec3 straight=src.rgb/max(src.a,.000001);\n   straight=mix(straight,straight*(.64+spectrum*.7)+spectrum*.07,clamp(band*.48*holographic*coverage,0.,1.));\n   src.rgb=straight*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){vec4 em=texture(emissionMask,q);if(fm>0.)em=mix(em,texture(nextEmissionMask,q),fm);line=em.r*em.a;}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   src.rgb+=(spectrum*.85+vec3(.15))*line*src.a*contour*8.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));}", Z = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image,bloom;uniform float bloomIntensity;\nuniform sampler2D aperture,backImage;uniform mat3 screenToCard;uniform float cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){float coverage=1.;vec2 q=vec2(0);if(cameraEnabled>.5){if(cardVisible<.5){color=vec4(0);return;}vec3 card=screenToCard*vec3(uv,1);q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);coverage=1.-smoothstep(-aa*.5,aa*.5,distance);if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}if(clipOnOutput<.5)coverage=1.;}vec4 c=texture(image,uv);vec3 glow=bloomIntensity>0.?texture(bloom,uv).rgb*bloomIntensity:vec3(0);float a=clamp(c.a+max(max(glow.r,glow.g),glow.b),0.,1.);color=vec4(srgb(clamp((c.rgb+glow)/max(a,.000001),0.,1.))*a,a)*coverage;}", Q = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
 // sdk/src/renderer.ts
-function Z({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
+function oe({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	let r = e.getContext("webgl2", {
 		alpha: !0,
 		premultipliedAlpha: !0,
@@ -2873,12 +3220,12 @@ function Z({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	}
 	function y(e) {
 		let t = r.createProgram();
-		if (g.push(t), r.attachShader(t, v(r.VERTEX_SHADER, Y)), r.attachShader(t, v(r.FRAGMENT_SHADER, e)), r.linkProgram(t), !r.getProgramParameter(t, r.LINK_STATUS)) throw Error(r.getProgramInfoLog(t) || "Link error");
+		if (g.push(t), r.attachShader(t, v(r.VERTEX_SHADER, ae)), r.attachShader(t, v(r.FRAGMENT_SHADER, e)), r.linkProgram(t), !r.getProgramParameter(t, r.LINK_STATUS)) throw Error(r.getProgramInfoLog(t) || "Link error");
 		return t;
 	}
 	let b, x, S;
 	try {
-		b = y(te), x = y(ne), S = y(X);
+		b = y(X), x = y(Z), S = y(Q);
 	} catch (e) {
 		throw h.forEach((e) => r.deleteShader(e)), g.forEach((e) => r.deleteProgram(e)), e;
 	}
@@ -2923,12 +3270,12 @@ function Z({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	}
 	return {
 		async loadScene(t, i) {
-			_(), K(t);
+			_(), W(t);
 			let f = structuredClone(t), p = !!f.postEffects?.length || f.layers.some((e) => e.effects?.some((e) => e.type === "contourGlow" && e.intensity > 0));
 			if (p && !r.getExtension("EXT_color_buffer_float")) throw Error("HDR/Bloom requires EXT_color_buffer_float");
 			let m = ++a, h = /* @__PURE__ */ new Map(), g = 0;
 			try {
-				for (let t of q(f)) {
+				for (let t of G(f)) {
 					let o;
 					try {
 						o = await i(t);
@@ -3001,21 +3348,35 @@ function Z({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 				6
 			].map((e, n) => n === 3 && t.length === 7 ? 1 : parseInt(t.slice(e + 1, e + 3), 16) / 255), i = (e) => e <= .04045 ? e / 12.92 : ((e + .055) / 1.055) ** 2.4;
 			r.clearColor(i(n[0]) * n[3], i(n[1]) * n[3], i(n[2]) * n[3], n[3]), r.clear(r.COLOR_BUFFER_BIT);
-			let a = 0;
-			r.useProgram(b), r.uniform1i(D(b, "image"), 0), r.uniform1i(D(b, "previous"), 1), r.uniform2f(D(b, "canvasSize"), o.canvas.width, o.canvas.height);
+			let a = o.camera ? ie(o, m, e.width / e.height) : void 0, u = a ? Y(a.matrix, o, {
+				x: o.canvas.width / 2,
+				y: o.canvas.height / 2,
+				rotation: 0,
+				anchor: [.5, .5],
+				scale: [1, 1]
+			}, o.canvas.width, o.canvas.height) : void 0, d = !!a && o.layers.some((e) => e.clipToCard === !1), h = 0;
+			r.useProgram(b), r.uniform1i(D(b, "aperture"), 7), O(o.clipMask ? s.get(o.clipMask).texture : s.values().next().value.texture, 7), u && r.uniformMatrix3fv(D(b, "screenToCard"), !1, u), r.uniform1f(D(b, "hasAperture"), +!!o.clipMask), r.uniform1f(D(b, "cornerRadius"), (o.presentation?.cornerRadius ?? 0) / o.canvas.width), r.uniform1f(D(b, "cardAspect"), o.canvas.height / o.canvas.width), r.uniform1i(D(b, "image"), 0), r.uniform1i(D(b, "previous"), 1), r.uniform2f(D(b, "canvasSize"), o.canvas.width, o.canvas.height);
 			for (let e of o.layers) {
-				let t = J(e, o, m), n = e.source.type === "image" ? [e.source.path] : e.source.frames, i = s.get(n[t.frameIndex]), l = s.get(n[t.nextFrame]), u = e.material ?? {}, d = u.holographicFrames?.[t.frameIndex] ?? u.holographicMask, f = u.emissionFrames?.[t.frameIndex] ?? u.emissionMask, p = d ? s.get(d) : i, h = f ? s.get(f) : i, g = u.holographicFrames?.[t.nextFrame] ?? u.holographicMask, _ = u.emissionFrames?.[t.nextFrame] ?? u.emissionMask;
-				O(l.texture, 4), O(g ? s.get(g).texture : l.texture, 5), O(_ ? s.get(_).texture : l.texture, 6), r.uniform1i(D(b, "nextImage"), 4), r.uniform1i(D(b, "nextHoloMask"), 5), r.uniform1i(D(b, "nextEmissionMask"), 6), r.uniform1f(D(b, "frameMix"), t.mix), r.uniform1f(D(b, "stripeDensity"), t.stripeDensity), O(p.texture, 2), O(h.texture, 3), r.uniform1i(D(b, "holoMask"), 2), r.uniform1i(D(b, "emissionMask"), 3), r.uniform1f(D(b, "hasHoloMask"), +!!d), r.uniform1f(D(b, "hasEmissionMask"), +!!f), r.uniform1f(D(b, "holographic"), e.effects?.find((e) => e.type === "holographic")?.intensity ?? 0), r.uniform1f(D(b, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(D(b, "view"), Math.sin(m.yaw % 360 * Math.PI / 180) * .65, Math.sin(m.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(D(b, "blendMode"), [
+				if (a && !a.front) continue;
+				r.uniform1f(D(b, "applyCardClip"), d && e.clipToCard !== !1 ? 1 : 0);
+				let t = K(e, o, m), n = e.source.type === "image" ? [e.source.path] : e.source.frames, i = s.get(n[t.frameIndex]), l = s.get(n[t.nextFrame]), u = a ? Y(a.matrix, o, {
+					...t,
+					z: e.transform?.z
+				}, i.width, i.height) : void 0;
+				if (a && !u) continue;
+				r.uniform1f(D(b, "projected"), +!!a), u && r.uniformMatrix3fv(D(b, "screenToLayer"), !1, u), r.uniform1f(D(b, "clampOutside"), +(e.overflow === "clamp"));
+				let f = e.material ?? {}, p = f.holographicFrames?.[t.frameIndex] ?? f.holographicMask, g = f.emissionFrames?.[t.frameIndex] ?? f.emissionMask, _ = p ? s.get(p) : i, v = g ? s.get(g) : i, y = f.holographicFrames?.[t.nextFrame] ?? f.holographicMask, x = f.emissionFrames?.[t.nextFrame] ?? f.emissionMask;
+				O(l.texture, 4), O(y ? s.get(y).texture : l.texture, 5), O(x ? s.get(x).texture : l.texture, 6), r.uniform1i(D(b, "nextImage"), 4), r.uniform1i(D(b, "nextHoloMask"), 5), r.uniform1i(D(b, "nextEmissionMask"), 6), r.uniform1f(D(b, "frameMix"), t.mix), r.uniform1f(D(b, "stripeDensity"), t.stripeDensity), O(_.texture, 2), O(v.texture, 3), r.uniform1i(D(b, "holoMask"), 2), r.uniform1i(D(b, "emissionMask"), 3), r.uniform1f(D(b, "hasHoloMask"), +!!p), r.uniform1f(D(b, "hasEmissionMask"), +!!g), r.uniform1f(D(b, "holographic"), e.effects?.find((e) => e.type === "holographic")?.intensity ?? 0), r.uniform1f(D(b, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(D(b, "view"), a?.view[0] ?? Math.sin(m.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(m.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(D(b, "blendMode"), [
 					"normal",
 					"add",
 					"multiply",
 					"screen"
-				].indexOf(e.blendMode ?? "normal")), O(i.texture), O(c[a].texture, 1);
-				let v = 1 - a;
-				r.bindFramebuffer(r.FRAMEBUFFER, c[v].framebuffer), r.uniform2f(D(b, "imageSize"), i.width, i.height), r.uniform2f(D(b, "position"), t.x, t.y), r.uniform2fv(D(b, "anchor"), t.anchor), r.uniform2fv(D(b, "scale"), t.scale), r.uniform1f(D(b, "angle"), t.rotation), r.uniform1f(D(b, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), a = v;
+				].indexOf(e.blendMode ?? "normal")), O(i.texture), O(c[h].texture, 1);
+				let S = 1 - h;
+				r.bindFramebuffer(r.FRAMEBUFFER, c[S].framebuffer), r.uniform2f(D(b, "imageSize"), i.width, i.height), r.uniform2f(D(b, "position"), t.x, t.y), r.uniform2fv(D(b, "anchor"), t.anchor), r.uniform2fv(D(b, "scale"), t.scale), r.uniform1f(D(b, "angle"), t.rotation), r.uniform1f(D(b, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), h = S;
 			}
-			let u = o.postEffects?.[0]?.intensity ?? 0;
-			if (u > 0) {
+			let g = a && !a.front ? 0 : o.postEffects?.[0]?.intensity ?? 0;
+			if (g > 0) {
 				if (!l.length) for (let t = 0; t < 2; t++) {
 					let t = w(), n = r.createFramebuffer(), i = Math.max(1, Math.round(e.width / 2)), a = Math.max(1, Math.round(e.height / 2)), o = {
 						texture: t,
@@ -3028,10 +3389,12 @@ function Z({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 				r.useProgram(S), r.uniform1i(D(S, "image"), 0);
 				for (let t = 0; t < 2; t++) {
 					let n = l[t];
-					r.bindFramebuffer(r.FRAMEBUFFER, n.framebuffer), r.viewport(0, 0, n.width, n.height), O(t === 0 ? c[a].texture : l[0].texture), r.uniform2f(D(S, "stepSize"), t === 0 ? 2 / e.width : 0, t === 1 ? 2 / e.height : 0), r.uniform1f(D(S, "extract"), +(t === 0)), r.drawArrays(r.TRIANGLES, 0, 3);
+					r.bindFramebuffer(r.FRAMEBUFFER, n.framebuffer), r.viewport(0, 0, n.width, n.height), O(t === 0 ? c[h].texture : l[0].texture), r.uniform2f(D(S, "stepSize"), t === 0 ? 2 / e.width : 0, t === 1 ? 2 / e.height : 0), r.uniform1f(D(S, "extract"), +(t === 0)), r.drawArrays(r.TRIANGLES, 0, 3);
 				}
 			}
-			r.bindFramebuffer(r.FRAMEBUFFER, null), r.viewport(0, 0, e.width, e.height), r.useProgram(x), O(c[a].texture), O(u > 0 ? l[1].texture : c[a].texture, 1), r.uniform1i(D(x, "bloom"), 1), r.uniform1f(D(x, "bloomIntensity"), u), r.uniform1i(D(x, "image"), 0), r.drawArrays(r.TRIANGLES, 0, 3);
+			r.bindFramebuffer(r.FRAMEBUFFER, null), r.viewport(0, 0, e.width, e.height), r.useProgram(x), O(c[h].texture), O(g > 0 ? l[1].texture : c[h].texture, 1), r.uniform1i(D(x, "bloom"), 1), r.uniform1f(D(x, "bloomIntensity"), g), r.uniform1i(D(x, "image"), 0), r.uniform1f(D(x, "cameraEnabled"), +!!a), r.uniform1f(D(x, "clipOnOutput"), +!d), r.uniform1f(D(x, "cardVisible"), +!!u), r.uniform1f(D(x, "isBack"), a && !a.front ? 1 : 0), u && r.uniformMatrix3fv(D(x, "screenToCard"), !1, u), O(o.clipMask ? s.get(o.clipMask).texture : c[h].texture, 2), r.uniform1i(D(x, "aperture"), 2), r.uniform1f(D(x, "hasAperture"), +!!o.clipMask);
+			let v = o.presentation?.back;
+			O(v ? s.get(v).texture : c[h].texture, 3), r.uniform1i(D(x, "backImage"), 3), r.uniform1f(D(x, "hasBack"), +!!v), r.uniform1f(D(x, "cornerRadius"), (o.presentation?.cornerRadius ?? 0) / o.canvas.width), r.uniform1f(D(x, "cardAspect"), o.canvas.height / o.canvas.width), r.drawArrays(r.TRIANGLES, 0, 3);
 		},
 		dispose() {
 			i || (i = !0, a++, s.forEach((e) => r.deleteTexture(e.texture)), s.clear(), T(c), T(l), c = [], l = [], h.forEach((e) => r.deleteShader(e)), g.forEach((e) => r.deleteProgram(e)), r.deleteVertexArray(C), o = void 0);
@@ -3039,28 +3402,28 @@ function Z({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	};
 }
 // frontend/viewer/mount.ts
-async function Q(e, t, n) {
+async function $(e, t, n) {
 	let r = document.createElement("canvas");
 	r.style.cssText = "width:100%;height:100%;object-fit:contain;touch-action:none;display:block", r.tabIndex = 0, r.setAttribute("aria-label", "Interactive scene. Move or drag; arrows rotate; Enter flips card.");
 	let i = t.presentation, a = document.createElement("div"), o = document.createElement("div");
 	a.style.cssText = "width:100%;height:100%;display:grid;place-items:center;perspective:1000px", o.style.cssText = "position:relative;transform-style:preserve-3d;touch-action:none", a.append(o);
 	let s = document.createElement("div");
-	s.style.cssText = "position:absolute;inset:0;backface-visibility:hidden;overflow:hidden", s.append(r), o.append(s), s.style.borderRadius = "inherit";
+	s.style.cssText = "position:absolute;inset:0;backface-visibility:hidden;overflow:hidden", s.append(r), o.append(s), s.style.borderRadius = "inherit", t.camera && (a.style.perspective = "none", s.style.overflow = "visible");
 	let c, l = document.createElement("div");
 	l.style.cssText = "position:absolute;bottom:6px;left:6px;display:flex;gap:6px;z-index:2;font:12px system-ui";
 	let u = document.createElement("button");
 	u.textContent = "启用倾斜", u.setAttribute("aria-pressed", "false"), l.append(u), e.style.position = "relative", e.replaceChildren(a, l);
-	let d = Z({
+	let d = oe({
 		canvas: r,
 		pixelRatio: Math.min(devicePixelRatio || 1, 2)
 	}), f = new AbortController(), p = f.signal, m = t.layers.some((e) => e.behaviors?.some((e) => e.type === "animation")), h = performance.now(), g = 0, _ = !1, v = 0, y = 0, b = !1, x, S = !1, C = (e) => {
 		u.textContent = e;
 	}, w = () => {
 		_ || (d.setInput({
-			yaw: v,
+			yaw: t.camera && b ? v + 180 : v,
 			pitch: y,
 			time: (performance.now() - h) / 1e3
-		}), i && (o.style.transform = `rotateX(${-y}deg) rotateY(${v + (b ? 180 : 0)}deg)`), d.render());
+		}), i && !t.camera && (o.style.transform = `rotateX(${-y}deg) rotateY(${v + (b ? 180 : 0)}deg)`), d.render());
 	}, T = () => {
 		if (_) return;
 		let n = Math.max(1, e.clientWidth), r = Math.max(1, e.clientHeight), a = t.canvas.width / t.canvas.height, s = Math.min(n, r * a), c = s / a;
@@ -3070,7 +3433,7 @@ async function Q(e, t, n) {
 	};
 	try {
 		if (await d.loadScene(t, n), _) throw Error("Mount removed");
-		if (i?.back) {
+		if (i?.back && !t.camera) {
 			let e = await n(i.back);
 			c = URL.createObjectURL(e);
 			let t = document.createElement("img");
@@ -3143,16 +3506,16 @@ async function Q(e, t, n) {
 	}
 }
 // frontend/viewer/viewer.ts
-async function $(e, t) {
+async function se(e, t) {
 	if (t.size > 0x8000000) throw Error("Package exceeds 128 MiB");
-	let n = 0, r = z(new Uint8Array(await t.arrayBuffer()), { filter: (e) => {
+	let n = 0, r = ee(new Uint8Array(await t.arrayBuffer()), { filter: (e) => {
 		if (n += e.originalSize, n > 268435456 || e.originalSize > 67108864) throw Error("Expanded package too large");
 		return e.name === "manifest.json" || /^assets\/[A-Za-z0-9_./-]+$/.test(e.name);
 	} });
 	if (!r["manifest.json"]) throw Error("Missing manifest.json");
 	let i = JSON.parse(new TextDecoder().decode(r["manifest.json"]));
-	K(i);
-	for (let e of q(i)) if (!r[e]) throw Error("Missing asset: " + e);
-	return Q(e, i, async (e) => new Blob([new Uint8Array(r[e])], { type: /\.webp$/.test(e) ? "image/webp" : /\.jpe?g$/.test(e) ? "image/jpeg" : "image/png" }));
+	W(i);
+	for (let e of G(i)) if (!r[e]) throw Error("Missing asset: " + e);
+	return $(e, i, async (e) => new Blob([new Uint8Array(r[e])], { type: /\.webp$/.test(e) ? "image/webp" : /\.jpe?g$/.test(e) ? "image/jpeg" : "image/png" }));
 }
-export { Q as mountScene, $ as openPackage };
+export { $ as mountScene, se as openPackage };

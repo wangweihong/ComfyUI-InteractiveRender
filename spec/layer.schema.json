@@ -89,6 +89,11 @@
           "type": "number",
           "minimum": -36000,
           "maximum": 36000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -32768,
+          "maximum": 32768
         }
       },
       "required": [],
@@ -291,6 +296,15 @@
           }
         ]
       }
+    },
+    "overflow": {
+      "enum": [
+        "transparent",
+        "clamp"
+      ]
+    },
+    "clipToCard": {
+      "type": "boolean"
     }
   },
   "required": [
