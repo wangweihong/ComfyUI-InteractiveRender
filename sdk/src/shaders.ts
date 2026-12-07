@@ -3,10 +3,11 @@
 export const vertex = `#version 300 es
 out vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}`;
 export const layerFragment = `#version 300 es
-precision highp float;in vec2 uv;out vec4 color;
+precision highp float;in vec2 uv;layout(location=0) out vec4 color;layout(location=1) out vec4 emitted;
 uniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;
 uniform mat3 screenToLayer;uniform float projected,clampOutside;
 uniform float foilStrength,glitterStrength,starsStrength,glareStrength;
+uniform sampler2D previousEmission;uniform float emissionEnabled;
 uniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;
 float cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}
 vec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}
@@ -17,6 +18,7 @@ float sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(
 vec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);
+ vec3 sourceEmission=vec3(0);float sourceLine=0.;
  if(applyCardClip>.5)src*=cardCoverage();
  if(src.a>0.&&(holographic>0.||contour>0.)){
   vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;
@@ -44,16 +46,46 @@ void main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=s
    float line;
    if(hasEmissionMask>.5){vec4 em=texture(emissionMask,q);if(fm>0.)em=mix(em,texture(nextEmissionMask,q),fm);line=em.r*em.a;}
    else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}
-   src.rgb+=(spectrum*.85+vec3(.15))*line*src.a*contour*8.*smoothstep(.025,.42,band);
+   sourceLine=line*src.a;
+   sourceEmission=(spectrum*.85+vec3(.15))*sourceLine*contour*40.*smoothstep(.025,.42,band);
   }
  }
  src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;
- color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));}`;
+ color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));
+ vec4 previousLight=emissionEnabled>.5?texture(previousEmission,uv):vec4(0);
+ emitted=vec4(sourceEmission*opacity+previousLight.rgb*(1.-src.a),sourceLine*opacity+previousLight.a*(1.-src.a));}`;
 export const outputFragment = `#version 300 es
-precision highp float;in vec2 uv;out vec4 color;uniform sampler2D image,bloom;uniform float bloomIntensity;
-uniform sampler2D aperture,backImage;uniform mat3 screenToCard;uniform float cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;
+precision highp float;in vec2 uv;out vec4 color;
+uniform sampler2D image,bloom,bloomWide,emissionTexture,aperture,backImage;
+uniform mat3 screenToCard;
+uniform float bloomIntensity,hdrEnabled,cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;
 vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}
-void main(){float coverage=1.;vec2 q=vec2(0);if(cameraEnabled>.5){if(cardVisible<.5){color=vec4(0);return;}vec3 card=screenToCard*vec3(uv,1);q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);coverage=1.-smoothstep(-aa*.5,aa*.5,distance);if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}if(clipOnOutput<.5)coverage=1.;}vec4 c=texture(image,uv);vec3 glow=bloomIntensity>0.?texture(bloom,uv).rgb*bloomIntensity:vec3(0);float a=clamp(c.a+max(max(glow.r,glow.g),glow.b),0.,1.);color=vec4(srgb(clamp((c.rgb+glow)/max(a,.000001),0.,1.))*a,a)*coverage;}`;
+void main(){
+ float coverage=1.;
+ if(cameraEnabled>.5){
+  if(cardVisible<.5){color=vec4(0);return;}
+  vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;
+  vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));
+  float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;
+  float aa=max(fwidth(distance),.000001);
+  coverage=1.-smoothstep(-aa*.5,aa*.5,distance);
+  if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);
+  if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}
+  if(clipOnOutput<.5)coverage=1.;
+ }
+ vec4 c=texture(image,uv);
+ vec3 base=clamp(c.rgb/max(c.a,.000001),0.,1.);
+ if(hdrEnabled>.5){
+  vec4 emission=texture(emissionTexture,uv);
+  vec3 halo=vec3(0);
+  if(bloomIntensity>0.)halo=(texture(bloom,uv).rgb*.55+texture(bloomWide,uv).rgb*.8)*emission.a*bloomIntensity*.85;
+  vec3 light=emission.rgb*.38+halo;
+  // Reference display mapping AFTER the independent HDR emission and both
+  // bloom scales. Base artwork stays unchanged wherever there is no light.
+  if(any(greaterThan(light,vec3(0))))base=1.-(1.-base)*exp(-max(light,vec3(0)));
+ }
+ color=vec4(srgb(base)*c.a,c.a)*coverage;
+}`;
 export const blurFragment = `#version 300 es
 precision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;
 void main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}`;

@@ -138,6 +138,7 @@
         delete layer.behaviors;
       });
       scene.layers[0].overflow = "clamp";
+      scene.postEffects[0].intensity = 1;
       scene.layers.forEach((layer, index) => {
         const holographic = {
           type: "holographic",

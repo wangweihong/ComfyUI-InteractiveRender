@@ -8,7 +8,8 @@
 | FIX-01 base fidelity | VERIFIED |
 | FIX-02 perspective/clipping | VERIFIED |
 | FIX-03 optical components | VERIFIED (emission/Bloom isolated for FIX-04) |
-| FIX-04–10 | TODO |
+| FIX-04 HDR / dual-scale Bloom | VERIFIED |
+| FIX-05–10 | TODO |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -172,3 +173,38 @@ The existing combined contour still adds emission into base color and clips it. 
 
 ### Acceptance
 PASS for complete optical algorithms and isolated visual comparison. Proceed to FIX-04 to correct combined emission/Bloom mapping before final optical acceptance.
+
+## FIX-04: Independent HDR emission and two-scale Bloom
+
+### Status
+VERIFIED
+
+### Problem
+Emission was added directly to artwork RGB, ordinary bright additive color could be extracted as light, and the final clamp removed contour color/brightness detail. The single blur did not match the reference's near/wide structure.
+
+### Root Cause
+One combined color attachment served incompatible base-color and radiance roles. Alpha was also increased from Bloom brightness. Copying the reference gain 40 alone would have amplified this error.
+
+### Reference Implementation
+Primary `materialFragment` emission ×40, RGBM emission extraction, `blurPass` at half and quarter resolution, `.55/.8` scale weights, and `1-(1-baseLinear)*exp(-(emission*.38+bloom*.85))`. The same kernels, coordinate units and weights are used with validated RGBA16F radiance instead of RGBM quantization. Full-resolution emission supplies the direct light core; Blur alone is computed at the reference's reduced scales.
+
+### Changes
+The existing renderer now uses two float MRT attachments per ping-pong target: base color and visible emission/line coverage. Layer alpha visibility occludes light independently of base composition. Four float blur targets supply half-resolution near and quarter-resolution wide light, recombined only at display mapping. Final blurred light is restricted to visible line coverage, and Bloom never invents surface Alpha. Inactive effects use the exact ordinary sRGB pass. Texture budgets count every attachment, including tiny rounded target sizes; failed partial Bloom allocation is reclaimed before retry.
+
+### Before
+Frozen initial before and `.local/quality/fix03/chromium/` preserve the old combined/clamped contour result.
+
+### After
+`.local/quality/fix04/chromium/<fixture>/<angle>.png`; `.local/p45-fix04-preview.jpg` compares local / before / FIX-03 / FIX-04. `.local/quality/fix04/hdr-probe.json` records actual float framebuffer values and blur support.
+
+### Comparison
+The probe's base remains `[.2158203,.2158203,.2158203]` while independent emission retains `[3.390625,.8828125,2.1171875]`. Final display `[233,177,214]` preserves chroma instead of clipping all channels to white. Near support reaches 11 source pixels; Wide reaches 50 in the recorded probe. Same-size real-image comparisons retain the frame/foreground alignment and clear source details. The remaining primary contact-shadow/partial-alpha differences are visible and not hidden with extra brightness.
+
+### Test Results
+Build/typecheck PASS; Vitest **11 passed**; real ComfyUI pytest **31 passed**. Chromium core/fidelity/projection/HDR selection **20 passed**; completed HDR suite **5 passed**, including float value readback, near/wide support, false-emission rejection, exact disabled-effect fidelity and missing-float failure, complete texture budgets, failed-allocation cleanup/retry. Four real-image angle capture cases **4 passed** and exact interior/exterior geometry **28 passed**. No Firefox rerun.
+
+### Remaining Issues
+The emission visibility rule is ordered source-alpha coverage; combined HDR with every non-normal blend mode has not been visually certified. Material channel compatibility/zero masks and detailed occlusion cases are FIX-05. Hardware/mobile performance remains unverified. Reference shadow/interaction belongs to FIX-06, final workflow defaults to FIX-09.
+
+### Acceptance
+PASS. No intermediate HDR clipping, both reference Bloom scales operate, ordinary color is isolated from light, and source detail is retained. Proceed to FIX-05.

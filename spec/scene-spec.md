@@ -14,7 +14,7 @@ P1: 图层 effects 支持 holographic / contourGlow，intensity [0,3]，每种�
 
 P4.5 holographic 可选光学参数：`foil` 默认 1、`glitter` 默认 .12、`stars` 默认 .65、`glare` 默认 .12，范围均为 [0,3]；总强度仍由 intensity 控制，0 关闭整个效果。这些默认系数来自冻结上游的完整公式；本地主要参考不含星芒，匹配其默认效果时显式设 stars=0。光谱相位与反射光带分别计算；微颗粒和稀疏十字星芒使用固定 UV 网格及视角光带包络，高光使用原版第五次幂衰减。图层只有明确配置该效果才会参与光学计算；材质 mask 限制所有光学分量，已有 Alpha/堆叠保持有效。
 
-postEffects 支持单个 bloom，先在完整图层合成后提取 RGB > 1 的亮区，半分辨率两次 9-tap Gaussian blur，再合成一次。HDR 使用 RGBA16F + EXT_color_buffer_float，缺失则明确报错；没有静默 LDR 降级。当前显示映射为线性夹取到 [0,1] 后编码 sRGB，不宣称与原 Holo Card RGBM/多尺度映射逐像素一致。
+postEffects 支持单个 bloom。HDR 使用两个独立 RGBA16F MRT 附件保存线性基础颜色与发光/可见轮廓覆盖率；发光不混入基础颜色，也不把普通叠加亮色误当作发光。一次场景后处理从可见发光提取 RGB > 1，执行 half-resolution Near Bloom（1.2/1.2 texel）和 quarter-resolution Wide Bloom（5/2.5 source texel），均为原版 9-tap Gaussian；权重 .55/.8，最终映射为 `1-(1-baseLinear)*exp(-(emission*.38+bloom*.85))`。Bloom受可见轮廓覆盖率约束，不以增加 Alpha 制造光晕。RGBA16F 是经过运行验证的 RGBM 等效 HDR 表示，保留 >1 值；积极启用的 HDR/Bloom 要求 EXT_color_buffer_float，缺失明确失败，没有静默降级。所有效果为 0 时保留普通图像附件与精确保真，不要求浮点扩展。
 
 presentation 是可选展示元数据：card/cornerRadius/maxRotation/back。旧 2D 场景的 CSS 倾斜/翻面由共享宿主处理。指定 camera 时，SDK 统一投影图层、Alpha aperture 和背面，宿主不再重复 CSS 投影。Renderer 仍无人物/背景/边框等图层 ID 分支。
 

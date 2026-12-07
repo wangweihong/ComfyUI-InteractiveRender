@@ -10,7 +10,10 @@ import { evaluateLayer } from "./behavior";
 import { perspective, planeUV } from "./projection";
 import { vertex, layerFragment, outputFragment, blurFragment } from "./shaders";
 type Texture = { texture: WebGLTexture; width: number; height: number };
-type Target = Texture & { framebuffer: WebGLFramebuffer };
+type Target = Texture & {
+  framebuffer: WebGLFramebuffer;
+  emission?: WebGLTexture;
+};
 export function createRenderer({
   canvas,
   pixelRatio = 1,
@@ -88,7 +91,17 @@ export function createRenderer({
     ts.forEach((t) => {
       gl!.deleteFramebuffer(t.framebuffer);
       gl!.deleteTexture(t.texture);
+      if (t.emission) gl!.deleteTexture(t.emission);
     });
+  }
+  function targetBytes(w: number, h: number, floating: boolean) {
+    if (!floating) return w * h * 8;
+    return (
+      w * h * 32 +
+      16 *
+        (Math.max(1, Math.round(w / 2)) * Math.max(1, Math.round(h / 2)) +
+          Math.max(1, Math.round(w / 4)) * Math.max(1, Math.round(h / 4)))
+    );
   }
   function resize(width: number, height: number) {
     alive();
@@ -99,7 +112,7 @@ export function createRenderer({
     if (
       w > gl!.getParameter(gl!.MAX_TEXTURE_SIZE) ||
       h > gl!.getParameter(gl!.MAX_TEXTURE_SIZE) ||
-      w * h * (hdr ? 40 : 8) + sourceBytes > maxTextureBytes
+      targetBytes(w, h, hdr) + sourceBytes > maxTextureBytes
     )
       throw Error("Render size exceeds texture budget");
     if (canvas.width === w && canvas.height === h && targets.length) return;
@@ -107,8 +120,17 @@ export function createRenderer({
     try {
       for (let i = 0; i < 2; i++) {
         const t = newTexture();
-        const f = gl!.createFramebuffer()!;
-        const target = { texture: t, framebuffer: f, width: w, height: h };
+        const f = gl!.createFramebuffer();
+        if (!f) {
+          gl!.deleteTexture(t);
+          throw Error("Framebuffer allocation failed");
+        }
+        const target: Target = {
+          texture: t,
+          framebuffer: f,
+          width: w,
+          height: h,
+        };
         next.push(target);
         gl!.texImage2D(
           gl!.TEXTURE_2D,
@@ -131,6 +153,32 @@ export function createRenderer({
           gl!.TEXTURE_2D,
           t,
           0,
+        );
+        if (hdr) {
+          target.emission = newTexture();
+          gl!.texImage2D(
+            gl!.TEXTURE_2D,
+            0,
+            gl!.RGBA16F,
+            w,
+            h,
+            0,
+            gl!.RGBA,
+            gl!.HALF_FLOAT,
+            null,
+          );
+          gl!.framebufferTexture2D(
+            gl!.FRAMEBUFFER,
+            gl!.COLOR_ATTACHMENT1,
+            gl!.TEXTURE_2D,
+            target.emission,
+            0,
+          );
+        }
+        gl!.drawBuffers(
+          hdr
+            ? [gl!.COLOR_ATTACHMENT0, gl!.COLOR_ATTACHMENT1]
+            : [gl!.COLOR_ATTACHMENT0],
         );
         if (
           gl!.checkFramebufferStatus(gl!.FRAMEBUFFER) !==
@@ -165,7 +213,7 @@ export function createRenderer({
       validateScene(value);
       const m = structuredClone(value),
         nextHDR =
-          !!m.postEffects?.length ||
+          !!m.postEffects?.some((e) => e.intensity > 0) ||
           m.layers.some((l) =>
             l.effects?.some((e) => e.type === "contourGlow" && e.intensity > 0),
           );
@@ -200,7 +248,7 @@ export function createRenderer({
               throw Error("Texture too large: " + path);
             bytes += image.width * image.height * 4;
             if (
-              bytes + canvas.width * canvas.height * (nextHDR ? 40 : 8) >
+              bytes + targetBytes(canvas.width, canvas.height, nextHDR) >
               maxTextureBytes
             )
               throw Error("Texture memory budget exceeded");
@@ -300,6 +348,7 @@ export function createRenderer({
         rgba[3],
       );
       gl.clear(gl.COLOR_BUFFER_BIT);
+      if (hdr) gl.clearBufferfv(gl.COLOR, 1, new Float32Array([0, 0, 0, 0]));
       const cameraState = manifest.camera
         ? perspective(manifest, input, canvas.width / canvas.height)
         : undefined;
@@ -342,6 +391,8 @@ export function createRenderer({
       );
       gl.uniform1i(uniform(layer, "image"), 0);
       gl.uniform1i(uniform(layer, "previous"), 1);
+      gl.uniform1i(uniform(layer, "previousEmission"), 8);
+      gl.uniform1f(uniform(layer, "emissionEnabled"), hdr ? 1 : 0);
       gl.uniform2f(
         uniform(layer, "canvasSize"),
         manifest.canvas.width,
@@ -431,6 +482,7 @@ export function createRenderer({
         );
         bind(t.texture);
         bind(targets[current].texture, 1);
+        bind(targets[current].emission ?? t.texture, 8);
         const dest = 1 - current;
         gl.bindFramebuffer(gl.FRAMEBUFFER, targets[dest].framebuffer);
         gl.uniform2f(uniform(layer, "imageSize"), t.width, t.height);
@@ -448,50 +500,71 @@ export function createRenderer({
           : (manifest.postEffects?.[0]?.intensity ?? 0);
       if (bloomIntensity > 0) {
         if (!bloomTargets.length) {
-          for (let i = 0; i < 2; i++) {
-            const texture = newTexture(),
-              framebuffer = gl.createFramebuffer()!;
-            const w = Math.max(1, Math.round(canvas.width / 2)),
-              h = Math.max(1, Math.round(canvas.height / 2));
-            const t = { texture, framebuffer, width: w, height: h };
-            bloomTargets.push(t);
-            gl.texImage2D(
-              gl.TEXTURE_2D,
-              0,
-              gl.RGBA16F,
-              w,
-              h,
-              0,
-              gl.RGBA,
-              gl.HALF_FLOAT,
-              null,
-            );
-            gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-            gl.framebufferTexture2D(
-              gl.FRAMEBUFFER,
-              gl.COLOR_ATTACHMENT0,
-              gl.TEXTURE_2D,
-              texture,
-              0,
-            );
-            if (
-              gl.checkFramebufferStatus(gl.FRAMEBUFFER) !==
-              gl.FRAMEBUFFER_COMPLETE
-            )
-              throw Error("Bloom framebuffer unavailable");
+          try {
+            for (let i = 0; i < 4; i++) {
+              const texture = newTexture(),
+                framebuffer = gl.createFramebuffer();
+              if (!framebuffer) {
+                gl.deleteTexture(texture);
+                throw Error("Bloom framebuffer allocation failed");
+              }
+              const factor = i < 2 ? 2 : 4;
+              const w = Math.max(1, Math.round(canvas.width / factor)),
+                h = Math.max(1, Math.round(canvas.height / factor));
+              const t = { texture, framebuffer, width: w, height: h };
+              bloomTargets.push(t);
+              gl.texImage2D(
+                gl.TEXTURE_2D,
+                0,
+                gl.RGBA16F,
+                w,
+                h,
+                0,
+                gl.RGBA,
+                gl.HALF_FLOAT,
+                null,
+              );
+              gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+              gl.framebufferTexture2D(
+                gl.FRAMEBUFFER,
+                gl.COLOR_ATTACHMENT0,
+                gl.TEXTURE_2D,
+                texture,
+                0,
+              );
+              if (
+                gl.checkFramebufferStatus(gl.FRAMEBUFFER) !==
+                gl.FRAMEBUFFER_COMPLETE
+              )
+                throw Error("Bloom framebuffer unavailable");
+            }
+          } catch (error) {
+            dropTargets(bloomTargets);
+            bloomTargets = [];
+            throw error;
           }
         }
         gl.useProgram(blur);
         gl.uniform1i(uniform(blur, "image"), 0);
-        for (let i = 0; i < 2; i++) {
+        for (let i = 0; i < 4; i++) {
           const dest = bloomTargets[i];
           gl.bindFramebuffer(gl.FRAMEBUFFER, dest.framebuffer);
           gl.viewport(0, 0, dest.width, dest.height);
-          bind(i === 0 ? targets[current].texture : bloomTargets[0].texture);
+          bind(
+            i === 0 ? targets[current].emission! : bloomTargets[i - 1].texture,
+          );
           gl.uniform2f(
             uniform(blur, "stepSize"),
-            i === 0 ? 2 / canvas.width : 0,
-            i === 1 ? 2 / canvas.height : 0,
+            i === 0
+              ? 1.2 / bloomTargets[0].width
+              : i === 2
+                ? 5 / bloomTargets[1].width
+                : 0,
+            i === 1
+              ? 1.2 / bloomTargets[0].height
+              : i === 3
+                ? 2.5 / bloomTargets[2].height
+                : 0,
           );
           gl.uniform1f(uniform(blur, "extract"), i === 0 ? 1 : 0);
           gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -508,6 +581,14 @@ export function createRenderer({
       gl.uniform1i(uniform(output, "bloom"), 1);
       gl.uniform1f(uniform(output, "bloomIntensity"), bloomIntensity);
       gl.uniform1i(uniform(output, "image"), 0);
+      bind(hdr ? targets[current].emission! : targets[current].texture, 4);
+      bind(
+        bloomIntensity > 0 ? bloomTargets[3].texture : targets[current].texture,
+        5,
+      );
+      gl.uniform1i(uniform(output, "emissionTexture"), 4);
+      gl.uniform1i(uniform(output, "bloomWide"), 5);
+      gl.uniform1f(uniform(output, "hdrEnabled"), hdr ? 1 : 0);
       gl.uniform1f(uniform(output, "cameraEnabled"), cameraState ? 1 : 0);
       gl.uniform1f(uniform(output, "clipOnOutput"), mixedClipping ? 0 : 1);
       gl.uniform1f(uniform(output, "cardVisible"), cardUV ? 1 : 0);

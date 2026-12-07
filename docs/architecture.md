@@ -10,7 +10,7 @@ Scene Spec 是公共边界。Python 节点、Exporter、TypeScript SDK 只依赖
 - scene/、nodes/：小型描述对象采用分支复制；图像只在入口转成哈希文件引用。
 - exporters/：安全 JSON/HTML、离线字节 Resolver、只含实际引用资源的 ZIP。
 
-普通图像场景使用 SRGB8_ALPHA8 中间缓冲：Shader 在线性预乘空间合成，附件写入编码、采样自动解码，避免低亮度线性 RGBA8 量化丢失。HDR 场景使用 RGBA16F；浮点附件能力缺失时明确失败。ComfyUI RGBA IMAGE 保留内嵌 Alpha，可选 MASK 与其相乘，不能复活已透明像素。Bloom 目前仍是全部图层合成后的一次半分辨率分离模糊；双尺度/独立 Emission 将在 FIX-04 处理。
+普通图像场景使用 SRGB8_ALPHA8 中间缓冲：Shader 在线性预乘空间合成，附件写入编码、采样自动解码，避免低亮度线性 RGBA8 量化丢失。HDR 场景使用 RGBA16F MRT，独立累积基础色与发光/可见轮廓；浮点附件能力缺失时明确失败，效果全关闭则不要求此扩展。ComfyUI RGBA IMAGE 保留内嵌 Alpha，可选 MASK 与其相乘，不能复活已透明像素。全局 Bloom 复用原版半/四分之一分辨率双尺度 9-tap Gaussian、.55/.8 权重及最终指数映射；Blur 后再次按可见轮廓限制，不改变像素覆盖 Alpha。预算包括两个 MRT ping-pong 目标的所有附件和四个 Bloom 目标；部分分配失败会回收并可重试。
 
 素材源是 Image 或 Sequence；帧由 angle 或 time 选择。Source、Behavior、Material 相互独立，Renderer 没有 character/background/frame 等名称判断。辅助帧与 Source 同步。资产相对路径、场景 JSON 与宿主 Blob Resolver 使内容脱离生产工具运行。
 
