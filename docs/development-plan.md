@@ -18,4 +18,4 @@ Subsequent user direction: **defer the human-photography/VLM branch** and contin
 3. Per-layer holographic masks/contours, blend modes, scene Bloom, optional card presentation/input adapters. Gate seven layers and masked optical effects.
 4. Shared sequence source, angle/time drivers, flip/crossfade/stripe, synchronized masks, memory budget. Gate three-frame costume and shared sixteen-frame angle/time examples.
 
-Use pytest, Vitest and Playwright Chromium/Firefox. Real mobile sensors/Safari must remain unverified without devices. Do not claim support from implementation alone. Record tests, performance methodology and limitations in progress.md.
+Use pytest, Vitest and appropriate browser tests. The active P4.5 user-directed pass uses Chromium only; historical Firefox checks do not require a rerun. Real mobile sensors/Safari must remain unverified without devices. Do not claim support from implementation alone. Record tests, performance methodology and limitations in progress.md.

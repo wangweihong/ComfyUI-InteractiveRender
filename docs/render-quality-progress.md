@@ -14,7 +14,7 @@
 | FIX-07 lenticular | VERIFIED |
 | FIX-08 host / export parity | VERIFIED |
 | FIX-09 real workflows | VERIFIED (selected illustration scope) |
-| FIX-10 final regression / owner visual review | IN_PROGRESS |
+| FIX-10 final regression / owner visual review | IMPLEMENTED (automation VERIFIED; owner review pending) |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -354,3 +354,44 @@ PASS for selected real workflows. Anime832×1232 and realistic944×1680 remain n
 The first complete Chromium sweep had50 pass/1 fail: a69MiB native16-frame HTML remained loading beyond the unchanged5-second readiness assertion. Isolated profiling counted48 string-to-Uint8Array conversions,54,066,404 bytes and2672.2ms in the per-byte callback, total5809ms to ready. This was startup overhead, not a failed pixel/sequence assertion.
 
 The HTML exporter now feature-detects native Uint8Array.fromBase64 and uses a direct byte loop fallback. Export cache identity includes the Python HTML source as well as the host bundle. No texture dimensions/compression/data changed. Full pytest45 passed; all five real-export browser cases passed, including both decoder paths at the original readiness assertion: native3234ms, fallback3413ms, zero per-byte callbacks and identical complete1024×1536 Canvas hashes. Keep original failed sweep and load-before.json, add decoders.json. A final full sweep follows this correction; no timeout or fidelity threshold was widened.
+
+
+## FIX-10: Complete desktop regression and review artifacts
+
+### Status
+IMPLEMENTED — automated desktop gate VERIFIED; final owner visual review remains pending. P4.5 is not closed and P5 is not started.
+
+### Problem / Root Cause
+Old functional gates did not compare real optical quality. Final checks must retain frozen before/reference artifacts, exercise actual production workflows and distinguish GPU rendering completion from command submission.
+
+### Reference Implementation / Changes
+No further shader/scene changes in this step. Added repeatable full-resolution comparison/SSIM review index and paired rendering benchmarks. SSIM is auxiliary, with explicit full-resolution11×11 Gaussian/sigma1.5, population moments, valid-border and common-alpha-stage rules; no score threshold. Method attribution: https://ece.uwaterloo.ca/~z70wang/research/ssim/ . The final HTML startup correction above was necessary after a real full-sweep failure; original assertion remains unchanged.
+
+### Before / After / Comparison
+Open `.local/quality/index.html` (served at http://127.0.0.1:8799/.local/quality/index.html). It links all nine real exports, same-trajectory interaction video, before/after lens boundaries, full-resolution four-engine angle sheets/diffs and raw data. `tests/visual/comparison/index.html` contains28 complete angle sheets; original baseline bytes are retained. Real production screenshots are under `.local/quality/fix09/`, including three visible viewer screenshots and21 fixed-angle Canvas proofs. Actual app-browser front and real back were inspected, and the front tab was retained.
+
+Full-resolution seven-angle mean SSIM against primary: anime before0.30710 → after0.99054; wide illustration0.34467 →0.99125; realistic-style0.49737 →0.99566. These include geometric/material differences and common dark stage, and do not certify optics on their own. Earlier independent base-color/alpha, isolated components, float-light probes, coverage/occlusion, geometry and visual inspection provide separate evidence. Primary RGBM/encoded shadows versus generic float/linear composition retain small differences, so no claim of exact primary-renderer pixels.
+
+### Test Results
+Final build/typecheck PASS; root Vitest19 passed; independent SDK11 passed; real ComfyUI pytest45 passed. Complete Chromium52 passed (6.4min), followed by the complete frozen-reference visual18 passed (4.2min):4 real fixtures ×4 engines ×7 angles,112 fixed views with repeated-draw equality, plus component isolation and source integrity. Geometry28 cases passed with exact opaque interiors/transparent exteriors; only the predefined one-raster-pixel boundary is excluded, with diagnostics retained. No assertion, source resolution or baseline was weakened. Final command logs are `.local/p45-fix10-*`; verification.json records counts, commit, scope and open review.
+
+Resource gates include balanced GPU objects on scene switches/dispose/aborted mounts, complete FBO+texture budgets, rejected partial allocation/retry cleanup, no blank sequence frames, exact reverse scans, no static RAF, no duplicate12fps GPU renders and hidden-document suspension. Active effects missing float support fail explicitly. Actual ComfyUI full-extension anime and animated UI cases passed separately; the full automated matrix uses the documented core+own extension test profile. No additional Firefox pass was made.
+
+### Performance
+Paired sequential contexts measure render + GPU completion through synchronous one-pixel readback. gl.finish alone initially reported implausible0–0.2ms software timings; those command-submission results were rejected and preserved as performance-rejected-finish-only.json. Adding actual readback and nonblank-alpha assertions produced the results below, with all GL errors0. No fake FPS is inferred.
+
+| Profile / scene | Original primary median / p95 | Frozen before median / p95 | Current median / p95 |
+|---|---|---|---|
+| SwiftShader, five-layer320×480 | — |26.0 /29.9ms |44.0 /51.9ms |
+| SwiftShader, real1280×1895 |264.2 /290.6ms |367.7 /388.1ms |1185.6 /1257.8ms |
+| RTX5090D, five-layer320×480 | — |0.10 /1.30ms |0.20 /0.50ms |
+| RTX5090D, real1280×1895 |0.90 /3.00ms |0.30 /0.50ms |0.60 /2.50ms |
+| RTX5090D, native16-frame1024×1536 | — | — |0.35 /1.50ms |
+
+Physical profile is Chromium159 / ANGLE NVIDIA OpenGL4.5 / driver595.58.03, explicitly disabling software fallback. Legacy and16-frame samples use10 warmup +100 measured frames; full-resolution real comparison uses3 warmup +15 measured frames. Complete sRGB storage, float MRT and explicit shadow planes have a substantial SwiftShader cost; software rendering performance is **not** accepted as equivalent to the mature primary. The tested RTX5090D render budget is below the local primary in this sample, while the frozen before does less work and remains faster. These are limited render/sync measurements, not sustained UI FPS, other-device guarantees or a long stress run. Both profiles are visible in the report.
+
+### Remaining Issues
+Owner must confirm the actual artistic result; automated scores cannot replace that review. Real phone sensors/Safari/other GPUs and long-duration physical stress remain unverified. Advanced non-normal HDR material combinations have not all been visually certified. Original anime/realistic source-size limits and camera-animation provenance remain as documented in FIX-09. Human photography/VLM branch is deferred; failed portrait layers are not accepted artifacts.
+
+### Acceptance
+PASS for completed desktop engineering, functional/visual regression, portable exports and the measured RTX5090D performance profile. Final owner visual gate OPEN; keep P4.5 IN_PROGRESS until reviewed. No new advanced node, second product renderer or P5 work was introduced.

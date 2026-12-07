@@ -4,6 +4,12 @@
 
 Phase 0–4 的桌面基线已完成实际验收。18 个节点、9 个完整工作流、通用 Scene Manifest、离线 HTML/Scene ZIP、自包含 ZIP Viewer 均已提供。完整扩展环境的兼容性与设备限制见 [验收记录](docs/progress.md)，不宣称移动端硬件已验证。
 
+## P4.5 真实素材修复
+
+当前以本地成熟 ComfyUI-HoloCard 对照修复，新增九套[真实素材工作流](examples/README-real.md)，保留原几何回归示例。本机刷新页面后进入 **002 i2i / 交互式引擎 / 真实素材**。三种插画闪卡、局部镭射、视差、透明主体及1024×1536光栅/动画均有实际导出；真人生成分支按用户指示暂缓。
+
+最新状态与未验收项目见[质量记录](docs/render-quality-progress.md)。功能测试通过不等于素材所有者已经确认最终视觉效果；RTX5090D 的渲染耗时已实测；其他GPU和真实手机仍需另行验收。
+
 ## 从 GitHub 安装
 
 在 ComfyUI 的 `custom_nodes` 目录执行：
@@ -49,7 +55,7 @@ Load Image → IR Image Layer → Transform/Parallax/Effect → IR Merge Layers 
 
 Merge 顺序为已有 layers 集合 → layer → 可选 next_layer，可串联任意数量（本版本 Schema 上限 256 层）。效果节点复制描述，不修改上游对象，不反复复制 Tensor。
 
-Image Layer 仅接受 B=1；Sequence Layer 接受最多 256 帧。mask_mode 默认 inverted_alpha，匹配 Load Image 的反转 Alpha；数值直接作为覆盖率时选择 alpha。不连接 Mask 则不透明。Mask 尺寸错误默认报错；Load Image 无 Alpha 的 64×64 全零默认 Mask 在 inverted_alpha 下被明确识别为不透明。该路径已通过本地真实 JPEG → LoadImage → IR 节点验证。
+Image Layer 仅接受 B=1；Sequence Layer 接受最多 256 帧。mask_mode 默认 inverted_alpha，匹配 Load Image 的反转 Alpha；数值直接作为覆盖率时选择 alpha。不连接 Mask 时保留 IMAGE 自带 Alpha，RGB 默认不透明。Mask 尺寸错误默认报错；Load Image 无 Alpha 的 64×64 全零默认 Mask 在 inverted_alpha 下被明确识别为不透明。该路径已通过本地真实 JPEG → LoadImage → IR 节点验证。
 
 稳定 PNG 保存到 output/interactive-render/assets，以内容哈希去重；HTML 和 ZIP 保存到 output/interactive-render/exports，附加唯一后缀防止覆盖。本机 output 对应 `/media/wwhvw/备份/comfyui/output`。缓存素材不自动删除，清理前应确保旧执行缓存不再引用它们。
 
@@ -60,7 +66,7 @@ Image Layer 仅接受 B=1；Sequence Layer 接受最多 256 帧。mask_mode 默�
 - web/viewer/index.html：自包含 ZIP Viewer，可直接双击打开，再选择 Scene ZIP；不需要 ComfyUI 或额外 HTTP 服务。
 - sdk/dist：独立 ES module、IIFE、TypeScript 声明文件。宿主传入 AssetResolver 与输入，不依赖 ComfyUI。
 
-SDK 采用 WebGL2。HDR/Contour/Bloom 需要 EXT_color_buffer_float，缺失时明确报错。序列完整预加载，默认纹理预算 256 MiB，超限失败。当前没有视频、独立文字、深度贴图、系统壁纸安装或自动 WebGL context 恢复。
+SDK 采用 WebGL2。HDR/Contour/Bloom 需要 EXT_color_buffer_float，缺失时明确报错。序列完整预加载，SDK 默认纹理预算 256 MiB，共享桌面 Viewer 明确使用 512 MiB，超限失败。当前没有视频、独立文字、深度贴图、系统壁纸安装或自动 WebGL context 恢复。
 
 ## 开发与验证
 

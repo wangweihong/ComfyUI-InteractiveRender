@@ -2,7 +2,9 @@
 
 ## Current Phase
 
-P4.5 渲染质量修复 **IN_PROGRESS**：用户指出真实素材闪卡/光栅卡效果不合格，原 Phase 0–4 的 VERIFIED 仅代表原功能 Gate，不能作为视觉质量通过。按 [P4.5 计划](render-quality-plan.md) 和 [逐项证据](render-quality-progress.md) 执行；FIX-00 完成前不推进依赖修复。用户确认以本地成熟 ComfyUI-HoloCard 为主要视觉基线，GitHub 原版作补充；缺少的真人卡素材按用户指定 VLM/Qwen2.1 工作流生成。P5 继续暂停。
+P4.5 渲染质量修复 **IN_PROGRESS（工程及桌面自动化已完成，待最终人工视觉确认）**。FIX-00～09 VERIFIED；FIX-10 已完成52项Chromium、18项冻结视觉、28项几何、45项pytest、19项Vitest及11项独立SDK检查。九套真实素材工作流已安装到“002 i2i/交互式引擎/真实素材”。主要基线为本地成熟HoloCard，真人/VLM暂缓，本轮仅Chromium。RTX5090D物理GPU渲染耗时已测；SwiftShader路径显著较慢，其他GPU/手机仍未验收。详见[逐项质量证据](render-quality-progress.md)和[真实工作流说明](../examples/README-real.md)。P5继续暂停。
+
+以下 Phase0–4 数字与Firefox兼容性为历史记录，不替代上述最新P4.5质量结论。
 
 2026-12-07（Asia/Shanghai），0.1.0 本地预览版。Phase 0–4 的实现与桌面基线 Gate VERIFIED；Phase 5/P2 TODO，未启动。
 
@@ -91,4 +93,4 @@ Chromium 159 / ANGLE Vulkan SwiftShader；320×480、5 层；10 帧预热、100 
 
 ## Next Phase
 
-当前交付 0.1.0 桌面预览版与可审阅测试报告。后续先解决完整扩展 Firefox 兼容及真实设备验证；再根据实际需求决定 Phase 5。暂不开发 Android WallpaperService、桌面宿主、Studio 或服务端系统。
+先审阅真实素材视觉结果；P4.5最终人工Gate仍开放。按用户当前方向保留Chromium验证，不追加Firefox检查。其他设备、更多HDR混合与长时间压力测试按实际需求再进行；P5不启动。

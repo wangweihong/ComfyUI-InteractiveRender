@@ -13,7 +13,7 @@ SOURCES = [
     ("Local Holo Card (primary reference)", "reference/captures/local"),
     ("Upstream shader (supplemental, no viewer flip)", "reference/captures/upstream"),
     ("InteractiveRender BEFORE (frozen)", "baseline/interactive-render/captures"),
-    ("InteractiveRender CURRENT (not yet repaired)", "actual"),
+    ("InteractiveRender AFTER (current repairs)", "actual"),
 ]
 sections = []
 parser = argparse.ArgumentParser(description=__doc__)
@@ -44,5 +44,5 @@ for browser in [args.browser]:
             sections.append(f'<h2>{html.escape(str(relative))}</h2><p>Current differs from before: {changed}. Host projection, optical parameter and aperture differences are included. Not an SSIM or visual acceptance gate.</p><a href="{relative.with_suffix("").as_posix()}/comparison.png"><img loading="lazy" src="{relative.with_suffix("").as_posix()}/comparison.png"></a>')
 out = ROOT / "comparison/index.html"
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text('<!doctype html><meta charset="utf-8"><title>P4.5 baseline comparison</title><style>body{background:#141a23;color:#eee;font:16px system-ui;margin:24px}img{width:100%;height:auto}h2{margin-top:48px}</style><h1>P4.5 baseline — no renderer repair claimed</h1><p>Same source textures and output resolution. Local reference uses its perspective camera; InteractiveRender uses shipped defaults and its existing CSS host model. The public spec cannot yet represent equivalent camera/material parameters. Upstream captures are shader-only; its 180° image is not a viewer backside test. Original images remain local and are not cleared or published.</p>' + '\n'.join(sections))
+out.write_text('<!doctype html><meta charset="utf-8"><title>P4.5 full-resolution comparison</title><style>body{background:#141a23;color:#eee;font:16px system-ui;margin:24px}img{width:100%;height:auto}h2{margin-top:48px}</style><h1>P4.5 original / before / after</h1><p>Same source textures and output resolution. Local reference and repaired renderer use equivalent perspective/depth/material settings. The frozen before retains its original flat-host behavior, which could not express that camera. Upstream captures are shader-only; its 180° image is not a viewer backside test. Original images remain local and are not cleared or published.</p>' + '\n'.join(sections))
 print(out, f"({len(sections)} comparisons)")
