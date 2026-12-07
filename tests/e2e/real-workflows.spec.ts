@@ -27,7 +27,7 @@ for (const [name, fixture] of pairs)
       height = Math.round((width * info.height) / info.width);
     const target = resolve(`.local/quality/fix09/${fixture}`);
     mkdirSync(target, { recursive: true });
-    await page.screenshot({path:target+"/viewer.png"});
+    await page.screenshot({ path: target + "/viewer.png" });
     for (const [label, yaw, pitch] of [
       ["front", 0, 0],
       ["left", -15, 0],
@@ -115,4 +115,55 @@ test("FIX-09 real material, parallax, detail and shared sequence exports all run
     JSON.stringify(rows, null, 2),
   );
   await context.close();
+});
+
+// Native-size exports retain the same five-second readiness assertion on both
+// decoder paths. This catches the former per-byte callback startup cost.
+test("FIX-10 native and fallback base64 loading preserve pixels and avoid per-byte callbacks", async ({
+  browser,
+}) => {
+  test.setTimeout(60000);
+  const rows = [];
+  let expected: string | undefined;
+  for (const fallback of [false, true]) {
+    const context = await browser.newContext({ offline: true }),
+      page = await context.newPage();
+    await page.addInitScript((fallback) => {
+      window["decodeCalls"] = 0;
+      const from = Uint8Array.from;
+      Uint8Array.from = function (...args: any[]) {
+        if (typeof args[0] === "string") window["decodeCalls"]++;
+        return from.apply(this, args);
+      };
+      if (fallback)
+        Object.defineProperty(Uint8Array, "fromBase64", {
+          value: undefined,
+          configurable: true,
+        });
+    }, fallback);
+    const start = Date.now();
+    await page.goto(
+      "file://" + resolve(".local/acceptance/07_animated_card_real.html"),
+    );
+    await expect(page.locator("canvas[data-ready=true]")).toBeAttached();
+    const loadingMs = Date.now() - start;
+    const output = await page.evaluate(() => {
+      const m = window["irMounted"];
+      m.renderer.resize(1024, 1536);
+      m.renderer.setInput({ yaw: 0, pitch: 0, time: 0 });
+      m.renderer.render();
+      return { image: m.canvas.toDataURL(), callbacks: window["decodeCalls"] };
+    });
+    expect(output.callbacks).toBe(0);
+    const hash = createHash("sha256").update(output.image).digest("hex");
+    if (expected) expect(hash).toBe(expected);
+    expected = hash;
+    rows.push({ fallback, loadingMs, hash, callbacks: output.callbacks });
+    await context.close();
+  }
+  mkdirSync(".local/quality/fix10", { recursive: true });
+  writeFileSync(
+    ".local/quality/fix10/decoders.json",
+    JSON.stringify(rows, null, 2),
+  );
 });

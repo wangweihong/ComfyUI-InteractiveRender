@@ -14,7 +14,7 @@
 | FIX-07 lenticular | VERIFIED |
 | FIX-08 host / export parity | VERIFIED |
 | FIX-09 real workflows | VERIFIED (selected illustration scope) |
-| FIX-10 final regression / owner visual review | TODO |
+| FIX-10 final regression / owner visual review | IN_PROGRESS |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -347,3 +347,10 @@ Failures retained: first runtime folder write lacked permission under container-
 
 ### Remaining Issues / Acceptance
 PASS for selected real workflows. Anime832×1232 and realistic944×1680 remain native below1024 width; neither was enlarged and called higher-resolution source art. Game-style source2456×1296 remains wide. Three discrete padded1024×1536 illustration images and the native-pixel1024×1536×16 camera-animation sequence cover the larger canvas requirement. Not a generated16-pose character animation. Owner's final visual approval, physical GPU performance and real phones remain open; no P5. Current actual HTML was also inspected in the visible Chromium-based app browser, including its real back, and the front preview tab is retained.
+
+
+### FIX-10 discovered export-startup repair (FIX-08 follow-up)
+
+The first complete Chromium sweep had50 pass/1 fail: a69MiB native16-frame HTML remained loading beyond the unchanged5-second readiness assertion. Isolated profiling counted48 string-to-Uint8Array conversions,54,066,404 bytes and2672.2ms in the per-byte callback, total5809ms to ready. This was startup overhead, not a failed pixel/sequence assertion.
+
+The HTML exporter now feature-detects native Uint8Array.fromBase64 and uses a direct byte loop fallback. Export cache identity includes the Python HTML source as well as the host bundle. No texture dimensions/compression/data changed. Full pytest45 passed; all five real-export browser cases passed, including both decoder paths at the original readiness assertion: native3234ms, fallback3413ms, zero per-byte callbacks and identical complete1024×1536 Canvas hashes. Keep original failed sweep and load-before.json, add decoders.json. A final full sweep follows this correction; no timeout or fidelity threshold was widened.

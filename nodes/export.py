@@ -35,10 +35,10 @@ class IRExportHTML:
 
     @classmethod
     def IS_CHANGED(cls, **kwargs):
-        # A rebuilt host must invalidate cached HTML even when scene inputs are unchanged.
+        # Rebuilt hosts and exporter changes must invalidate unchanged scene caches.
         bundle = Path(__file__).resolve().parents[1] / "web/lib/host.global.js"
         return (
-            hashlib.sha256(bundle.read_bytes()).hexdigest()
+            hashlib.sha256(bundle.read_bytes() + b"\0" + (Path(__file__).resolve().parents[1] / "exporters/html.py").read_bytes()).hexdigest()
             if bundle.exists()
             else "missing-host"
         )

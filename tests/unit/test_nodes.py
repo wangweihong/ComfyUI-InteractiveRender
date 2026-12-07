@@ -172,3 +172,13 @@ def test_float_controls_never_round_calibrated_geometry_or_optics():
             for name, config in group.items():
                 if isinstance(config, tuple) and config[0] == "FLOAT":
                     assert config[1]["round"] is False, (cls.__name__, name)
+
+
+def test_html_cache_invalidates_when_exporter_changes_without_sdk_rebuild(monkeypatch):
+    from pathlib import Path
+    from interactive_render.nodes.export import IRExportHTML
+    initial = IRExportHTML.IS_CHANGED()
+    read = Path.read_bytes
+    exporter = Path(__file__).resolve().parents[2]/"exporters/html.py"
+    monkeypatch.setattr(Path, "read_bytes", lambda path: read(path) + (b"\n# exporter changed" if path == exporter else b""))
+    assert IRExportHTML.IS_CHANGED() != initial
