@@ -1,0 +1,274 @@
+{
+  "version": "1.0",
+  "name": "Calibrated layered holographic card",
+  "canvas": {
+    "width": 832,
+    "height": 1232,
+    "background": "#00000000"
+  },
+  "layers": [
+    {
+      "id": "background",
+      "source": {
+        "type": "image",
+        "path": "assets/background.png"
+      },
+      "transform": {
+        "position": [
+          416.0,
+          616.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "z": -119.80799999999999
+      },
+      "overflow": "clamp",
+      "clipToCard": true,
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 1.0,
+          "foil": 1.0,
+          "glitter": 0.12,
+          "stars": 0.0,
+          "glare": 0.12
+        }
+      ]
+    },
+    {
+      "id": "shadow_subject",
+      "source": {
+        "type": "image",
+        "path": "assets/subject.png"
+      },
+      "transform": {
+        "position": [
+          430.37696,
+          637.56544
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "z": -119.392
+      },
+      "overflow": "transparent",
+      "clipToCard": true,
+      "blendMode": "normal",
+      "effects": [
+        {
+          "type": "shadow",
+          "intensity": 0.32,
+          "softness": 4.304
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "source": {
+        "type": "image",
+        "path": "assets/subject.png"
+      },
+      "transform": {
+        "position": [
+          416.0,
+          616.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "z": -29.951999999999998
+      },
+      "overflow": "transparent",
+      "clipToCard": true,
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 1.0,
+          "foil": 1.0,
+          "glitter": 0.0,
+          "stars": 0.0,
+          "glare": 0.12
+        },
+        {
+          "type": "contourGlow",
+          "intensity": 0.15
+        }
+      ],
+      "material": {
+        "emissionMask": "assets/structure.png"
+      }
+    },
+    {
+      "id": "shadow_text",
+      "source": {
+        "type": "image",
+        "path": "assets/text.png"
+      },
+      "transform": {
+        "position": [
+          419.59424,
+          620.79232
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "z": -29.535999999999998
+      },
+      "overflow": "transparent",
+      "clipToCard": true,
+      "blendMode": "normal",
+      "effects": [
+        {
+          "type": "shadow",
+          "intensity": 0.18,
+          "softness": 2.0
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "source": {
+        "type": "image",
+        "path": "assets/text.png"
+      },
+      "transform": {
+        "position": [
+          416.0,
+          616.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "z": -9.58464
+      },
+      "overflow": "transparent",
+      "clipToCard": true,
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 1.0,
+          "foil": 0.0,
+          "glitter": 0.0,
+          "stars": 0.0,
+          "glare": 0.035
+        }
+      ]
+    },
+    {
+      "id": "shadow_frame",
+      "source": {
+        "type": "image",
+        "path": "assets/frame.png"
+      },
+      "transform": {
+        "position": [
+          418.39616,
+          618.9952
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "z": -9.16864
+      },
+      "overflow": "transparent",
+      "clipToCard": true,
+      "blendMode": "normal",
+      "effects": [
+        {
+          "type": "shadow",
+          "intensity": 0.18,
+          "softness": 2.0
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "source": {
+        "type": "image",
+        "path": "assets/frame.png"
+      },
+      "transform": {
+        "position": [
+          416.0,
+          616.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "anchor": [
+          0.5,
+          0.5
+        ]
+      },
+      "overflow": "transparent",
+      "clipToCard": true,
+      "effects": [
+        {
+          "type": "holographic",
+          "intensity": 1.0,
+          "foil": 0.0,
+          "glitter": 0.0,
+          "stars": 0.0,
+          "glare": 0.035
+        }
+      ]
+    }
+  ],
+  "postEffects": [
+    {
+      "type": "bloom",
+      "intensity": 1.0
+    }
+  ],
+  "presentation": {
+    "type": "card",
+    "cornerRadius": 0.0,
+    "maxRotation": 32.0,
+    "back": "assets/back.png"
+  },
+  "camera": {
+    "type": "perspective",
+    "distance": 6.0,
+    "framing": 1.12
+  },
+  "clipMask": "assets/card-mask.png"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "03_holo_card_anime_real",
+    "notes": "原始832×1232；Depth等效1.6；本地成熟节点相同相机/光效/投影；holo",
+    "nodes": 47
+  },
+  {
+    "name": "03_holo_card_game_style_real",
+    "notes": "原始2456×1296；Depth等效1.6；本地成熟节点相同相机/光效/投影；holo",
+    "nodes": 47
+  },
+  {
+    "name": "03_holo_card_realistic_real",
+    "notes": "原始944×1680；Depth等效1.6；本地成熟节点相同相机/光效/投影；holo",
+    "nodes": 47
+  },
+  {
+    "name": "04_material_holo_card_real",
+    "notes": "原始832×1232；Depth等效1.6；本地成熟节点相同相机/光效/投影；仅边框镭射",
+    "nodes": 43
+  },
+  {
+    "name": "02_parallax_scene_real",
+    "notes": "原始832×1232；Depth等效1.6；本地成熟节点相同相机/光效/投影；parallax",
+    "nodes": 39
+  },
+  {
+    "name": "08_character_viewer_real",
+    "notes": "832×1232原始主体，无光效；透明边缘检查",
+    "nodes": 9
+  },
+  {
+    "name": "05_lenticular_card_real",
+    "notes": "1024×1536；三张不同现有插画，保留比例不放大，透明补画布",
+    "nodes": 9
+  },
+  {
+    "name": "06_motion_lenticular_real",
+    "notes": "1024×1536；16帧原生像素连续相机裁切，非新生成人物动画；06/07同源",
+    "nodes": 17
+  },
+  {
+    "name": "07_animated_card_real",
+    "notes": "1024×1536；16帧原生像素连续相机裁切，非新生成人物动画；06/07同源",
+    "nodes": 17
+  }
+]

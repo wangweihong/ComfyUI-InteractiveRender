@@ -1,0 +1,3634 @@
+{
+  "id": "cb1219ed-3372-42cb-acfe-2fb00cd97cc3",
+  "revision": 0,
+  "last_node_id": 40,
+  "last_link_id": 50,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ToolBoxMediaLibrary",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        390,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file_path",
+          "name": "file_path",
+          "type": "STRING",
+          "widget": {
+            "name": "file_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "asset_id",
+          "name": "asset_id",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_id"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "path",
+          "name": "path",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "tb-media-library - background",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxMediaLibrary"
+      },
+      "widgets_values": [
+        "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/背景/background_00004_.png",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/背景/background_00004_.png",
+        "asset_id": "",
+        "media_library_browser": "",
+        "media_library_preview": ""
+      }
+    },
+    {
+      "id": 2,
+      "type": "ToolBoxLoadImagePath",
+      "pos": [
+        400,
+        0
+      ],
+      "size": [
+        300,
+        118
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片路径",
+          "name": "path",
+          "type": "STRING",
+          "widget": {
+            "name": "path"
+          },
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            7
+          ]
+        },
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "tb-load-image-path - background",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxLoadImagePath"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "path": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "ToolBoxMediaLibrary",
+      "pos": [
+        0,
+        500
+      ],
+      "size": [
+        390,
+        420
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file_path",
+          "name": "file_path",
+          "type": "STRING",
+          "widget": {
+            "name": "file_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "asset_id",
+          "name": "asset_id",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_id"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "path",
+          "name": "path",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "tb-media-library - subject",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxMediaLibrary"
+      },
+      "widgets_values": [
+        "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/01_主体_00014_.png",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/01_主体_00014_.png",
+        "asset_id": "",
+        "media_library_browser": "",
+        "media_library_preview": ""
+      }
+    },
+    {
+      "id": 4,
+      "type": "ToolBoxLoadImagePath",
+      "pos": [
+        400,
+        500
+      ],
+      "size": [
+        300,
+        118
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片路径",
+          "name": "path",
+          "type": "STRING",
+          "widget": {
+            "name": "path"
+          },
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            9,
+            18
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            10,
+            19
+          ]
+        },
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "tb-load-image-path - subject",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxLoadImagePath"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "path": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "ToolBoxMediaLibrary",
+      "pos": [
+        0,
+        1000
+      ],
+      "size": [
+        390,
+        420
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file_path",
+          "name": "file_path",
+          "type": "STRING",
+          "widget": {
+            "name": "file_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "asset_id",
+          "name": "asset_id",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_id"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "path",
+          "name": "path",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "tb-media-library - text",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxMediaLibrary"
+      },
+      "widgets_values": [
+        "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/文字/text_00004_.png",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/文字/text_00004_.png",
+        "asset_id": "",
+        "media_library_browser": "",
+        "media_library_preview": ""
+      }
+    },
+    {
+      "id": 6,
+      "type": "ToolBoxLoadImagePath",
+      "pos": [
+        400,
+        1000
+      ],
+      "size": [
+        300,
+        118
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片路径",
+          "name": "path",
+          "type": "STRING",
+          "widget": {
+            "name": "path"
+          },
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            12,
+            22
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            13,
+            23
+          ]
+        },
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "tb-load-image-path - text",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxLoadImagePath"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "path": ""
+      }
+    },
+    {
+      "id": 7,
+      "type": "ToolBoxMediaLibrary",
+      "pos": [
+        0,
+        1500
+      ],
+      "size": [
+        390,
+        420
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file_path",
+          "name": "file_path",
+          "type": "STRING",
+          "widget": {
+            "name": "file_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "asset_id",
+          "name": "asset_id",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_id"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "path",
+          "name": "path",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "tb-media-library - frame",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxMediaLibrary"
+      },
+      "widgets_values": [
+        "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/边框/side_00004_.png",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/边框/side_00004_.png",
+        "asset_id": "",
+        "media_library_browser": "",
+        "media_library_preview": ""
+      }
+    },
+    {
+      "id": 8,
+      "type": "ToolBoxLoadImagePath",
+      "pos": [
+        400,
+        1500
+      ],
+      "size": [
+        300,
+        118
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片路径",
+          "name": "path",
+          "type": "STRING",
+          "widget": {
+            "name": "path"
+          },
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            15,
+            26,
+            46
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            16,
+            27,
+            47
+          ]
+        },
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "tb-load-image-path - frame",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxLoadImagePath"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "path": ""
+      }
+    },
+    {
+      "id": 9,
+      "type": "ToolBoxMediaLibrary",
+      "pos": [
+        0,
+        2000
+      ],
+      "size": [
+        390,
+        420
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file_path",
+          "name": "file_path",
+          "type": "STRING",
+          "widget": {
+            "name": "file_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "asset_id",
+          "name": "asset_id",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_id"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "path",
+          "name": "path",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "tb-media-library - back",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxMediaLibrary"
+      },
+      "widgets_values": [
+        "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/背面/back_00004_.png",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/背面/back_00004_.png",
+        "asset_id": "",
+        "media_library_browser": "",
+        "media_library_preview": ""
+      }
+    },
+    {
+      "id": 10,
+      "type": "ToolBoxLoadImagePath",
+      "pos": [
+        400,
+        2000
+      ],
+      "size": [
+        300,
+        118
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片路径",
+          "name": "path",
+          "type": "STRING",
+          "widget": {
+            "name": "path"
+          },
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            45
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "tb-load-image-path - back",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxLoadImagePath"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "path": ""
+      }
+    },
+    {
+      "id": 11,
+      "type": "IRImageLayer",
+      "pos": [
+        760,
+        0
+      ],
+      "size": [
+        300,
+        102
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 7
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "IR Image Layer - background",
+      "properties": {
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "background",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "background",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 12,
+      "type": "IRLayerTransform",
+      "pos": [
+        1100,
+        0
+      ],
+      "size": [
+        300,
+        274
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 8
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_x",
+          "name": "scale_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_y",
+          "name": "scale_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation",
+          "name": "rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_x",
+          "name": "anchor_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_y",
+          "name": "anchor_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "z",
+          "name": "z",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "overflow",
+          "name": "overflow",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "overflow"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip_to_card",
+          "name": "clip_to_card",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clip_to_card"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "title": "IR Layer Transform - 深度与位置",
+      "properties": {
+        "Node name for S&R": "IRLayerTransform"
+      },
+      "widgets_values": [
+        416,
+        616,
+        1,
+        1,
+        0,
+        0.5,
+        0.5,
+        -119.80799999999999,
+        "clamp",
+        true
+      ],
+      "widgets_values_named": {
+        "x": 416,
+        "y": 616,
+        "scale_x": 1,
+        "scale_y": 1,
+        "rotation": 0,
+        "anchor_x": 0.5,
+        "anchor_y": 0.5,
+        "z": -119.80799999999999,
+        "overflow": "clamp",
+        "clip_to_card": true
+      }
+    },
+    {
+      "id": 13,
+      "type": "IRImageLayer",
+      "pos": [
+        760,
+        650
+      ],
+      "size": [
+        300,
+        102
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 9
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 10
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "IR Image Layer - subject",
+      "properties": {
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "subject",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "subject",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 14,
+      "type": "IRLayerTransform",
+      "pos": [
+        1100,
+        650
+      ],
+      "size": [
+        300,
+        274
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 11
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_x",
+          "name": "scale_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_y",
+          "name": "scale_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation",
+          "name": "rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_x",
+          "name": "anchor_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_y",
+          "name": "anchor_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "z",
+          "name": "z",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "overflow",
+          "name": "overflow",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "overflow"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip_to_card",
+          "name": "clip_to_card",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clip_to_card"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "title": "IR Layer Transform - 深度与位置",
+      "properties": {
+        "Node name for S&R": "IRLayerTransform"
+      },
+      "widgets_values": [
+        416,
+        616,
+        1,
+        1,
+        0,
+        0.5,
+        0.5,
+        -29.951999999999998,
+        "transparent",
+        true
+      ],
+      "widgets_values_named": {
+        "x": 416,
+        "y": 616,
+        "scale_x": 1,
+        "scale_y": 1,
+        "rotation": 0,
+        "anchor_x": 0.5,
+        "anchor_y": 0.5,
+        "z": -29.951999999999998,
+        "overflow": "transparent",
+        "clip_to_card": true
+      }
+    },
+    {
+      "id": 15,
+      "type": "IRImageLayer",
+      "pos": [
+        760,
+        1300
+      ],
+      "size": [
+        300,
+        102
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 13
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "IR Image Layer - text",
+      "properties": {
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "text",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "text",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 16,
+      "type": "IRLayerTransform",
+      "pos": [
+        1100,
+        1300
+      ],
+      "size": [
+        300,
+        274
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 14
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_x",
+          "name": "scale_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_y",
+          "name": "scale_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation",
+          "name": "rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_x",
+          "name": "anchor_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_y",
+          "name": "anchor_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "z",
+          "name": "z",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "overflow",
+          "name": "overflow",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "overflow"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip_to_card",
+          "name": "clip_to_card",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clip_to_card"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "title": "IR Layer Transform - 深度与位置",
+      "properties": {
+        "Node name for S&R": "IRLayerTransform"
+      },
+      "widgets_values": [
+        416,
+        616,
+        1,
+        1,
+        0,
+        0.5,
+        0.5,
+        -9.58464,
+        "transparent",
+        true
+      ],
+      "widgets_values_named": {
+        "x": 416,
+        "y": 616,
+        "scale_x": 1,
+        "scale_y": 1,
+        "rotation": 0,
+        "anchor_x": 0.5,
+        "anchor_y": 0.5,
+        "z": -9.58464,
+        "overflow": "transparent",
+        "clip_to_card": true
+      }
+    },
+    {
+      "id": 17,
+      "type": "IRImageLayer",
+      "pos": [
+        760,
+        1950
+      ],
+      "size": [
+        300,
+        102
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 16
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "IR Image Layer - frame",
+      "properties": {
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "frame",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "frame",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 18,
+      "type": "IRLayerTransform",
+      "pos": [
+        1100,
+        1950
+      ],
+      "size": [
+        300,
+        274
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 17
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_x",
+          "name": "scale_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_y",
+          "name": "scale_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation",
+          "name": "rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_x",
+          "name": "anchor_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_y",
+          "name": "anchor_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "z",
+          "name": "z",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "overflow",
+          "name": "overflow",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "overflow"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip_to_card",
+          "name": "clip_to_card",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clip_to_card"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "title": "IR Layer Transform - 深度与位置",
+      "properties": {
+        "Node name for S&R": "IRLayerTransform"
+      },
+      "widgets_values": [
+        416,
+        616,
+        1,
+        1,
+        0,
+        0.5,
+        0.5,
+        0,
+        "transparent",
+        true
+      ],
+      "widgets_values_named": {
+        "x": 416,
+        "y": 616,
+        "scale_x": 1,
+        "scale_y": 1,
+        "rotation": 0,
+        "anchor_x": 0.5,
+        "anchor_y": 0.5,
+        "z": 0,
+        "overflow": "transparent",
+        "clip_to_card": true
+      }
+    },
+    {
+      "id": 19,
+      "type": "IRImageLayer",
+      "pos": [
+        760,
+        3000
+      ],
+      "size": [
+        300,
+        102
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 18
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 19
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "IR Image Layer - shadow_subject",
+      "properties": {
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "shadow_subject",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "shadow_subject",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 20,
+      "type": "IRLayerTransform",
+      "pos": [
+        1100,
+        3000
+      ],
+      "size": [
+        300,
+        274
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 20
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_x",
+          "name": "scale_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_y",
+          "name": "scale_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation",
+          "name": "rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_x",
+          "name": "anchor_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_y",
+          "name": "anchor_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "z",
+          "name": "z",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "overflow",
+          "name": "overflow",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "overflow"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip_to_card",
+          "name": "clip_to_card",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clip_to_card"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "IR Layer Transform - 深度与位置",
+      "properties": {
+        "Node name for S&R": "IRLayerTransform"
+      },
+      "widgets_values": [
+        430.37696,
+        637.56544,
+        1,
+        1,
+        0,
+        0.5,
+        0.5,
+        -119.392,
+        "transparent",
+        true
+      ],
+      "widgets_values_named": {
+        "x": 430.37696,
+        "y": 637.56544,
+        "scale_x": 1,
+        "scale_y": 1,
+        "rotation": 0,
+        "anchor_x": 0.5,
+        "anchor_y": 0.5,
+        "z": -119.392,
+        "overflow": "transparent",
+        "clip_to_card": true
+      }
+    },
+    {
+      "id": 21,
+      "type": "IRLayerBlend",
+      "pos": [
+        1450,
+        3000
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 21
+        },
+        {
+          "localized_name": "blend_mode",
+          "name": "blend_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "blend_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shadow_opacity",
+          "name": "shadow_opacity",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shadow_opacity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shadow_softness",
+          "name": "shadow_softness",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shadow_softness"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "title": "IR Layer Blend - 独立投影",
+      "properties": {
+        "Node name for S&R": "IRLayerBlend"
+      },
+      "widgets_values": [
+        "shadow",
+        0.32,
+        4.304
+      ],
+      "widgets_values_named": {
+        "blend_mode": "shadow",
+        "shadow_opacity": 0.32,
+        "shadow_softness": 4.304
+      }
+    },
+    {
+      "id": 22,
+      "type": "IRImageLayer",
+      "pos": [
+        760,
+        3600
+      ],
+      "size": [
+        300,
+        102
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 23
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "title": "IR Image Layer - shadow_text",
+      "properties": {
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "shadow_text",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "shadow_text",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 23,
+      "type": "IRLayerTransform",
+      "pos": [
+        1100,
+        3600
+      ],
+      "size": [
+        300,
+        274
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 24
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_x",
+          "name": "scale_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_y",
+          "name": "scale_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation",
+          "name": "rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_x",
+          "name": "anchor_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_y",
+          "name": "anchor_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "z",
+          "name": "z",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "overflow",
+          "name": "overflow",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "overflow"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip_to_card",
+          "name": "clip_to_card",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clip_to_card"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "IR Layer Transform - 深度与位置",
+      "properties": {
+        "Node name for S&R": "IRLayerTransform"
+      },
+      "widgets_values": [
+        419.59424,
+        620.79232,
+        1,
+        1,
+        0,
+        0.5,
+        0.5,
+        -29.535999999999998,
+        "transparent",
+        true
+      ],
+      "widgets_values_named": {
+        "x": 419.59424,
+        "y": 620.79232,
+        "scale_x": 1,
+        "scale_y": 1,
+        "rotation": 0,
+        "anchor_x": 0.5,
+        "anchor_y": 0.5,
+        "z": -29.535999999999998,
+        "overflow": "transparent",
+        "clip_to_card": true
+      }
+    },
+    {
+      "id": 24,
+      "type": "IRLayerBlend",
+      "pos": [
+        1450,
+        3600
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 25
+        },
+        {
+          "localized_name": "blend_mode",
+          "name": "blend_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "blend_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shadow_opacity",
+          "name": "shadow_opacity",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shadow_opacity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shadow_softness",
+          "name": "shadow_softness",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shadow_softness"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "title": "IR Layer Blend - 独立投影",
+      "properties": {
+        "Node name for S&R": "IRLayerBlend"
+      },
+      "widgets_values": [
+        "shadow",
+        0.18,
+        2
+      ],
+      "widgets_values_named": {
+        "blend_mode": "shadow",
+        "shadow_opacity": 0.18,
+        "shadow_softness": 2
+      }
+    },
+    {
+      "id": 25,
+      "type": "IRImageLayer",
+      "pos": [
+        760,
+        4200
+      ],
+      "size": [
+        300,
+        102
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 27
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "title": "IR Image Layer - shadow_frame",
+      "properties": {
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "shadow_frame",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "shadow_frame",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 26,
+      "type": "IRLayerTransform",
+      "pos": [
+        1100,
+        4200
+      ],
+      "size": [
+        300,
+        274
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 28
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_x",
+          "name": "scale_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale_y",
+          "name": "scale_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rotation",
+          "name": "rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_x",
+          "name": "anchor_x",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "anchor_y",
+          "name": "anchor_y",
+          "type": "FLOAT",
+          "widget": {
+            "name": "anchor_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "z",
+          "name": "z",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "z"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "overflow",
+          "name": "overflow",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "overflow"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clip_to_card",
+          "name": "clip_to_card",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clip_to_card"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "title": "IR Layer Transform - 深度与位置",
+      "properties": {
+        "Node name for S&R": "IRLayerTransform"
+      },
+      "widgets_values": [
+        418.39616,
+        618.9952,
+        1,
+        1,
+        0,
+        0.5,
+        0.5,
+        -9.16864,
+        "transparent",
+        true
+      ],
+      "widgets_values_named": {
+        "x": 418.39616,
+        "y": 618.9952,
+        "scale_x": 1,
+        "scale_y": 1,
+        "rotation": 0,
+        "anchor_x": 0.5,
+        "anchor_y": 0.5,
+        "z": -9.16864,
+        "overflow": "transparent",
+        "clip_to_card": true
+      }
+    },
+    {
+      "id": 27,
+      "type": "IRLayerBlend",
+      "pos": [
+        1450,
+        4200
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 29
+        },
+        {
+          "localized_name": "blend_mode",
+          "name": "blend_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "blend_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shadow_opacity",
+          "name": "shadow_opacity",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shadow_opacity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shadow_softness",
+          "name": "shadow_softness",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "shadow_softness"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "title": "IR Layer Blend - 独立投影",
+      "properties": {
+        "Node name for S&R": "IRLayerBlend"
+      },
+      "widgets_values": [
+        "shadow",
+        0.18,
+        2
+      ],
+      "widgets_values_named": {
+        "blend_mode": "shadow",
+        "shadow_opacity": 0.18,
+        "shadow_softness": 2
+      }
+    },
+    {
+      "id": 28,
+      "type": "IRMergeLayers",
+      "pos": [
+        1900,
+        0
+      ],
+      "size": [
+        300,
+        66
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 30
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": null
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 显式图层顺序",
+      "properties": {
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 29,
+      "type": "IRMergeLayers",
+      "pos": [
+        1900,
+        220
+      ],
+      "size": [
+        300,
+        66
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 31
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": 32
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 显式图层顺序",
+      "properties": {
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 30,
+      "type": "IRMergeLayers",
+      "pos": [
+        1900,
+        440
+      ],
+      "size": [
+        300,
+        66
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 33
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": 34
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 显式图层顺序",
+      "properties": {
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 31,
+      "type": "IRMergeLayers",
+      "pos": [
+        1900,
+        660
+      ],
+      "size": [
+        300,
+        66
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 35
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": 36
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 显式图层顺序",
+      "properties": {
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 32,
+      "type": "IRMergeLayers",
+      "pos": [
+        1900,
+        880
+      ],
+      "size": [
+        300,
+        66
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 37
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": 38
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 显式图层顺序",
+      "properties": {
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 33,
+      "type": "IRMergeLayers",
+      "pos": [
+        1900,
+        1100
+      ],
+      "size": [
+        300,
+        66
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 39
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": 40
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 显式图层顺序",
+      "properties": {
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 34,
+      "type": "IRMergeLayers",
+      "pos": [
+        1900,
+        1320
+      ],
+      "size": [
+        300,
+        66
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 41
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": 42
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            43
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 显式图层顺序",
+      "properties": {
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 35,
+      "type": "IRCreateScene",
+      "pos": [
+        2250,
+        0
+      ],
+      "size": [
+        300,
+        130
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "type": "IR_LAYERS",
+          "link": 43
+        },
+        {
+          "localized_name": "name",
+          "name": "name",
+          "type": "STRING",
+          "widget": {
+            "name": "name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "type": "STRING",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_SCENE",
+          "name": "IR_SCENE",
+          "type": "IR_SCENE",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "title": "IR Create Scene - 原始尺寸画布",
+      "properties": {
+        "Node name for S&R": "IRCreateScene"
+      },
+      "widgets_values": [
+        "02_parallax_scene_real",
+        832,
+        1232,
+        "#00000000"
+      ],
+      "widgets_values_named": {
+        "name": "02_parallax_scene_real",
+        "width": 832,
+        "height": 1232,
+        "background": "#00000000"
+      }
+    },
+    {
+      "id": 36,
+      "type": "IRCardPresentation",
+      "pos": [
+        2600,
+        0
+      ],
+      "size": [
+        300,
+        238
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 44
+        },
+        {
+          "localized_name": "back",
+          "name": "back",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 45
+        },
+        {
+          "localized_name": "frame",
+          "name": "frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 46
+        },
+        {
+          "localized_name": "frame_mask",
+          "name": "frame_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 47
+        },
+        {
+          "localized_name": "corner_radius",
+          "name": "corner_radius",
+          "type": "FLOAT",
+          "widget": {
+            "name": "corner_radius"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "max_rotation",
+          "name": "max_rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "projection",
+          "name": "projection",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "projection"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "camera_distance",
+          "name": "camera_distance",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "camera_distance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "framing",
+          "name": "framing",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "framing"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "frame_mask_mode",
+          "name": "frame_mask_mode",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "frame_mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_SCENE",
+          "name": "IR_SCENE",
+          "type": "IR_SCENE",
+          "links": [
+            48,
+            49,
+            50
+          ]
+        }
+      ],
+      "title": "IR Card Presentation - 共享透视与边框",
+      "properties": {
+        "Node name for S&R": "IRCardPresentation"
+      },
+      "widgets_values": [
+        0,
+        32,
+        "perspective",
+        6,
+        1.12,
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "corner_radius": 0,
+        "max_rotation": 32,
+        "projection": "perspective",
+        "camera_distance": 6,
+        "framing": 1.12,
+        "frame_mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 37,
+      "type": "IRPreviewScene",
+      "pos": [
+        3000,
+        0
+      ],
+      "size": [
+        360,
+        400
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 48
+        }
+      ],
+      "outputs": [],
+      "title": "IR Preview Scene - 交互预览",
+      "properties": {
+        "Node name for S&R": "IRPreviewScene"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "ir_preview": ""
+      }
+    },
+    {
+      "id": 38,
+      "type": "IRExportHTML",
+      "pos": [
+        3000,
+        460
+      ],
+      "size": [
+        300,
+        58
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 49
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "IR Export HTML - 离线单文件",
+      "properties": {
+        "Node name for S&R": "IRExportHTML"
+      },
+      "widgets_values": [
+        "02_parallax_scene_real"
+      ],
+      "widgets_values_named": {
+        "filename": "02_parallax_scene_real"
+      }
+    },
+    {
+      "id": 39,
+      "type": "IRExportPackage",
+      "pos": [
+        3000,
+        920
+      ],
+      "size": [
+        300,
+        58
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 50
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "IR Export Package - 可移植场景包",
+      "properties": {
+        "Node name for S&R": "IRExportPackage"
+      },
+      "widgets_values": [
+        "02_parallax_scene_real"
+      ],
+      "widgets_values_named": {
+        "filename": "02_parallax_scene_real"
+      }
+    },
+    {
+      "id": 40,
+      "type": "Note",
+      "pos": [
+        0,
+        -500
+      ],
+      "size": [
+        900,
+        400
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note - 真实素材与参考来源",
+      "properties": {},
+      "widgets_values": [
+        "来源：https://github.com/LerSent001/holo-card\n本地 ComfyUI-HoloCard 为主要质量对照，原节点未修改。\n原始832×1232；Depth等效1.6；本地成熟节点相同相机/光效/投影；parallax\n原始素材由素材库按服务器路径直接引用；不调用模型、不复制到 input。\n左侧为素材及图层/光效参数，右侧为合成与导出；输出 output/interactive-render/exports。\n真人摄影与 VLM 分支暂缓；真实手机/物理GPU未验收。"
+      ],
+      "widgets_values_named": {
+        "text": "来源：https://github.com/LerSent001/holo-card\n本地 ComfyUI-HoloCard 为主要质量对照，原节点未修改。\n原始832×1232；Depth等效1.6；本地成熟节点相同相机/光效/投影；parallax\n原始素材由素材库按服务器路径直接引用；不调用模型、不复制到 input。\n左侧为素材及图层/光效参数，右侧为合成与导出；输出 output/interactive-render/exports。\n真人摄影与 VLM 分支暂缓；真实手机/物理GPU未验收。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      5,
+      0,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      9,
+      0,
+      10,
+      0,
+      "STRING"
+    ],
+    [
+      6,
+      2,
+      0,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      2,
+      1,
+      11,
+      1,
+      "MASK"
+    ],
+    [
+      8,
+      11,
+      0,
+      12,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      9,
+      4,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      10,
+      4,
+      1,
+      13,
+      1,
+      "MASK"
+    ],
+    [
+      11,
+      13,
+      0,
+      14,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      12,
+      6,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      6,
+      1,
+      15,
+      1,
+      "MASK"
+    ],
+    [
+      14,
+      15,
+      0,
+      16,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      15,
+      8,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      8,
+      1,
+      17,
+      1,
+      "MASK"
+    ],
+    [
+      17,
+      17,
+      0,
+      18,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      18,
+      4,
+      0,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      4,
+      1,
+      19,
+      1,
+      "MASK"
+    ],
+    [
+      20,
+      19,
+      0,
+      20,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      21,
+      20,
+      0,
+      21,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      22,
+      6,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      6,
+      1,
+      22,
+      1,
+      "MASK"
+    ],
+    [
+      24,
+      22,
+      0,
+      23,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      25,
+      23,
+      0,
+      24,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      26,
+      8,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      8,
+      1,
+      25,
+      1,
+      "MASK"
+    ],
+    [
+      28,
+      25,
+      0,
+      26,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      29,
+      26,
+      0,
+      27,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      30,
+      12,
+      0,
+      28,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      31,
+      21,
+      0,
+      29,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      32,
+      28,
+      0,
+      29,
+      1,
+      "IR_LAYERS"
+    ],
+    [
+      33,
+      14,
+      0,
+      30,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      34,
+      29,
+      0,
+      30,
+      1,
+      "IR_LAYERS"
+    ],
+    [
+      35,
+      24,
+      0,
+      31,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      36,
+      30,
+      0,
+      31,
+      1,
+      "IR_LAYERS"
+    ],
+    [
+      37,
+      16,
+      0,
+      32,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      38,
+      31,
+      0,
+      32,
+      1,
+      "IR_LAYERS"
+    ],
+    [
+      39,
+      27,
+      0,
+      33,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      40,
+      32,
+      0,
+      33,
+      1,
+      "IR_LAYERS"
+    ],
+    [
+      41,
+      18,
+      0,
+      34,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      42,
+      33,
+      0,
+      34,
+      1,
+      "IR_LAYERS"
+    ],
+    [
+      43,
+      34,
+      0,
+      35,
+      0,
+      "IR_LAYERS"
+    ],
+    [
+      44,
+      35,
+      0,
+      36,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      45,
+      10,
+      0,
+      36,
+      1,
+      "IMAGE"
+    ],
+    [
+      46,
+      8,
+      0,
+      36,
+      2,
+      "IMAGE"
+    ],
+    [
+      47,
+      8,
+      1,
+      36,
+      3,
+      "MASK"
+    ],
+    [
+      48,
+      36,
+      0,
+      37,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      49,
+      36,
+      0,
+      38,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      50,
+      36,
+      0,
+      39,
+      0,
+      "IR_SCENE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "输入与参数",
+      "bounding": [
+        -30,
+        -60,
+        1800,
+        4900
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.25,
+      "offset": [
+        100,
+        600
+      ]
+    }
+  },
+  "version": 0.4
+}

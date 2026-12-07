@@ -133,3 +133,42 @@ def test_sequence_drivers_auxiliary_and_export():
     assert "manifest" in html_document(scene)
     with pytest.raises(ValueError):
         IRSequenceMaterialMasks().run(a, np.ones((2, 4, 5)), "emissionFrames")
+
+
+def test_calibrated_node_geometry_shadow_and_frame_aperture_are_portable():
+    from interactive_render.nodes.transform import IRLayerTransform
+    from interactive_render.nodes.effects import IRLayerHolographic, IRLayerBlend, IRCardPresentation
+    from interactive_render.scene.validator import validate_scene
+    from interactive_render.scene.assets import checked_assets
+    image = np.ones((1, 80, 60, 3), dtype=np.float32)
+    base = IRImageLayer().run(image, "subject")[0]
+    placed = IRLayerTransform().run(base, 30, 40, 1, 1, 0, z=-8, overflow="clamp", clip_to_card=False)[0]
+    assert "transform" not in base.layer
+    assert placed.layer["transform"]["z"] == -8 and placed.layer["clipToCard"] is False
+    lit = IRLayerHolographic().run(placed, 1, foil=0, glitter=0, stars=0, glare=.035)[0]
+    shadow = IRLayerBlend().run(lit, "shadow", .32, 4.3)[0]
+    assert shadow.layer["effects"] == [{"type":"shadow","intensity":.32,"softness":4.3}]
+    assert lit.layer["effects"][0]["type"] == "holographic"
+    scene = IRCreateScene().run(IRMergeLayers().run(lit)[0], "camera", 60, 80)[0]
+    mask = np.ones((1, 80, 60), dtype=np.float32)
+    mask[:, 3:77, 3:57] = 0
+    card = IRCardPresentation().run(scene, 0, 32, projection="perspective", frame=image, frame_mask=mask, frame_mask_mode="alpha")[0]
+    assert "camera" not in scene.manifest
+    assert card.manifest["camera"] == {"type":"perspective","distance":6,"framing":1.12}
+    aperture = Image.open(card.assets[card.manifest["clipMask"]])
+    assert aperture.getpixel((30,40))[3] == 255
+    validate_scene(card.manifest)
+    assert card.manifest["clipMask"] in checked_assets(card)
+    with pytest.raises(ValueError, match="围合"):
+        IRCardPresentation().run(scene, frame=image, frame_mask=np.zeros_like(mask), frame_mask_mode="alpha")
+    with pytest.raises(ValueError, match="dimensions"):
+        IRCardPresentation().run(scene, frame=np.ones((1,8,6,3)))
+
+
+def test_float_controls_never_round_calibrated_geometry_or_optics():
+    from interactive_render import CLASSES
+    for cls in CLASSES:
+        for group in cls.INPUT_TYPES().values():
+            for name, config in group.items():
+                if isinstance(config, tuple) and config[0] == "FLOAT":
+                    assert config[1]["round"] is False, (cls.__name__, name)

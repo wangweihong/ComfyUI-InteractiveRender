@@ -1,0 +1,322 @@
+{
+  "1": {
+    "class_type": "VHS_LoadImagesPath",
+    "inputs": {
+      "directory": "/root/ComfyUI/output/images/qwen-image-2.1/interactive-render-quality/sequence/background",
+      "image_load_cap": 16,
+      "skip_first_images": 0,
+      "select_every_nth": 1
+    },
+    "_meta": {
+      "title": "Load Images (Path) - 按名称顺序批量读取",
+      "ir_pos": [
+        0,
+        0
+      ]
+    }
+  },
+  "2": {
+    "class_type": "IRSequenceLayer",
+    "inputs": {
+      "images": [
+        "1",
+        0
+      ],
+      "mask": [
+        "1",
+        1
+      ],
+      "layer_id": "background",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Sequence Layer - 原始分辨率共享序列",
+      "ir_pos": [
+        500,
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "IRLayerLenticular",
+    "inputs": {
+      "layer": [
+        "2",
+        0
+      ],
+      "axis": "yaw",
+      "min_angle": -30,
+      "max_angle": 30,
+      "transition": "crossfade",
+      "width_degrees": 4,
+      "lens_density": 120
+    },
+    "_meta": {
+      "title": "IR Layer Lenticular - 连续角度驱动",
+      "ir_pos": [
+        1200,
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "VHS_LoadImagesPath",
+    "inputs": {
+      "directory": "/root/ComfyUI/output/images/qwen-image-2.1/interactive-render-quality/sequence/art",
+      "image_load_cap": 16,
+      "skip_first_images": 0,
+      "select_every_nth": 1
+    },
+    "_meta": {
+      "title": "Load Images (Path) - 按名称顺序批量读取",
+      "ir_pos": [
+        0,
+        700
+      ]
+    }
+  },
+  "5": {
+    "class_type": "IRSequenceLayer",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "mask": [
+        "4",
+        1
+      ],
+      "layer_id": "art",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Sequence Layer - 原始分辨率共享序列",
+      "ir_pos": [
+        500,
+        700
+      ]
+    }
+  },
+  "6": {
+    "class_type": "IRLayerLenticular",
+    "inputs": {
+      "layer": [
+        "5",
+        0
+      ],
+      "axis": "yaw",
+      "min_angle": -30,
+      "max_angle": 30,
+      "transition": "crossfade",
+      "width_degrees": 4,
+      "lens_density": 120
+    },
+    "_meta": {
+      "title": "IR Layer Lenticular - 连续角度驱动",
+      "ir_pos": [
+        1200,
+        700
+      ]
+    }
+  },
+  "7": {
+    "class_type": "VHS_LoadImagesPath",
+    "inputs": {
+      "directory": "/root/ComfyUI/output/images/qwen-image-2.1/interactive-render-quality/sequence/mask",
+      "image_load_cap": 16,
+      "skip_first_images": 0,
+      "select_every_nth": 1
+    },
+    "_meta": {
+      "title": "Load Images (Path) - 同步结构序列",
+      "ir_pos": [
+        0,
+        1600
+      ]
+    }
+  },
+  "8": {
+    "class_type": "IRSequenceMaterialMasks",
+    "inputs": {
+      "layer": [
+        "6",
+        0
+      ],
+      "masks": [
+        "7",
+        1
+      ],
+      "target": "emissionFrames",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Sequence Material Masks - 逐帧对齐发光",
+      "ir_pos": [
+        850,
+        1600
+      ]
+    }
+  },
+  "9": {
+    "class_type": "IRLayerContourGlow",
+    "inputs": {
+      "layer": [
+        "8",
+        0
+      ],
+      "intensity": 0.15,
+      "mask_mode": "alpha"
+    },
+    "_meta": {
+      "title": "IR Layer Contour Glow - 微量结构光",
+      "ir_pos": [
+        1500,
+        700
+      ]
+    }
+  },
+  "10": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "9",
+        0
+      ],
+      "layers": [
+        "10",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        220
+      ]
+    }
+  },
+  "12": {
+    "class_type": "IRCreateScene",
+    "inputs": {
+      "layers": [
+        "11",
+        0
+      ],
+      "name": "06_motion_lenticular_real",
+      "width": 1024,
+      "height": 1536,
+      "background": "#00000000"
+    },
+    "_meta": {
+      "title": "IR Create Scene - 原始尺寸画布",
+      "ir_pos": [
+        2250,
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "IRSceneBloom",
+    "inputs": {
+      "scene": [
+        "12",
+        0
+      ],
+      "intensity": 1
+    },
+    "_meta": {
+      "title": "IR Scene Bloom - 原版双尺度光晕",
+      "ir_pos": [
+        2250,
+        300
+      ]
+    }
+  },
+  "14": {
+    "class_type": "IRCardPresentation",
+    "inputs": {
+      "scene": [
+        "13",
+        0
+      ],
+      "corner_radius": 0,
+      "max_rotation": 32,
+      "projection": "perspective",
+      "camera_distance": 6,
+      "framing": 1.12
+    },
+    "_meta": {
+      "title": "IR Card Presentation - 共享透视与边框",
+      "ir_pos": [
+        2600,
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "IRPreviewScene",
+    "inputs": {
+      "scene": [
+        "14",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Preview Scene - 交互预览",
+      "ir_pos": [
+        3000,
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "IRExportHTML",
+    "inputs": {
+      "scene": [
+        "14",
+        0
+      ],
+      "filename": "06_motion_lenticular_real"
+    },
+    "_meta": {
+      "title": "IR Export HTML - 离线单文件",
+      "ir_pos": [
+        3000,
+        460
+      ]
+    }
+  },
+  "17": {
+    "class_type": "IRExportPackage",
+    "inputs": {
+      "scene": [
+        "14",
+        0
+      ],
+      "filename": "06_motion_lenticular_real"
+    },
+    "_meta": {
+      "title": "IR Export Package - 可移植场景包",
+      "ir_pos": [
+        3000,
+        920
+      ]
+    }
+  }
+}

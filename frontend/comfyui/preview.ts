@@ -1,9 +1,17 @@
 // @ts-ignore ComfyUI host module
 import { app } from "/scripts/app.js";
+import { precisionNodeTypes, preserveFloatPrecision } from "./precision";
 import { mountScene } from "../viewer/mount";
 app.registerExtension({
   name: "InteractiveRender.Preview",
   async beforeRegisterNodeDef(type: any, data: any) {
+    if (precisionNodeTypes.has(data.name)) {
+      const created = type.prototype.onNodeCreated;
+      type.prototype.onNodeCreated = function () {
+        created?.apply(this, arguments);
+        preserveFloatPrecision(this, data);
+      };
+    }
     if (data.name !== "IRPreviewScene") return;
     const created = type.prototype.onNodeCreated;
     type.prototype.onNodeCreated = function () {

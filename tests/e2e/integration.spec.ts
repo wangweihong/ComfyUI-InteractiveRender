@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 test("Gate 2 real ComfyUI file import, serialization and interactive preview", async ({
@@ -18,6 +18,11 @@ test("Gate 2 real ComfyUI file import, serialization and interactive preview", a
         ),
       });
     });
+  let promptId: string | undefined;
+  page.on("response", async (response) => {
+    if (response.url().endsWith("/prompt") && response.ok())
+      promptId = (await response.json()).prompt_id;
+  });
   const workflowName = process.env.IR_WORKFLOW_NAME || "02_parallax_scene";
   const path = resolve("examples/workflows/" + workflowName + ".json");
   const graph = JSON.parse(readFileSync(path, "utf8"));
@@ -70,6 +75,27 @@ test("Gate 2 real ComfyUI file import, serialization and interactive preview", a
   await expect(page.locator("canvas[data-ready=true]")).toBeVisible({
     timeout: 45000,
   });
+  expect(promptId).toBeTruthy();
+  const response = await page.request.get(
+    "http://127.0.0.1:8188/history/" + promptId,
+  );
+  const record = (await response.json())[promptId!];
+  expect(record.status.status_str).toBe("success");
+  const expectedPath = resolve(
+    `.local/acceptance/${workflowName}.history.json`,
+  );
+  if (existsSync(expectedPath)) {
+    const expectedRecord = JSON.parse(readFileSync(expectedPath, "utf8"));
+    const manifest = (value: any) =>
+      Object.values(value.outputs).find((o: any) => o.ir_scene)["ir_scene"][0];
+    const actual = manifest(record),
+      expected = manifest(expectedRecord);
+    expect({ ...actual, name: expected.name }).toEqual(expected);
+  }
+  writeFileSync(
+    resolve(`.local/acceptance/ui-${workflowName}.history.json`),
+    JSON.stringify(record, null, 2),
+  );
   const initial = await page
     .locator("canvas[data-ready=true]")
     .evaluate((c: HTMLCanvasElement) => c.toDataURL());

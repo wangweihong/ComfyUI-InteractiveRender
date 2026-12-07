@@ -369,7 +369,7 @@ function z(t, n) {
 	return r;
 }
 // sdk/src/build-id.ts
-var B = "8575f03850f7fc4ed46cfd0fc3ce4c5ac6bf9d62bb3b4a55b154e1724c4ff882", V = J, H = {
+var B = "e9cc00ab66fc2ec4df03b946d26b3fa9a0a439c7cdf682acff79b9e789dc6d4e", V = J, H = {
 	type: "object",
 	properties: {
 		id: {

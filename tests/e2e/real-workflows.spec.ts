@@ -1,0 +1,118 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+const pairs = [
+  ["03_holo_card_anime_real", "qwen-anime-card"],
+  ["03_holo_card_game_style_real", "qwen-wide-illustration"],
+  ["03_holo_card_realistic_real", "qwen-realistic-style-card"],
+];
+for (const [name, fixture] of pairs)
+  test(`FIX-09 production ${name} reproduces the calibrated real fixture at all fixed angles`, async ({
+    page,
+    context,
+  }) => {
+    test.setTimeout(180000);
+    await context.setOffline(true);
+    await page.goto("file://" + resolve(`.local/acceptance/${name}.html`));
+    await expect(page.locator("canvas[data-ready=true]")).toBeAttached();
+    const results = [];
+    const info = JSON.parse(
+      readFileSync(
+        resolve(`tests/visual/fixtures/${fixture}/fixture.json`),
+        "utf8",
+      ),
+    );
+    const width = 1280,
+      height = Math.round((width * info.height) / info.width);
+    const target = resolve(`.local/quality/fix09/${fixture}`);
+    mkdirSync(target, { recursive: true });
+    await page.screenshot({path:target+"/viewer.png"});
+    for (const [label, yaw, pitch] of [
+      ["front", 0, 0],
+      ["left", -15, 0],
+      ["right", 15, 0],
+      ["top", 0, -15],
+      ["bottom", 0, 15],
+      ["diagonal", 25, 15],
+      ["back", 180, 0],
+    ] as const) {
+      const out = await page.evaluate(
+        ({ width, height, yaw, pitch }) => {
+          const m = window["irMounted"];
+          m.renderer.resize(width, height);
+          m.renderer.setInput({ yaw, pitch, time: 0 });
+          m.renderer.render();
+          return {
+            image: m.canvas.toDataURL(),
+            width: m.canvas.width,
+            height: m.canvas.height,
+            build: m.canvas.dataset.irBuild,
+          };
+        },
+        { width, height, yaw, pitch },
+      );
+      const bytes = Buffer.from(out.image.split(",")[1], "base64");
+      writeFileSync(target + `/${label}.canvas.png`, bytes);
+      const hash = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+      const expected = readFileSync(
+        resolve(`tests/visual/actual/chromium/${fixture}/${label}.canvas.png`),
+      );
+      expect(out.width).toBe(width);
+      expect(out.height).toBe(height);
+      expect(hash(bytes)).toBe(hash(expected));
+      results.push({ label, yaw, pitch, hash: hash(bytes), build: out.build });
+    }
+    writeFileSync(target + "/parity.json", JSON.stringify(results, null, 2));
+  });
+
+test("FIX-09 real material, parallax, detail and shared sequence exports all run offline", async ({
+  browser,
+}) => {
+  test.setTimeout(180000);
+  const context = await browser.newContext({ offline: true });
+  const rows = [];
+  for (const name of [
+    "04_material_holo_card_real",
+    "02_parallax_scene_real",
+    "08_character_viewer_real",
+    "05_lenticular_card_real",
+    "06_motion_lenticular_real",
+    "07_animated_card_real",
+  ]) {
+    const page = await context.newPage(),
+      requests: string[] = [],
+      errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("request", (r) => {
+      if (/^https?:/.test(r.url())) requests.push(r.url());
+    });
+    await page.goto("file://" + resolve(`.local/acceptance/${name}.html`));
+    await expect(page.locator("canvas[data-ready=true]")).toBeAttached();
+    const images = await page.evaluate(() => {
+      const m = window["irMounted"];
+      m.renderer.resize(1024, 1536);
+      const values = [];
+      for (const input of [
+        { yaw: -30, pitch: 0, time: 0 },
+        { yaw: 30, pitch: 0, time: 0.5 },
+      ]) {
+        m.renderer.setInput(input);
+        m.renderer.render();
+        values.push(m.canvas.toDataURL());
+      }
+      return values;
+    });
+    expect(images[0]).not.toBe(images[1]);
+    expect(errors).toEqual([]);
+    expect(requests).toEqual([]);
+    rows.push({ name, changed: true, zeroHTTP: true });
+    await page.close();
+  }
+  mkdirSync(".local/quality/fix09", { recursive: true });
+  writeFileSync(
+    ".local/quality/fix09/offline.json",
+    JSON.stringify(rows, null, 2),
+  );
+  await context.close();
+});

@@ -42,11 +42,11 @@ class IRLayerLenticular:
             "required": {
                 "layer": ("IR_LAYER",),
                 "axis": (["yaw", "pitch"],),
-                "min_angle": ("FLOAT", {"default": -30, "min": -180, "max": 180}),
-                "max_angle": ("FLOAT", {"default": 30, "min": -180, "max": 180}),
+                "min_angle": ("FLOAT", {"round": False, "precision": 6, "default": -30, "min": -180, "max": 180}),
+                "max_angle": ("FLOAT", {"round": False, "precision": 6, "default": 30, "min": -180, "max": 180}),
                 "transition": (["flip", "crossfade", "stripe"],),
-                "width_degrees": ("FLOAT", {"default": 6, "min": 0.01, "max": 180}),
-                "lens_density": ("FLOAT", {"default": 120, "min": 1, "max": 1000}),
+                "width_degrees": ("FLOAT", {"round": False, "precision": 6, "default": 6, "min": 0.01, "max": 180}),
+                "lens_density": ("FLOAT", {"round": False, "precision": 6, "default": 120, "min": 1, "max": 1000}),
             }
         }
 
@@ -95,7 +95,7 @@ class IRLayerAnimation:
         return {
             "required": {
                 "layer": ("IR_LAYER",),
-                "fps": ("FLOAT", {"default": 12, "min": 0.1, "max": 120}),
+                "fps": ("FLOAT", {"round": False, "precision": 6, "default": 12, "min": 0.1, "max": 120}),
                 "loop": ("BOOLEAN", {"default": True}),
             }
         }

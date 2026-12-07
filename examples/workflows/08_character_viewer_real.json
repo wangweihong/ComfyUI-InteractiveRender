@@ -1,0 +1,740 @@
+{
+  "id": "f854764d-d601-4c6d-b408-def578263086",
+  "revision": 0,
+  "last_node_id": 10,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ToolBoxMediaLibrary",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        390,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file_path",
+          "name": "file_path",
+          "type": "STRING",
+          "widget": {
+            "name": "file_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "asset_id",
+          "name": "asset_id",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_id"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "path",
+          "name": "path",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "tb-media-library - 原始透明主体",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxMediaLibrary"
+      },
+      "widgets_values": [
+        "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/01_主体_00014_.png",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/01_主体_00014_.png",
+        "asset_id": "",
+        "media_library_browser": "",
+        "media_library_preview": ""
+      }
+    },
+    {
+      "id": 2,
+      "type": "ToolBoxLoadImagePath",
+      "pos": [
+        400,
+        0
+      ],
+      "size": [
+        300,
+        118
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图片路径",
+          "name": "path",
+          "type": "STRING",
+          "widget": {
+            "name": "path"
+          },
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "宽度",
+          "name": "width",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "高度",
+          "name": "height",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "tb-load-image-path - 原始透明主体",
+      "properties": {
+        "aux_id": "wangweihong/ComfyUI-ToolBox",
+        "ver": "1a131682cfe467f2211626007c63c7678f6c3db9",
+        "Node name for S&R": "ToolBoxLoadImagePath"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "path": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "IRImageLayer",
+      "pos": [
+        760,
+        0
+      ],
+      "size": [
+        300,
+        102
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 3
+        },
+        {
+          "localized_name": "layer_id",
+          "name": "layer_id",
+          "type": "STRING",
+          "widget": {
+            "name": "layer_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask_mode",
+          "name": "mask_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYER",
+          "name": "IR_LAYER",
+          "type": "IR_LAYER",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "IR Image Layer - subject",
+      "properties": {
+        "Node name for S&R": "IRImageLayer"
+      },
+      "widgets_values": [
+        "subject",
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "layer_id": "subject",
+        "mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 4,
+      "type": "IRMergeLayers",
+      "pos": [
+        1900,
+        0
+      ],
+      "size": [
+        300,
+        66
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layer",
+          "name": "layer",
+          "type": "IR_LAYER",
+          "link": 4
+        },
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "shape": 7,
+          "type": "IR_LAYERS",
+          "link": null
+        },
+        {
+          "localized_name": "next_layer",
+          "name": "next_layer",
+          "shape": 7,
+          "type": "IR_LAYER",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_LAYERS",
+          "name": "IR_LAYERS",
+          "type": "IR_LAYERS",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "IR Merge Layers - 显式图层顺序",
+      "properties": {
+        "Node name for S&R": "IRMergeLayers"
+      }
+    },
+    {
+      "id": 5,
+      "type": "IRCreateScene",
+      "pos": [
+        2250,
+        0
+      ],
+      "size": [
+        300,
+        130
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "layers",
+          "name": "layers",
+          "type": "IR_LAYERS",
+          "link": 5
+        },
+        {
+          "localized_name": "name",
+          "name": "name",
+          "type": "STRING",
+          "widget": {
+            "name": "name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "type": "STRING",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_SCENE",
+          "name": "IR_SCENE",
+          "type": "IR_SCENE",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "IR Create Scene - 原始尺寸画布",
+      "properties": {
+        "Node name for S&R": "IRCreateScene"
+      },
+      "widgets_values": [
+        "08_character_viewer_real",
+        832,
+        1232,
+        "#00000000"
+      ],
+      "widgets_values_named": {
+        "name": "08_character_viewer_real",
+        "width": 832,
+        "height": 1232,
+        "background": "#00000000"
+      }
+    },
+    {
+      "id": 6,
+      "type": "IRCardPresentation",
+      "pos": [
+        2600,
+        0
+      ],
+      "size": [
+        300,
+        238
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 6
+        },
+        {
+          "localized_name": "back",
+          "name": "back",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "frame",
+          "name": "frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "frame_mask",
+          "name": "frame_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "corner_radius",
+          "name": "corner_radius",
+          "type": "FLOAT",
+          "widget": {
+            "name": "corner_radius"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "max_rotation",
+          "name": "max_rotation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_rotation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "projection",
+          "name": "projection",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "projection"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "camera_distance",
+          "name": "camera_distance",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "camera_distance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "framing",
+          "name": "framing",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "framing"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "frame_mask_mode",
+          "name": "frame_mask_mode",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "frame_mask_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IR_SCENE",
+          "name": "IR_SCENE",
+          "type": "IR_SCENE",
+          "links": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "title": "IR Card Presentation - 共享透视与边框",
+      "properties": {
+        "Node name for S&R": "IRCardPresentation"
+      },
+      "widgets_values": [
+        0,
+        32,
+        "perspective",
+        6,
+        1.12,
+        "inverted_alpha"
+      ],
+      "widgets_values_named": {
+        "corner_radius": 0,
+        "max_rotation": 32,
+        "projection": "perspective",
+        "camera_distance": 6,
+        "framing": 1.12,
+        "frame_mask_mode": "inverted_alpha"
+      }
+    },
+    {
+      "id": 7,
+      "type": "IRPreviewScene",
+      "pos": [
+        3000,
+        0
+      ],
+      "size": [
+        360,
+        400
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 7
+        }
+      ],
+      "outputs": [],
+      "title": "IR Preview Scene - 交互预览",
+      "properties": {
+        "Node name for S&R": "IRPreviewScene"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "ir_preview": ""
+      }
+    },
+    {
+      "id": 8,
+      "type": "IRExportHTML",
+      "pos": [
+        3000,
+        460
+      ],
+      "size": [
+        300,
+        58
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 8
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "IR Export HTML - 离线单文件",
+      "properties": {
+        "Node name for S&R": "IRExportHTML"
+      },
+      "widgets_values": [
+        "08_character_viewer_real"
+      ],
+      "widgets_values_named": {
+        "filename": "08_character_viewer_real"
+      }
+    },
+    {
+      "id": 9,
+      "type": "IRExportPackage",
+      "pos": [
+        3000,
+        920
+      ],
+      "size": [
+        300,
+        58
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene",
+          "name": "scene",
+          "type": "IR_SCENE",
+          "link": 9
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "IR Export Package - 可移植场景包",
+      "properties": {
+        "Node name for S&R": "IRExportPackage"
+      },
+      "widgets_values": [
+        "08_character_viewer_real"
+      ],
+      "widgets_values_named": {
+        "filename": "08_character_viewer_real"
+      }
+    },
+    {
+      "id": 10,
+      "type": "Note",
+      "pos": [
+        0,
+        -500
+      ],
+      "size": [
+        900,
+        400
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note - 真实素材与参考来源",
+      "properties": {},
+      "widgets_values": [
+        "来源：https://github.com/LerSent001/holo-card\n本地 ComfyUI-HoloCard 为主要质量对照，原节点未修改。\n832×1232原始主体，无光效；透明边缘检查\n原始素材由素材库按服务器路径直接引用；不调用模型、不复制到 input。\n左侧为素材及图层/光效参数，右侧为合成与导出；输出 output/interactive-render/exports。\n真人摄影与 VLM 分支暂缓；真实手机/物理GPU未验收。"
+      ],
+      "widgets_values_named": {
+        "text": "来源：https://github.com/LerSent001/holo-card\n本地 ComfyUI-HoloCard 为主要质量对照，原节点未修改。\n832×1232原始主体，无光效；透明边缘检查\n原始素材由素材库按服务器路径直接引用；不调用模型、不复制到 input。\n左侧为素材及图层/光效参数，右侧为合成与导出；输出 output/interactive-render/exports。\n真人摄影与 VLM 分支暂缓；真实手机/物理GPU未验收。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      1,
+      3,
+      1,
+      "MASK"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      0,
+      "IR_LAYER"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      0,
+      "IR_LAYERS"
+    ],
+    [
+      6,
+      5,
+      0,
+      6,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      7,
+      6,
+      0,
+      7,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      8,
+      6,
+      0,
+      8,
+      0,
+      "IR_SCENE"
+    ],
+    [
+      9,
+      6,
+      0,
+      9,
+      0,
+      "IR_SCENE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "输入与参数",
+      "bounding": [
+        -30,
+        -60,
+        1800,
+        4900
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.25,
+      "offset": [
+        100,
+        600
+      ]
+    }
+  },
+  "version": 0.4
+}

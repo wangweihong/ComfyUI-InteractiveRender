@@ -1,0 +1,873 @@
+{
+  "1": {
+    "class_type": "ToolBoxMediaLibrary",
+    "inputs": {
+      "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/背景/background_00004_.png",
+      "asset_id": ""
+    },
+    "_meta": {
+      "title": "tb-media-library - background",
+      "ir_pos": [
+        0,
+        0
+      ]
+    }
+  },
+  "2": {
+    "class_type": "ToolBoxLoadImagePath",
+    "inputs": {
+      "path": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "tb-load-image-path - background",
+      "ir_pos": [
+        400,
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "ToolBoxMediaLibrary",
+    "inputs": {
+      "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/01_主体_00014_.png",
+      "asset_id": ""
+    },
+    "_meta": {
+      "title": "tb-media-library - subject",
+      "ir_pos": [
+        0,
+        500
+      ]
+    }
+  },
+  "4": {
+    "class_type": "ToolBoxLoadImagePath",
+    "inputs": {
+      "path": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "tb-load-image-path - subject",
+      "ir_pos": [
+        400,
+        500
+      ]
+    }
+  },
+  "5": {
+    "class_type": "ToolBoxMediaLibrary",
+    "inputs": {
+      "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/文字/text_00004_.png",
+      "asset_id": ""
+    },
+    "_meta": {
+      "title": "tb-media-library - text",
+      "ir_pos": [
+        0,
+        1000
+      ]
+    }
+  },
+  "6": {
+    "class_type": "ToolBoxLoadImagePath",
+    "inputs": {
+      "path": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "tb-load-image-path - text",
+      "ir_pos": [
+        400,
+        1000
+      ]
+    }
+  },
+  "7": {
+    "class_type": "ToolBoxMediaLibrary",
+    "inputs": {
+      "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/边框/side_00004_.png",
+      "asset_id": ""
+    },
+    "_meta": {
+      "title": "tb-media-library - frame",
+      "ir_pos": [
+        0,
+        1500
+      ]
+    }
+  },
+  "8": {
+    "class_type": "ToolBoxLoadImagePath",
+    "inputs": {
+      "path": [
+        "7",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "tb-load-image-path - frame",
+      "ir_pos": [
+        400,
+        1500
+      ]
+    }
+  },
+  "9": {
+    "class_type": "ToolBoxMediaLibrary",
+    "inputs": {
+      "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/背面/back_00004_.png",
+      "asset_id": ""
+    },
+    "_meta": {
+      "title": "tb-media-library - back",
+      "ir_pos": [
+        0,
+        2000
+      ]
+    }
+  },
+  "10": {
+    "class_type": "ToolBoxLoadImagePath",
+    "inputs": {
+      "path": [
+        "9",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "tb-load-image-path - back",
+      "ir_pos": [
+        400,
+        2000
+      ]
+    }
+  },
+  "11": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "mask": [
+        "2",
+        1
+      ],
+      "layer_id": "background",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - background",
+      "ir_pos": [
+        760,
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "IRLayerTransform",
+    "inputs": {
+      "layer": [
+        "11",
+        0
+      ],
+      "x": 416.0,
+      "y": 616.0,
+      "scale_x": 1,
+      "scale_y": 1,
+      "rotation": 0,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5,
+      "z": -119.80799999999999,
+      "overflow": "clamp",
+      "clip_to_card": true
+    },
+    "_meta": {
+      "title": "IR Layer Transform - 深度与位置",
+      "ir_pos": [
+        1100,
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "IRLayerHolographic",
+    "inputs": {
+      "layer": [
+        "12",
+        0
+      ],
+      "intensity": 0,
+      "mask_mode": "alpha",
+      "foil": 1,
+      "glitter": 0.12,
+      "stars": 0,
+      "glare": 0.12
+    },
+    "_meta": {
+      "title": "IR Layer Holographic - background",
+      "ir_pos": [
+        1450,
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "mask": [
+        "4",
+        1
+      ],
+      "layer_id": "subject",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - subject",
+      "ir_pos": [
+        760,
+        650
+      ]
+    }
+  },
+  "15": {
+    "class_type": "IRLayerTransform",
+    "inputs": {
+      "layer": [
+        "14",
+        0
+      ],
+      "x": 416.0,
+      "y": 616.0,
+      "scale_x": 1,
+      "scale_y": 1,
+      "rotation": 0,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5,
+      "z": -29.951999999999998,
+      "overflow": "transparent",
+      "clip_to_card": true
+    },
+    "_meta": {
+      "title": "IR Layer Transform - 深度与位置",
+      "ir_pos": [
+        1100,
+        650
+      ]
+    }
+  },
+  "16": {
+    "class_type": "IRLayerHolographic",
+    "inputs": {
+      "layer": [
+        "15",
+        0
+      ],
+      "intensity": 0,
+      "mask_mode": "alpha",
+      "foil": 1,
+      "glitter": 0,
+      "stars": 0,
+      "glare": 0.12
+    },
+    "_meta": {
+      "title": "IR Layer Holographic - subject",
+      "ir_pos": [
+        1450,
+        650
+      ]
+    }
+  },
+  "17": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "mask": [
+        "6",
+        1
+      ],
+      "layer_id": "text",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - text",
+      "ir_pos": [
+        760,
+        1300
+      ]
+    }
+  },
+  "18": {
+    "class_type": "IRLayerTransform",
+    "inputs": {
+      "layer": [
+        "17",
+        0
+      ],
+      "x": 416.0,
+      "y": 616.0,
+      "scale_x": 1,
+      "scale_y": 1,
+      "rotation": 0,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5,
+      "z": -9.58464,
+      "overflow": "transparent",
+      "clip_to_card": true
+    },
+    "_meta": {
+      "title": "IR Layer Transform - 深度与位置",
+      "ir_pos": [
+        1100,
+        1300
+      ]
+    }
+  },
+  "19": {
+    "class_type": "IRLayerHolographic",
+    "inputs": {
+      "layer": [
+        "18",
+        0
+      ],
+      "intensity": 0,
+      "mask_mode": "alpha",
+      "foil": 1,
+      "glitter": 0,
+      "stars": 0,
+      "glare": 0.035
+    },
+    "_meta": {
+      "title": "IR Layer Holographic - text",
+      "ir_pos": [
+        1450,
+        1300
+      ]
+    }
+  },
+  "20": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "mask": [
+        "8",
+        1
+      ],
+      "layer_id": "frame",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - frame",
+      "ir_pos": [
+        760,
+        1950
+      ]
+    }
+  },
+  "21": {
+    "class_type": "IRLayerTransform",
+    "inputs": {
+      "layer": [
+        "20",
+        0
+      ],
+      "x": 416.0,
+      "y": 616.0,
+      "scale_x": 1,
+      "scale_y": 1,
+      "rotation": 0,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5,
+      "z": 0,
+      "overflow": "transparent",
+      "clip_to_card": true
+    },
+    "_meta": {
+      "title": "IR Layer Transform - 深度与位置",
+      "ir_pos": [
+        1100,
+        1950
+      ]
+    }
+  },
+  "22": {
+    "class_type": "IRLayerHolographic",
+    "inputs": {
+      "layer": [
+        "21",
+        0
+      ],
+      "intensity": 1,
+      "mask_mode": "alpha",
+      "foil": 1,
+      "glitter": 0,
+      "stars": 0,
+      "glare": 0.035
+    },
+    "_meta": {
+      "title": "IR Layer Holographic - frame",
+      "ir_pos": [
+        1450,
+        1950
+      ]
+    }
+  },
+  "23": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "mask": [
+        "4",
+        1
+      ],
+      "layer_id": "shadow_subject",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - shadow_subject",
+      "ir_pos": [
+        760,
+        3000
+      ]
+    }
+  },
+  "24": {
+    "class_type": "IRLayerTransform",
+    "inputs": {
+      "layer": [
+        "23",
+        0
+      ],
+      "x": 430.37696,
+      "y": 637.56544,
+      "scale_x": 1,
+      "scale_y": 1,
+      "rotation": 0,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5,
+      "z": -119.392,
+      "overflow": "transparent",
+      "clip_to_card": true
+    },
+    "_meta": {
+      "title": "IR Layer Transform - 深度与位置",
+      "ir_pos": [
+        1100,
+        3000
+      ]
+    }
+  },
+  "25": {
+    "class_type": "IRLayerBlend",
+    "inputs": {
+      "layer": [
+        "24",
+        0
+      ],
+      "blend_mode": "shadow",
+      "shadow_opacity": 0.32,
+      "shadow_softness": 4.304
+    },
+    "_meta": {
+      "title": "IR Layer Blend - 独立投影",
+      "ir_pos": [
+        1450,
+        3000
+      ]
+    }
+  },
+  "26": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "mask": [
+        "6",
+        1
+      ],
+      "layer_id": "shadow_text",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - shadow_text",
+      "ir_pos": [
+        760,
+        3600
+      ]
+    }
+  },
+  "27": {
+    "class_type": "IRLayerTransform",
+    "inputs": {
+      "layer": [
+        "26",
+        0
+      ],
+      "x": 419.59424,
+      "y": 620.79232,
+      "scale_x": 1,
+      "scale_y": 1,
+      "rotation": 0,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5,
+      "z": -29.535999999999998,
+      "overflow": "transparent",
+      "clip_to_card": true
+    },
+    "_meta": {
+      "title": "IR Layer Transform - 深度与位置",
+      "ir_pos": [
+        1100,
+        3600
+      ]
+    }
+  },
+  "28": {
+    "class_type": "IRLayerBlend",
+    "inputs": {
+      "layer": [
+        "27",
+        0
+      ],
+      "blend_mode": "shadow",
+      "shadow_opacity": 0.18,
+      "shadow_softness": 2
+    },
+    "_meta": {
+      "title": "IR Layer Blend - 独立投影",
+      "ir_pos": [
+        1450,
+        3600
+      ]
+    }
+  },
+  "29": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "mask": [
+        "8",
+        1
+      ],
+      "layer_id": "shadow_frame",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - shadow_frame",
+      "ir_pos": [
+        760,
+        4200
+      ]
+    }
+  },
+  "30": {
+    "class_type": "IRLayerTransform",
+    "inputs": {
+      "layer": [
+        "29",
+        0
+      ],
+      "x": 418.39616,
+      "y": 618.9952,
+      "scale_x": 1,
+      "scale_y": 1,
+      "rotation": 0,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5,
+      "z": -9.16864,
+      "overflow": "transparent",
+      "clip_to_card": true
+    },
+    "_meta": {
+      "title": "IR Layer Transform - 深度与位置",
+      "ir_pos": [
+        1100,
+        4200
+      ]
+    }
+  },
+  "31": {
+    "class_type": "IRLayerBlend",
+    "inputs": {
+      "layer": [
+        "30",
+        0
+      ],
+      "blend_mode": "shadow",
+      "shadow_opacity": 0.18,
+      "shadow_softness": 2
+    },
+    "_meta": {
+      "title": "IR Layer Blend - 独立投影",
+      "ir_pos": [
+        1450,
+        4200
+      ]
+    }
+  },
+  "32": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "13",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        0
+      ]
+    }
+  },
+  "33": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "25",
+        0
+      ],
+      "layers": [
+        "32",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        220
+      ]
+    }
+  },
+  "34": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "16",
+        0
+      ],
+      "layers": [
+        "33",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        440
+      ]
+    }
+  },
+  "35": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "28",
+        0
+      ],
+      "layers": [
+        "34",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        660
+      ]
+    }
+  },
+  "36": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "19",
+        0
+      ],
+      "layers": [
+        "35",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        880
+      ]
+    }
+  },
+  "37": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "31",
+        0
+      ],
+      "layers": [
+        "36",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        1100
+      ]
+    }
+  },
+  "38": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "22",
+        0
+      ],
+      "layers": [
+        "37",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        1320
+      ]
+    }
+  },
+  "39": {
+    "class_type": "IRCreateScene",
+    "inputs": {
+      "layers": [
+        "38",
+        0
+      ],
+      "name": "04_material_holo_card_real",
+      "width": 832,
+      "height": 1232,
+      "background": "#00000000"
+    },
+    "_meta": {
+      "title": "IR Create Scene - 原始尺寸画布",
+      "ir_pos": [
+        2250,
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "IRCardPresentation",
+    "inputs": {
+      "scene": [
+        "39",
+        0
+      ],
+      "corner_radius": 0,
+      "max_rotation": 32,
+      "projection": "perspective",
+      "camera_distance": 6,
+      "framing": 1.12,
+      "back": [
+        "10",
+        0
+      ],
+      "frame": [
+        "8",
+        0
+      ],
+      "frame_mask": [
+        "8",
+        1
+      ],
+      "frame_mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Card Presentation - 共享透视与边框",
+      "ir_pos": [
+        2600,
+        0
+      ]
+    }
+  },
+  "41": {
+    "class_type": "IRPreviewScene",
+    "inputs": {
+      "scene": [
+        "40",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Preview Scene - 交互预览",
+      "ir_pos": [
+        3000,
+        0
+      ]
+    }
+  },
+  "42": {
+    "class_type": "IRExportHTML",
+    "inputs": {
+      "scene": [
+        "40",
+        0
+      ],
+      "filename": "04_material_holo_card_real"
+    },
+    "_meta": {
+      "title": "IR Export HTML - 离线单文件",
+      "ir_pos": [
+        3000,
+        460
+      ]
+    }
+  },
+  "43": {
+    "class_type": "IRExportPackage",
+    "inputs": {
+      "scene": [
+        "40",
+        0
+      ],
+      "filename": "04_material_holo_card_real"
+    },
+    "_meta": {
+      "title": "IR Export Package - 可移植场景包",
+      "ir_pos": [
+        3000,
+        920
+      ]
+    }
+  }
+}

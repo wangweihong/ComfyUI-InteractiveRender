@@ -1,0 +1,161 @@
+{
+  "1": {
+    "class_type": "ToolBoxMediaLibrary",
+    "inputs": {
+      "file_path": "/root/ComfyUI/output/images/qwen-image-2.1/flashcard/01_主体_00014_.png",
+      "asset_id": ""
+    },
+    "_meta": {
+      "title": "tb-media-library - 原始透明主体",
+      "ir_pos": [
+        0,
+        0
+      ]
+    }
+  },
+  "2": {
+    "class_type": "ToolBoxLoadImagePath",
+    "inputs": {
+      "path": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "tb-load-image-path - 原始透明主体",
+      "ir_pos": [
+        400,
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "IRImageLayer",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "mask": [
+        "2",
+        1
+      ],
+      "layer_id": "subject",
+      "mask_mode": "inverted_alpha"
+    },
+    "_meta": {
+      "title": "IR Image Layer - subject",
+      "ir_pos": [
+        760,
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "IRMergeLayers",
+    "inputs": {
+      "layer": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Merge Layers - 显式图层顺序",
+      "ir_pos": [
+        1900,
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "IRCreateScene",
+    "inputs": {
+      "layers": [
+        "4",
+        0
+      ],
+      "name": "08_character_viewer_real",
+      "width": 832,
+      "height": 1232,
+      "background": "#00000000"
+    },
+    "_meta": {
+      "title": "IR Create Scene - 原始尺寸画布",
+      "ir_pos": [
+        2250,
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "IRCardPresentation",
+    "inputs": {
+      "scene": [
+        "5",
+        0
+      ],
+      "corner_radius": 0,
+      "max_rotation": 32,
+      "projection": "perspective",
+      "camera_distance": 6,
+      "framing": 1.12
+    },
+    "_meta": {
+      "title": "IR Card Presentation - 共享透视与边框",
+      "ir_pos": [
+        2600,
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "IRPreviewScene",
+    "inputs": {
+      "scene": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "IR Preview Scene - 交互预览",
+      "ir_pos": [
+        3000,
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "IRExportHTML",
+    "inputs": {
+      "scene": [
+        "6",
+        0
+      ],
+      "filename": "08_character_viewer_real"
+    },
+    "_meta": {
+      "title": "IR Export HTML - 离线单文件",
+      "ir_pos": [
+        3000,
+        460
+      ]
+    }
+  },
+  "9": {
+    "class_type": "IRExportPackage",
+    "inputs": {
+      "scene": [
+        "6",
+        0
+      ],
+      "filename": "08_character_viewer_real"
+    },
+    "_meta": {
+      "title": "IR Export Package - 可移植场景包",
+      "ir_pos": [
+        3000,
+        920
+      ]
+    }
+  }
+}

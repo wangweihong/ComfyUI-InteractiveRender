@@ -13,7 +13,8 @@
 | FIX-06 interaction / appearance | VERIFIED (shared host; installed preview parity follows FIX-08) |
 | FIX-07 lenticular | VERIFIED |
 | FIX-08 host / export parity | VERIFIED |
-| FIX-09–10 | TODO |
+| FIX-09 real workflows | VERIFIED (selected illustration scope) |
+| FIX-10 final regression / owner visual review | TODO |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -319,3 +320,30 @@ Failed attempts preserved: touch endpoint correctly failed at160 and was repaire
 
 ### Remaining Issues / Acceptance
 PASS. All three hosts use current SDK, unchanged portable data and assets, same DPR/input result. Real mobile sensors/physical GPU remain unverified; file-offline success is not a sensor guarantee. Proceed to FIX-09, retain geometric regression workflows and add real-material versions without new advanced nodes or a second renderer.
+
+
+## FIX-09: Real workflows and precise calibrated controls
+
+### Status
+VERIFIED for the user-selected illustration scope; photography generation deferred.
+
+### Problem / Root Cause
+Working SDK geometry/material settings had no corresponding inputs on existing nodes; shipped examples were geometric. Actual ComfyUI GUI import also rounded FLOAT values by .1: -119.80799999999999 depth became -119.8, and small optical values could be altered. API-only success did not cover that behavior.
+
+### Reference Implementation / Changes
+Backward-compatible optional depth/edge/clip fields on existing IRLayerTransform, optical controls on IRLayerHolographic, independent shadow mode on IRLayerBlend and camera/frame aperture on IRCardPresentation. The generic aperture helper preserves the primary reference's closed-interior validation/one-pixel repair; open frames still reject. No node classes added, no third-party implementations modified. Defaults use primary-calibrated controls, .15 contour/1 Bloom/stars0. Existing inputs and geometric regression workflows remain available.
+
+Own FLOAT metadata requests exact values, and the own preview extension fixes only ten project node types' widget options. Inspected installed ComfyUI1.58 FLOAT factory: its `!t.round` fallback replaces round:false with global rounding, while widget callback with round=0 preserves input. The own-node adapter sets round=0 after construction; user global preferences and other plugins are unchanged. Unit checks enforce scope and retained bounds.
+
+Added nine real GUI + API workflows, real portable preset, source/size notes and deterministic generators; see examples/README-real.md. Original files use ToolBox media-library paths; existing VHS batch reader loads native sequences. Necessary private derived masks/frames are isolated under output/images/qwen-image-2.1/interactive-render-quality, never copied repeatedly to input. ComfyUI workflow panel: 002 i2i/交互式引擎/真实素材. Final HTML/ZIP exports retain unique filenames.
+
+### Before / After / Comparison
+Frozen originals / before remain intact. `.local/quality/fix09/three-styles-comparison.jpg` was visually inspected: complete projected shape, correct layer/text placement and primary optical response are restored for all three styles; old front projection enlarges/crops them. Production exports' seven full-resolution fixed-angle Canvas PNGs for all three styles match the calibrated FIX-06 fixture output **byte-for-byte** (21 views). This establishes actual node/API pipeline parity with that accepted scene, not an invented claim of exact RGBM-versus-float reference pixels. The primary reference's encoded contact shadow and current linear composition can retain small differences.
+
+### Test Results
+Build/typecheck PASS; root Vitest19 passed; standalone SDK11 passed; full actual ComfyUI pytest44 passed. All nine GUI workflows import and serialize through the real app, and every explicit API input (including exact float values/connections) survives graphToPrompt without tolerance. Actual full-extension Chromium anime UI import/roundtrip/queue/preview passed17.8s with a new exact production-manifest check. Actual animated UI case passed33.8s. Real production fixed-angle/offline browser selection4 passed39.4s; six non-holo variants all run without HTTP. Three styles × seven angles equal their calibrated full-resolution fixture; 06/07 production source and auxiliary hashes match, and all sequence source hashes are distinct.
+
+Failures retained: first runtime folder write lacked permission under container-owned output; created/chowned only the new task-owned directory. GUI strict float assertion correctly failed before the scoped fix; round:false metadata alone also failed due the installed factory fallback. Exact assertion preserved, final nine-workflow roundtrip passes. First full-profile anime UI timeout queued41.495s behind an unrelated video job, then3.169s execution; unchanged45-second case passed on retry without touching the other job.
+
+### Remaining Issues / Acceptance
+PASS for selected real workflows. Anime832×1232 and realistic944×1680 remain native below1024 width; neither was enlarged and called higher-resolution source art. Game-style source2456×1296 remains wide. Three discrete padded1024×1536 illustration images and the native-pixel1024×1536×16 camera-animation sequence cover the larger canvas requirement. Not a generated16-pose character animation. Owner's final visual approval, physical GPU performance and real phones remain open; no P5. Current actual HTML was also inspected in the visible Chromium-based app browser, including its real back, and the front preview tab is retained.

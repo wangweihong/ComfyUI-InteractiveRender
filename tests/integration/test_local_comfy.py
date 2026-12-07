@@ -34,6 +34,10 @@ def request(path, body=None):
     ],
 )
 def test_api_export(name):
+    _run_api_export(name)
+
+
+def _run_api_export(name):
     api = json.loads((ROOT / f"examples/workflows/{name}.api.json").read_text())
     answer = request("/prompt", {"prompt": api, "client_id": "ir-acceptance"})
     assert not answer.get("node_errors"), answer
@@ -146,3 +150,29 @@ def test_actual_load_image_without_alpha_default_mask():
     with urlopen(URL + url, timeout=10) as response:
         image = Image.open(BytesIO(response.read())).convert("RGBA")
     assert image.size == (8, 6) and image.getchannel("A").getextrema() == (255, 255)
+
+
+@pytest.mark.parametrize("name", [r["name"] for r in json.loads((ROOT/"examples/real-workflows.json").read_text())])
+def test_real_material_workflow_export(name):
+    _run_api_export(name)
+    record=json.loads((ROOT/".local/acceptance"/(name+".history.json")).read_text())
+    manifest=next(v["ir_scene"][0] for v in record["outputs"].values() if "ir_scene" in v)
+    assert manifest["camera"]["type"] == "perspective"
+    if name.startswith(("05_", "06_", "07_")):
+        assert manifest["canvas"]["width"] == 1024 and manifest["canvas"]["height"] == 1536
+        sequence=next(l for l in manifest["layers"] if l["source"]["type"]=="sequence")
+        count=3 if name.startswith("05_") else 16
+        assert len(sequence["source"]["frames"]) == count
+        assert len(set(sequence["source"]["frames"])) == count
+    if name.startswith(("02_","03_","04_")):
+        assert manifest["clipMask"] and len(manifest["layers"]) == 7
+
+
+def test_real_angle_and_time_share_identical_native_sequences():
+    def scene(name):
+        record=json.loads((ROOT/".local/acceptance"/(name+".history.json")).read_text())
+        return next(v["ir_scene"][0] for v in record["outputs"].values() if "ir_scene" in v)
+    a,b=scene("06_motion_lenticular_real"),scene("07_animated_card_real")
+    for left,right in zip(a["layers"],b["layers"]):
+        assert left["source"]==right["source"]
+        assert left.get("material")==right.get("material")
