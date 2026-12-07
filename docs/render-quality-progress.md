@@ -12,7 +12,8 @@
 | FIX-05 material masks / visibility | VERIFIED |
 | FIX-06 interaction / appearance | VERIFIED (shared host; installed preview parity follows FIX-08) |
 | FIX-07 lenticular | VERIFIED |
-| FIX-08–10 | TODO |
+| FIX-08 host / export parity | VERIFIED |
+| FIX-09–10 | TODO |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -295,3 +296,26 @@ Failed attempts retained: helper accidentally placed derivative code in vertex s
 
 ### Remaining Issues / Acceptance
 PASS for FIX-07. Camera-animation sequence verifies continuous real-image motion; independently generated 16-pose character animation is not claimed. Real physical GPU/mobile throughput remains unverified. Full-profile installed ComfyUI UI test now also passes (4 cases); the previous queue timeout is resolved without interrupting the other job. Continue to FIX-08.
+
+
+## FIX-08: Identical renderer, manifest, assets and fixed-input output
+
+### Status
+VERIFIED
+
+### Problem / Root Cause
+The installed plugin still had old bundles while workspace SDK was repaired. Immediate UI assertions no longer represented continuous interaction. Touch pointerleave after lift unexpectedly replaced the flip's 180-degree target with the mouse neutral 160-degree pose.
+
+### Reference Implementation / Changes
+All three products continue importing the same SDK/shared mount. Deterministic BUILD_ID hashes production sources into every build, exposed on canvas.dataset.irBuild and SDK. Export cache already keys the host bundle hash. Installed current runtime files only; no third-party node/settings edits. Pointerleave neutral return now applies to mouse hover, preserving a completed touch tap's flip target. Existing interaction checks retain exact 180-degree endpoints and wait for animation completion.
+
+### Before / After / Comparison
+Previously installed output is represented by the frozen original bundles. New `.local/quality/fix08/parity-dpr{1,2}.json` records exact per-view PNG hashes and source build ID. Actual ComfyUI IRPreviewScene receives production history output from 03 and 07; HTML, ZIP manifest and every downloaded/embedded asset are byte-checked. Test draws through each host's actual mounted renderer at the same logical 320×480 / DPR1 and DPR2 (640×960), seven static angles including real back and four animation inputs/times. All three Canvas PNGs match **exactly** at every fixed input. This checks renderer equality; host DOM/CSS stage sizes deliberately differ and are not used to excuse pixel mismatches. Native high-resolution quality remains covered by separate real fixtures.
+
+### Test Results
+Build/typecheck PASS; root Vitest 17 passed; standalone SDK 11 passed; actual ComfyUI pytest 32 passed. Motion/optical selection 8 passed, parity 2 passed (38.3s). Previous queue timeout resolved: actual UI import/roundtrip/preview and three offline/viewer checks 4 passed. With queue confirmed empty, actually stopped the ComfyUI container, verified port8188 unavailable, reopened HTML/ZIP offline and exercised tilt/touch flip: 4 passed, zero HTTP requests. Container start restored immediately afterwards; startup readiness checked before further API work.
+
+Failed attempts preserved: touch endpoint correctly failed at160 and was repaired in host, not relaxed. Initial new parity harness acted on the prior graph before async import completed; waiting for a unique imported IRCreateScene name and attached actual node widget resolved the race. Exact image/asset/build assertions remain unchanged. Old immediate optical assertions now wait for exact final angle.
+
+### Remaining Issues / Acceptance
+PASS. All three hosts use current SDK, unchanged portable data and assets, same DPR/input result. Real mobile sensors/physical GPU remain unverified; file-offline success is not a sensor guarantee. Proceed to FIX-09, retain geometric regression workflows and add real-material versions without new advanced nodes or a second renderer.

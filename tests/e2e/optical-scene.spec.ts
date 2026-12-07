@@ -34,8 +34,9 @@ test("Gate 3 exported optical card draws offline, tilts and flips", async ({
   const canvas = page.locator("canvas");
   const before = await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL());
   await page.mouse.move(500, 300);
-  const after = await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL());
-  expect(after).not.toEqual(before);
+  await expect
+    .poll(() => canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL()))
+    .not.toEqual(before);
   const rotation = () =>
     canvas.evaluate((c) =>
       Number(
@@ -44,10 +45,9 @@ test("Gate 3 exported optical card draws offline, tilts and flips", async ({
         )![1],
       ),
     );
-  const yaw = await rotation();
   await canvas.focus();
   await page.keyboard.press("Enter");
-  expect((await rotation()) - yaw).toBeCloseTo(180, 3);
+  await expect.poll(rotation).toBe(180);
 });
 test("touch tap flips exported card through pointer input", async ({
   browser,
@@ -59,13 +59,14 @@ test("touch tap flips exported card through pointer input", async ({
   await canvas.waitFor();
   const box = (await canvas.boundingBox())!;
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
-  const rotation = await canvas.evaluate((c) =>
-    Number(
-      c.parentElement!.parentElement!.style.transform.match(
-        /rotateY\(([-.0-9]+)deg\)/,
-      )![1],
-    ),
-  );
-  expect(rotation).toBeCloseTo(180, 2);
+  const rotation = () =>
+    canvas.evaluate((c) =>
+      Number(
+        c.parentElement!.parentElement!.style.transform.match(
+          /rotateY\(([-.0-9]+)deg\)/,
+        )![1],
+      ),
+    );
+  await expect.poll(rotation).toBe(180);
   await context.close();
 });

@@ -374,8 +374,8 @@ export async function mountScene(
     );
     card.addEventListener(
       "pointerleave",
-      () => {
-        if (state.pointer === null && !sensor)
+      (e) => {
+        if (e.pointerType === "mouse" && state.pointer === null && !sensor)
           target(state.base + neutralYaw, neutralPitch);
       },
       { signal },

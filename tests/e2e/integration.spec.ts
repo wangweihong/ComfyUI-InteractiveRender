@@ -75,10 +75,13 @@ test("Gate 2 real ComfyUI file import, serialization and interactive preview", a
     .evaluate((c: HTMLCanvasElement) => c.toDataURL());
   const bounds = await page.locator("canvas[data-ready=true]").boundingBox();
   await page.mouse.move(bounds!.x + 20, bounds!.y + 40);
-  const next = await page
-    .locator("canvas[data-ready=true]")
-    .evaluate((c: HTMLCanvasElement) => c.toDataURL());
-  expect(next).not.toEqual(initial);
+  await expect
+    .poll(() =>
+      page
+        .locator("canvas[data-ready=true]")
+        .evaluate((c: HTMLCanvasElement) => c.toDataURL()),
+    )
+    .not.toEqual(initial);
 });
 test("Gate 2 actual exported file runs offline with no HTTP requests", async ({
   page,

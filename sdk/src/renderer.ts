@@ -1,3 +1,4 @@
+import { BUILD_ID } from "./build-id";
 import type {
   AssetResolver,
   SceneManifest,
@@ -19,6 +20,7 @@ export function createRenderer({
   pixelRatio = 1,
   maxTextureBytes = 256 * 1024 * 1024,
 }: RendererOptions): Renderer {
+  canvas.dataset.irBuild = BUILD_ID;
   const gl = canvas.getContext("webgl2", {
     alpha: true,
     premultipliedAlpha: true,

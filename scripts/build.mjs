@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { build } from "vite";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -18,6 +19,29 @@ writeFileSync(
     'require("ajv/dist/runtime/ucs2length").default',
     "((value)=>{let count=0;for(const character of value)count++;return count})",
   ),
+);
+// One deterministic source identity across SDK, preview and every offline host.
+const sourceFiles = [];
+function collectSources(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = dir + "/" + entry.name;
+    if (entry.isDirectory()) collectSources(path);
+    else if (
+      /\.(ts|js)$/.test(path) &&
+      !path.endsWith("/build-id.ts") &&
+      !path.endsWith(".test.ts")
+    )
+      sourceFiles.push(path);
+  }
+}
+collectSources("sdk/src");
+collectSources("frontend");
+const identity = createHash("sha256");
+for (const path of sourceFiles.sort())
+  identity.update(path + "\0").update(readFileSync(path));
+writeFileSync(
+  "sdk/src/build-id.ts",
+  `export const BUILD_ID = "${identity.digest("hex")}";\n`,
 );
 await build({
   configFile: false,
