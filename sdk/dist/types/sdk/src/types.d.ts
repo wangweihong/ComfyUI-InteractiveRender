@@ -52,6 +52,7 @@ export type LayerEffect = {
     type: "contourGlow";
     intensity: number;
 };
+export type MaskChannel = "coverage" | "alpha" | "luminance";
 export interface Layer {
     id: string;
     source: Source;
@@ -68,6 +69,8 @@ export interface Layer {
         emissionMask?: string;
         emissionFrames?: string[];
         holographicFrames?: string[];
+        holographicChannel?: MaskChannel;
+        emissionChannel?: MaskChannel;
     };
     effects?: LayerEffect[];
 }

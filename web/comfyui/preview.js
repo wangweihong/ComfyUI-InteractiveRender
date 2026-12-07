@@ -214,6 +214,16 @@ var t = c, n = {
 					pattern: "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
 					maxLength: 240
 				},
+				holographicChannel: { enum: [
+					"coverage",
+					"alpha",
+					"luminance"
+				] },
+				emissionChannel: { enum: [
+					"coverage",
+					"alpha",
+					"luminance"
+				] },
 				emissionFrames: {
 					type: "array",
 					items: {
@@ -1759,9 +1769,9 @@ function c(e, { instancePath: t = "", parentData: l, parentDataProperty: u, root
 							}
 						}
 						if (e.material !== void 0) {
-							let n = e.material;
-							if (n && typeof n == "object" && !Array.isArray(n)) {
-								for (let e in n) if (e !== "holographicMask" && e !== "emissionMask" && e !== "emissionFrames" && e !== "holographicFrames") {
+							let i = e.material;
+							if (i && typeof i == "object" && !Array.isArray(i)) {
+								for (let e in i) if (e !== "holographicMask" && e !== "emissionMask" && e !== "holographicChannel" && e !== "emissionChannel" && e !== "emissionFrames" && e !== "holographicFrames") {
 									let n = {
 										instancePath: t + "/layers/" + c + "/material",
 										schemaPath: "#/$defs/layer/properties/material/additionalProperties",
@@ -1771,8 +1781,8 @@ function c(e, { instancePath: t = "", parentData: l, parentDataProperty: u, root
 									};
 									f === null ? f = [n] : f.push(n), p++;
 								}
-								if (n.holographicMask !== void 0) {
-									let e = n.holographicMask;
+								if (i.holographicMask !== void 0) {
+									let e = i.holographicMask;
 									if (typeof e == "string") {
 										if (r(e) > 240) {
 											let e = {
@@ -1805,8 +1815,8 @@ function c(e, { instancePath: t = "", parentData: l, parentDataProperty: u, root
 										f === null ? f = [e] : f.push(e), p++;
 									}
 								}
-								if (n.emissionMask !== void 0) {
-									let e = n.emissionMask;
+								if (i.emissionMask !== void 0) {
+									let e = i.emissionMask;
 									if (typeof e == "string") {
 										if (r(e) > 240) {
 											let e = {
@@ -1839,8 +1849,34 @@ function c(e, { instancePath: t = "", parentData: l, parentDataProperty: u, root
 										f === null ? f = [e] : f.push(e), p++;
 									}
 								}
-								if (n.emissionFrames !== void 0) {
-									let e = n.emissionFrames;
+								if (i.holographicChannel !== void 0) {
+									let e = i.holographicChannel;
+									if (e !== "coverage" && e !== "alpha" && e !== "luminance") {
+										let e = {
+											instancePath: t + "/layers/" + c + "/material/holographicChannel",
+											schemaPath: "#/$defs/layer/properties/material/properties/holographicChannel/enum",
+											keyword: "enum",
+											params: { allowedValues: n.properties.material.properties.holographicChannel.enum },
+											message: "must be equal to one of the allowed values"
+										};
+										f === null ? f = [e] : f.push(e), p++;
+									}
+								}
+								if (i.emissionChannel !== void 0) {
+									let e = i.emissionChannel;
+									if (e !== "coverage" && e !== "alpha" && e !== "luminance") {
+										let e = {
+											instancePath: t + "/layers/" + c + "/material/emissionChannel",
+											schemaPath: "#/$defs/layer/properties/material/properties/emissionChannel/enum",
+											keyword: "enum",
+											params: { allowedValues: n.properties.material.properties.emissionChannel.enum },
+											message: "must be equal to one of the allowed values"
+										};
+										f === null ? f = [e] : f.push(e), p++;
+									}
+								}
+								if (i.emissionFrames !== void 0) {
+									let e = i.emissionFrames;
 									if (Array.isArray(e)) {
 										if (e.length > 256) {
 											let e = {
@@ -1908,8 +1944,8 @@ function c(e, { instancePath: t = "", parentData: l, parentDataProperty: u, root
 										f === null ? f = [e] : f.push(e), p++;
 									}
 								}
-								if (n.holographicFrames !== void 0) {
-									let e = n.holographicFrames;
+								if (i.holographicFrames !== void 0) {
+									let e = i.holographicFrames;
 									if (Array.isArray(e)) {
 										if (e.length > 256) {
 											let e = {
@@ -2883,13 +2919,21 @@ function l(e) {
 }
 function u(e) {
 	return [.../* @__PURE__ */ new Set([
-		...e.layers.flatMap((e) => [...e.source.type === "image" ? [e.source.path] : e.source.frames, ...Object.values(e.material ?? {}).flat()]),
+		...e.layers.flatMap((e) => [...e.source.type === "image" ? [e.source.path] : e.source.frames, ...d(e.material)]),
 		...e.presentation?.back ? [e.presentation.back] : [],
 		...e.clipMask ? [e.clipMask] : []
 	])];
 }
+function d(e) {
+	return [
+		e?.holographicMask,
+		e?.emissionMask,
+		...e?.holographicFrames ?? [],
+		...e?.emissionFrames ?? []
+	].filter((e) => e !== void 0);
+}
 // sdk/src/behavior.ts
-function d(e, t, n) {
+function f(e, t, n) {
 	let r = e.transform, i = r?.position?.[0] ?? t.canvas.width / 2, a = r?.position?.[1] ?? t.canvas.height / 2, o = 0, s = 0, c = 0, l = 0, u = e.source.type === "sequence" ? e.source.frames.length : 1;
 	for (let r of e.behaviors ?? []) {
 		if (r.type === "parallax" && (i += Math.sin(n.yaw % 360 * Math.PI / 180) * r.strength * t.canvas.width, a += Math.sin(n.pitch % 360 * Math.PI / 180) * r.strength * t.canvas.height), r.type === "animation") {
@@ -2915,7 +2959,7 @@ function d(e, t, n) {
 	};
 }
 // sdk/src/projection.ts
-function f(e, t) {
+function p(e, t) {
 	let n = /* @__PURE__ */ new Float32Array(16);
 	for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) {
 		let a = 0;
@@ -2924,7 +2968,7 @@ function f(e, t) {
 	}
 	return n;
 }
-function p(e, t, n) {
+function m(e, t, n) {
 	let r = -t.pitch * Math.PI / 180, i = t.yaw * Math.PI / 180, a = Math.sin(r), o = Math.cos(r), s = Math.sin(i), c = Math.cos(i), l = [
 		1,
 		0,
@@ -2959,9 +3003,9 @@ function p(e, t, n) {
 		0,
 		0,
 		1
-	], d = e.camera?.distance ?? 6, p = .1, m = Math.max(30, d * 5), h = d / (e.canvas.height / e.canvas.width * (e.camera?.framing ?? 1.12));
+	], d = e.camera?.distance ?? 6, f = .1, m = Math.max(30, d * 5), h = d / (e.canvas.height / e.canvas.width * (e.camera?.framing ?? 1.12));
 	return {
-		matrix: f([
+		matrix: p([
 			h / n,
 			0,
 			0,
@@ -2972,13 +3016,13 @@ function p(e, t, n) {
 			0,
 			0,
 			0,
-			(m + p) / (p - m),
+			(m + f) / (f - m),
 			-1,
 			0,
 			0,
-			2 * m * p / (p - m),
+			2 * m * f / (f - m),
 			0
-		], f([
+		], p([
 			1,
 			0,
 			0,
@@ -2995,12 +3039,12 @@ function p(e, t, n) {
 			0,
 			-d,
 			1
-		], f(l, u))),
+		], p(l, u))),
 		front: o * c >= 0,
 		view: [-s * o, a]
 	};
 }
-function m(e) {
+function h(e) {
 	let [t, n, r, i, a, o, s, c, l] = e, u = a * l - c * o, d = s * o - i * l, f = i * c - s * a, p = c * r - n * l, m = t * l - s * r, h = s * n - t * c, g = n * o - a * r, _ = i * r - t * o, v = t * a - i * n, y = t * u + i * p + s * g;
 	if (!(Math.abs(y) < 1e-12)) return new Float32Array([
 		u,
@@ -3014,7 +3058,7 @@ function m(e) {
 		v
 	].map((e) => e / y));
 }
-function h(e, t, n, r, i) {
+function g(e, t, n, r, i) {
 	let a = Math.cos(n.rotation), o = Math.sin(n.rotation), s = t.canvas.width / 2, c = (c, l) => {
 		let u = (c - n.anchor[0]) * r * n.scale[0], d = (l - n.anchor[1]) * i * n.scale[1], f = (n.x + a * u - o * d - s) / s, p = -(n.y + o * u + a * d - t.canvas.height / 2) / s, m = (n.z ?? 0) / s, h = e[0] * f + e[4] * p + e[8] * m + e[12], g = e[1] * f + e[5] * p + e[9] * m + e[13], _ = e[3] * f + e[7] * p + e[11] * m + e[15];
 		return [
@@ -3023,16 +3067,16 @@ function h(e, t, n, r, i) {
 			_
 		];
 	}, l = c(0, 0), u = c(1, 0), d = c(0, 1);
-	if (!(Math.max(l[2], u[2], d[2]) <= 0)) return m([
+	if (!(Math.max(l[2], u[2], d[2]) <= 0)) return h([
 		...u.map((e, t) => e - l[t]),
 		...d.map((e, t) => e - l[t]),
 		...l
 	]);
 }
 // sdk/src/shaders.ts
-var g = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", _ = "#version 300 es\nprecision highp float;in vec2 uv;layout(location=0) out vec4 color;layout(location=1) out vec4 emitted;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform float foilStrength,glitterStrength,starsStrength,glareStrength;\nuniform sampler2D previousEmission;uniform float emissionEnabled;\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n vec3 sourceEmission=vec3(0);float sourceLine=0.;\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float bandPhase=optical.x*.65+optical.y*.4+view.x*1.9+view.y*.85;\n  float band=pow(max(0.,1.-abs(fract(bandPhase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){vec4 hm=texture(holoMask,q);if(fm>0.)hm=mix(hm,texture(nextHoloMask,q),fm);coverage=hm.r*hm.a;}\n   // Reference optics modulate artwork in display color, before the\n   // independently composed linear HDR light. Do not tint linear texels.\n   vec3 base=srgb(src.rgb/max(src.a,.000001));\n   base=mix(base,base*(.64+spectrum*.7)+spectrum*.07,band*.48*holographic*coverage*foilStrength);\n   float micro=pow(hash(floor(optical*vec2(620.,868.))),28.);\n   vec2 cell=fract(optical*vec2(24.,34.))-.5;\n   float seed=hash(floor(optical*vec2(24.,34.)));\n   float star=pow(max(0.,1.-abs(cell.x)*18.),14.)*pow(max(0.,1.-abs(cell.y)*2.),6.)+pow(max(0.,1.-abs(cell.y)*18.),14.)*pow(max(0.,1.-abs(cell.x)*2.),6.);\n   base+=spectrum*(star*step(.965,seed)*starsStrength+micro*glitterStrength)*band*holographic*coverage;\n   float glare=pow(max(0.,1.-length((optical-vec2(.5+view.x,.6+view.y))*vec2(1.,.75))),5.);\n   base+=vec3(glare*glareStrength*holographic*coverage);\n   src.rgb=linearize(clamp(base,0.,1.))*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){vec4 em=texture(emissionMask,q);if(fm>0.)em=mix(em,texture(nextEmissionMask,q),fm);line=em.r*em.a;}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   sourceLine=line*src.a;\n   sourceEmission=(spectrum*.85+vec3(.15))*sourceLine*contour*40.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));\n vec4 previousLight=emissionEnabled>.5?texture(previousEmission,uv):vec4(0);\n emitted=vec4(sourceEmission*opacity+previousLight.rgb*(1.-src.a),sourceLine*opacity+previousLight.a*(1.-src.a));}", v = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,bloom,bloomWide,emissionTexture,aperture,backImage;\nuniform mat3 screenToCard;\nuniform float bloomIntensity,hdrEnabled,cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){\n float coverage=1.;\n if(cameraEnabled>.5){\n  if(cardVisible<.5){color=vec4(0);return;}\n  vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;\n  vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));\n  float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;\n  float aa=max(fwidth(distance),.000001);\n  coverage=1.-smoothstep(-aa*.5,aa*.5,distance);\n  if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);\n  if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}\n  if(clipOnOutput<.5)coverage=1.;\n }\n vec4 c=texture(image,uv);\n vec3 base=clamp(c.rgb/max(c.a,.000001),0.,1.);\n if(hdrEnabled>.5){\n  vec4 emission=texture(emissionTexture,uv);\n  vec3 halo=vec3(0);\n  if(bloomIntensity>0.)halo=(texture(bloom,uv).rgb*.55+texture(bloomWide,uv).rgb*.8)*emission.a*bloomIntensity*.85;\n  vec3 light=emission.rgb*.38+halo;\n  // Reference display mapping AFTER the independent HDR emission and both\n  // bloom scales. Base artwork stays unchanged wherever there is no light.\n  if(any(greaterThan(light,vec3(0))))base=1.-(1.-base)*exp(-max(light,vec3(0)));\n }\n color=vec4(srgb(base)*c.a,c.a)*coverage;\n}", y = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
+var _ = "#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}", v = "#version 300 es\nprecision highp float;in vec2 uv;layout(location=0) out vec4 color;layout(location=1) out vec4 emitted;\nuniform sampler2D image,nextImage,previous,holoMask,emissionMask,nextHoloMask,nextEmissionMask;uniform vec2 canvasSize,imageSize,position,anchor,scale,view;uniform float angle,opacity,holographic,contour,hasHoloMask,hasEmissionMask,frameMix,stripeDensity;uniform int blendMode;\nuniform mat3 screenToLayer;uniform float projected,clampOutside;\nuniform float foilStrength,glitterStrength,starsStrength,glareStrength;\nuniform sampler2D previousEmission;uniform float emissionEnabled;\nuniform int holoChannel,emissionChannel;\nfloat maskCoverage(vec4 mask,int channel){return channel==1?mask.a:channel==2?dot(mask.rgb,vec3(.2126,.7152,.0722))*mask.a:mask.r*mask.a;}\nuniform sampler2D aperture;uniform mat3 screenToCard;uniform float applyCardClip,hasAperture,cornerRadius,cardAspect;\nfloat cardCoverage(){vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;float aa=max(fwidth(distance),.000001);return hasAperture>.5?texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.):1.-smoothstep(-aa*.5,aa*.5,distance);}\nvec3 linearize(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvec4 texel(sampler2D source,ivec2 p){vec4 c=texelFetch(source,clamp(p,ivec2(0),ivec2(imageSize)-1),0);return vec4(linearize(c.rgb)*c.a,c.a);}\nvec4 sampleLinear(sampler2D source,vec2 q){vec2 p=q*imageSize-.5;ivec2 b=ivec2(floor(p));vec2 f=fract(p);return mix(mix(texel(source,b),texel(source,b+ivec2(1,0)),f.x),mix(texel(source,b+ivec2(0,1)),texel(source,b+ivec2(1,1)),f.x),f.y);}\nfloat sampleAlpha(vec2 q,float fm){return fm<=0.?texture(image,q).a:mix(texture(image,q).a,texture(nextImage,q).a,fm);}\nvec3 rainbow(float t){return .52+.48*cos(6.28318*(t+vec3(0.,.33,.67)));}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){vec2 p=vec2(uv.x,1.-uv.y)*canvasSize-position;float c=cos(angle),s=sin(angle);p=mat2(c,-s,s,c)*p;vec2 q=p/(imageSize*scale)+anchor;if(projected>.5){vec3 local=screenToLayer*vec3(uv,1);q=local.xy/local.z;}float fm=frameMix<=0.?0.:frameMix>=1.?1.:stripeDensity>0.?step(fract(q.x*stripeDensity),frameMix):frameMix;vec4 src=sampleLinear(image,q);if(fm>0.)src=mix(src,sampleLinear(nextImage,q),fm);if(clampOutside<.5&&(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1)))))src=vec4(0);\n vec3 sourceEmission=vec3(0);float sourceLine=0.;\n if(applyCardClip>.5)src*=cardCoverage();\n if(src.a>0.&&(holographic>0.||contour>0.)){\n  vec2 optical=projected>.5?vec2(q.x,1.-q.y):q;\n  float phase=optical.x*.62+optical.y*.36+view.x*1.9+view.y*.8;\n  vec3 spectrum=rainbow(phase*2.2);\n  float bandPhase=optical.x*.65+optical.y*.4+view.x*1.9+view.y*.85;\n  float band=pow(max(0.,1.-abs(fract(bandPhase+.16)-.5)*2.),3.);\n  if(holographic>0.){\n   float coverage=1.;\n   if(hasHoloMask>.5){coverage=maskCoverage(texture(holoMask,q),holoChannel);if(fm>0.)coverage=mix(coverage,maskCoverage(texture(nextHoloMask,q),holoChannel),fm);}\n   // Reference optics modulate artwork in display color, before the\n   // independently composed linear HDR light. Do not tint linear texels.\n   vec3 base=srgb(src.rgb/max(src.a,.000001));\n   base=mix(base,base*(.64+spectrum*.7)+spectrum*.07,band*.48*holographic*coverage*foilStrength);\n   float micro=pow(hash(floor(optical*vec2(620.,868.))),28.);\n   vec2 cell=fract(optical*vec2(24.,34.))-.5;\n   float seed=hash(floor(optical*vec2(24.,34.)));\n   float star=pow(max(0.,1.-abs(cell.x)*18.),14.)*pow(max(0.,1.-abs(cell.y)*2.),6.)+pow(max(0.,1.-abs(cell.y)*18.),14.)*pow(max(0.,1.-abs(cell.x)*2.),6.);\n   base+=spectrum*(star*step(.965,seed)*starsStrength+micro*glitterStrength)*band*holographic*coverage;\n   float glare=pow(max(0.,1.-length((optical-vec2(.5+view.x,.6+view.y))*vec2(1.,.75))),5.);\n   base+=vec3(glare*glareStrength*holographic*coverage);\n   src.rgb=linearize(clamp(base,0.,1.))*src.a;\n  }\n  if(contour>0.){\n   float line;\n   if(hasEmissionMask>.5){line=maskCoverage(texture(emissionMask,q),emissionChannel);if(fm>0.)line=mix(line,maskCoverage(texture(nextEmissionMask,q),emissionChannel),fm);}\n   else{vec2 d=1./imageSize;line=max(0.,src.a-min(min(sampleAlpha(q+vec2(d.x,0),fm),sampleAlpha(q-vec2(d.x,0),fm)),min(sampleAlpha(q+vec2(0,d.y),fm),sampleAlpha(q-vec2(0,d.y),fm))));}\n   sourceLine=line*src.a;\n   sourceEmission=(spectrum*.85+vec3(.15))*sourceLine*contour*40.*smoothstep(.025,.42,band);\n  }\n }\n src*=opacity;vec4 dst=texture(previous,uv);vec3 cs=src.rgb/max(src.a,.000001),cd=dst.rgb/max(dst.a,.000001),blended=cs;if(blendMode==1)blended=cs+cd;if(blendMode==2)blended=cs*cd;if(blendMode==3)blended=cs+cd-cs*cd;\n color=vec4(src.rgb*(1.-dst.a)+dst.rgb*(1.-src.a)+blended*src.a*dst.a,src.a+dst.a*(1.-src.a));\n vec4 previousLight=emissionEnabled>.5?texture(previousEmission,uv):vec4(0);\n emitted=vec4(sourceEmission*opacity+previousLight.rgb*(1.-src.a),sourceLine*opacity+previousLight.a*(1.-src.a));}", y = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;\nuniform sampler2D image,bloom,bloomWide,emissionTexture,aperture,backImage;\nuniform mat3 screenToCard;\nuniform float bloomIntensity,hdrEnabled,cameraEnabled,cardVisible,isBack,hasAperture,hasBack,cornerRadius,cardAspect,clipOnOutput;\nvec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}\nvoid main(){\n float coverage=1.;\n if(cameraEnabled>.5){\n  if(cardVisible<.5){color=vec4(0);return;}\n  vec3 card=screenToCard*vec3(uv,1);vec2 q=card.xy/card.z;\n  vec2 e=abs((q-.5)*vec2(1.,cardAspect))-(vec2(.5,cardAspect*.5)-vec2(cornerRadius));\n  float distance=length(max(e,0.))+min(max(e.x,e.y),0.)-cornerRadius;\n  float aa=max(fwidth(distance),.000001);\n  coverage=1.-smoothstep(-aa*.5,aa*.5,distance);\n  if(hasAperture>.5)coverage=texture(aperture,q).a*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);\n  if(isBack>.5){vec4 back=hasBack>.5?texture(backImage,vec2(1.-q.x,q.y)):vec4(0);color=vec4(back.rgb*back.a,back.a)*coverage;return;}\n  if(clipOnOutput<.5)coverage=1.;\n }\n vec4 c=texture(image,uv);\n vec3 base=clamp(c.rgb/max(c.a,.000001),0.,1.);\n if(hdrEnabled>.5){\n  vec4 emission=texture(emissionTexture,uv);\n  vec3 halo=vec3(0);\n  if(bloomIntensity>0.)halo=(texture(bloom,uv).rgb*.55+texture(bloomWide,uv).rgb*.8)*emission.a*bloomIntensity*.85;\n  vec3 light=emission.rgb*.38+halo;\n  // Reference display mapping AFTER the independent HDR emission and both\n  // bloom scales. Base artwork stays unchanged wherever there is no light.\n  if(any(greaterThan(light,vec3(0))))base=1.-(1.-base)*exp(-max(light,vec3(0)));\n }\n color=vec4(srgb(base)*c.a,c.a)*coverage;\n}", b = "#version 300 es\nprecision highp float;in vec2 uv;out vec4 color;uniform sampler2D image;uniform vec2 stepSize;uniform float extract;\nvoid main(){vec3 c=vec3(0);float total=0.;for(int i=-4;i<=4;i++){float f=float(i),w=exp(-f*f/8.);vec3 v=texture(image,uv+stepSize*f).rgb;if(extract>.5)v=max(v-vec3(1.),vec3(0));c+=v*w;total+=w;}color=vec4(c/total,1.);}";
 // sdk/src/renderer.ts
-function b({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
+function x({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	let r = e.getContext("webgl2", {
 		alpha: !0,
 		premultipliedAlpha: !0,
@@ -3041,55 +3085,55 @@ function b({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 	});
 	if (!r) throw Error("WebGL2 unavailable");
 	if (!Number.isFinite(t) || t <= 0) throw Error("Invalid pixelRatio");
-	let i = !1, a = 0, o, s = /* @__PURE__ */ new Map(), c = [], f = [], m = !1, b = 0, x = e.width, S = e.height, C = {
+	let i = !1, a = 0, o, s = /* @__PURE__ */ new Map(), c = [], p = [], h = !1, x = 0, S = e.width, C = e.height, w = {
 		yaw: 0,
 		pitch: 0,
 		time: 0
-	}, w = [], T = [];
-	function E() {
+	}, T = [], E = [];
+	function D() {
 		if (i) throw Error("Renderer disposed");
 		if (r.isContextLost()) throw Error("WebGL context lost: recreate renderer");
 	}
-	function D(e, t) {
+	function O(e, t) {
 		let n = r.createShader(e);
-		if (w.push(n), r.shaderSource(n, t), r.compileShader(n), !r.getShaderParameter(n, r.COMPILE_STATUS)) throw Error(r.getShaderInfoLog(n) || "Shader error");
+		if (T.push(n), r.shaderSource(n, t), r.compileShader(n), !r.getShaderParameter(n, r.COMPILE_STATUS)) throw Error(r.getShaderInfoLog(n) || "Shader error");
 		return n;
 	}
-	function O(e) {
+	function k(e) {
 		let t = r.createProgram();
-		if (T.push(t), r.attachShader(t, D(r.VERTEX_SHADER, g)), r.attachShader(t, D(r.FRAGMENT_SHADER, e)), r.linkProgram(t), !r.getProgramParameter(t, r.LINK_STATUS)) throw Error(r.getProgramInfoLog(t) || "Link error");
+		if (E.push(t), r.attachShader(t, O(r.VERTEX_SHADER, _)), r.attachShader(t, O(r.FRAGMENT_SHADER, e)), r.linkProgram(t), !r.getProgramParameter(t, r.LINK_STATUS)) throw Error(r.getProgramInfoLog(t) || "Link error");
 		return t;
 	}
-	let k, A, j;
+	let A, j, M;
 	try {
-		k = O(_), A = O(v), j = O(y);
+		A = k(v), j = k(y), M = k(b);
 	} catch (e) {
-		throw w.forEach((e) => r.deleteShader(e)), T.forEach((e) => r.deleteProgram(e)), e;
+		throw T.forEach((e) => r.deleteShader(e)), E.forEach((e) => r.deleteProgram(e)), e;
 	}
-	let M = r.createVertexArray();
-	r.bindVertexArray(M);
-	function N() {
+	let N = r.createVertexArray();
+	r.bindVertexArray(N);
+	function P() {
 		let e = r.createTexture();
 		if (!e) throw Error("Texture allocation failed");
 		return r.bindTexture(r.TEXTURE_2D, e), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_MIN_FILTER, r.LINEAR), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_MAG_FILTER, r.LINEAR), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_WRAP_S, r.CLAMP_TO_EDGE), r.texParameteri(r.TEXTURE_2D, r.TEXTURE_WRAP_T, r.CLAMP_TO_EDGE), e;
 	}
-	function P(e) {
+	function F(e) {
 		e.forEach((e) => {
 			r.deleteFramebuffer(e.framebuffer), r.deleteTexture(e.texture), e.emission && r.deleteTexture(e.emission);
 		});
 	}
-	function F(e, t, n) {
+	function I(e, t, n) {
 		return n ? e * t * 32 + 16 * (Math.max(1, Math.round(e / 2)) * Math.max(1, Math.round(t / 2)) + Math.max(1, Math.round(e / 4)) * Math.max(1, Math.round(t / 4))) : e * t * 8;
 	}
-	function I(i, a) {
-		if (E(), ![i, a].every((e) => Number.isFinite(e) && e > 0)) throw Error("Invalid render size");
+	function L(i, a) {
+		if (D(), ![i, a].every((e) => Number.isFinite(e) && e > 0)) throw Error("Invalid render size");
 		let o = Math.max(1, Math.round(i * t)), s = Math.max(1, Math.round(a * t));
-		if (o > r.getParameter(r.MAX_TEXTURE_SIZE) || s > r.getParameter(r.MAX_TEXTURE_SIZE) || F(o, s, m) + b > n) throw Error("Render size exceeds texture budget");
+		if (o > r.getParameter(r.MAX_TEXTURE_SIZE) || s > r.getParameter(r.MAX_TEXTURE_SIZE) || I(o, s, h) + x > n) throw Error("Render size exceeds texture budget");
 		if (e.width === o && e.height === s && c.length) return;
 		let l = [];
 		try {
 			for (let e = 0; e < 2; e++) {
-				let e = N(), t = r.createFramebuffer();
+				let e = P(), t = r.createFramebuffer();
 				if (!t) throw r.deleteTexture(e), Error("Framebuffer allocation failed");
 				let n = {
 					texture: e,
@@ -3097,42 +3141,42 @@ function b({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 					width: o,
 					height: s
 				};
-				if (l.push(n), r.texImage2D(r.TEXTURE_2D, 0, m ? r.RGBA16F : r.SRGB8_ALPHA8, o, s, 0, r.RGBA, m ? r.HALF_FLOAT : r.UNSIGNED_BYTE, null), r.bindFramebuffer(r.FRAMEBUFFER, t), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT0, r.TEXTURE_2D, e, 0), m && (n.emission = N(), r.texImage2D(r.TEXTURE_2D, 0, r.RGBA16F, o, s, 0, r.RGBA, r.HALF_FLOAT, null), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT1, r.TEXTURE_2D, n.emission, 0)), r.drawBuffers(m ? [r.COLOR_ATTACHMENT0, r.COLOR_ATTACHMENT1] : [r.COLOR_ATTACHMENT0]), r.checkFramebufferStatus(r.FRAMEBUFFER) !== r.FRAMEBUFFER_COMPLETE) throw Error("Framebuffer unavailable");
+				if (l.push(n), r.texImage2D(r.TEXTURE_2D, 0, h ? r.RGBA16F : r.SRGB8_ALPHA8, o, s, 0, r.RGBA, h ? r.HALF_FLOAT : r.UNSIGNED_BYTE, null), r.bindFramebuffer(r.FRAMEBUFFER, t), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT0, r.TEXTURE_2D, e, 0), h && (n.emission = P(), r.texImage2D(r.TEXTURE_2D, 0, r.RGBA16F, o, s, 0, r.RGBA, r.HALF_FLOAT, null), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT1, r.TEXTURE_2D, n.emission, 0)), r.drawBuffers(h ? [r.COLOR_ATTACHMENT0, r.COLOR_ATTACHMENT1] : [r.COLOR_ATTACHMENT0]), r.checkFramebufferStatus(r.FRAMEBUFFER) !== r.FRAMEBUFFER_COMPLETE) throw Error("Framebuffer unavailable");
 			}
 		} catch (e) {
-			throw P(l), e;
+			throw F(l), e;
 		}
-		P(c), P(f), f = [], c = l, e.width = o, e.height = s, x = i, S = a, r.bindFramebuffer(r.FRAMEBUFFER, null);
+		F(c), F(p), p = [], c = l, e.width = o, e.height = s, S = i, C = a, r.bindFramebuffer(r.FRAMEBUFFER, null);
 	}
-	function L(e, t) {
+	function R(e, t) {
 		return r.getUniformLocation(e, t);
 	}
-	function R(e, t = 0) {
+	function z(e, t = 0) {
 		r.activeTexture(r.TEXTURE0 + t), r.bindTexture(r.TEXTURE_2D, e);
 	}
 	return {
 		async loadScene(t, i) {
-			E(), l(t);
-			let d = structuredClone(t), p = !!d.postEffects?.some((e) => e.intensity > 0) || d.layers.some((e) => e.effects?.some((e) => e.type === "contourGlow" && e.intensity > 0));
-			if (p && !r.getExtension("EXT_color_buffer_float")) throw Error("HDR/Bloom requires EXT_color_buffer_float");
-			let h = ++a, g = /* @__PURE__ */ new Map(), _ = 0;
+			D(), l(t);
+			let f = structuredClone(t), m = !!f.postEffects?.some((e) => e.intensity > 0) || f.layers.some((e) => e.effects?.some((e) => e.type === "contourGlow" && e.intensity > 0));
+			if (m && !r.getExtension("EXT_color_buffer_float")) throw Error("HDR/Bloom requires EXT_color_buffer_float");
+			let g = ++a, _ = /* @__PURE__ */ new Map(), v = 0;
 			try {
-				for (let t of u(d)) {
+				for (let t of u(f)) {
 					let o;
 					try {
 						o = await i(t);
 					} catch (e) {
 						throw Error("Asset " + t + ": " + String(e));
 					}
-					if (E(), h !== a) throw Error("Scene load superseded");
+					if (D(), g !== a) throw Error("Scene load superseded");
 					if (o.size > 67108864) throw Error("Asset too large: " + t);
 					let s = URL.createObjectURL(o), c = new Image();
 					try {
-						if (c.src = s, await c.decode(), E(), h !== a) throw Error("Scene load superseded");
+						if (c.src = s, await c.decode(), D(), g !== a) throw Error("Scene load superseded");
 						if (c.width > r.getParameter(r.MAX_TEXTURE_SIZE) || c.height > r.getParameter(r.MAX_TEXTURE_SIZE)) throw Error("Texture too large: " + t);
-						if (_ += c.width * c.height * 4, _ + F(e.width, e.height, p) > n) throw Error("Texture memory budget exceeded");
-						let i = N();
-						g.set(t, {
+						if (v += c.width * c.height * 4, v + I(e.width, e.height, m) > n) throw Error("Texture memory budget exceeded");
+						let i = P();
+						_.set(t, {
 							texture: i,
 							width: c.width,
 							height: c.height
@@ -3143,92 +3187,102 @@ function b({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 						URL.revokeObjectURL(s);
 					}
 				}
-				for (let e of d.layers) {
-					let t = e.source.type === "image" ? e.source.path : e.source.frames[0], n = g.get(t);
-					for (let t of Object.values(e.material ?? {}).flat()) {
-						let r = g.get(t);
+				for (let e of f.layers) {
+					let t = e.source.type === "image" ? e.source.path : e.source.frames[0], n = _.get(t);
+					for (let t of d(e.material)) {
+						let r = _.get(t);
 						if (r.width !== n.width || r.height !== n.height) throw Error("Material dimensions mismatch: " + e.id);
 					}
 					if (e.source.type === "sequence") {
-						let t = g.get(e.source.frames[0]);
+						let t = _.get(e.source.frames[0]);
 						for (let n of [
 							...e.source.frames,
 							...e.material?.emissionFrames ?? [],
 							...e.material?.holographicFrames ?? []
 						]) {
-							let r = g.get(n);
+							let r = _.get(n);
 							if (r.width !== t.width || r.height !== t.height) throw Error("Sequence dimensions mismatch: " + e.id);
 						}
 					}
 				}
-				s.forEach((e) => r.deleteTexture(e.texture)), s = g, o = d, b = _, m !== p && (P(c), c = [], P(f), f = [], m = p);
+				s.forEach((e) => r.deleteTexture(e.texture)), s = _, o = f, x = v, h !== m && (F(c), c = [], F(p), p = [], h = m);
 			} catch (e) {
-				throw g.forEach((e) => r.deleteTexture(e.texture)), e;
+				throw _.forEach((e) => r.deleteTexture(e.texture)), e;
 			}
 		},
 		setInput(e) {
-			E();
+			D();
 			for (let t of [
 				"yaw",
 				"pitch",
 				"time"
 			]) if (e[t] !== void 0 && !Number.isFinite(e[t])) throw Error("Invalid input: " + t);
 			if (e.pointer && ![e.pointer.x, e.pointer.y].every(Number.isFinite)) throw Error("Invalid pointer");
-			C = {
-				...C,
+			w = {
+				...w,
 				...e
 			};
 		},
-		resize: I,
+		resize: L,
 		render() {
-			if (E(), !o) throw Error("No scene loaded");
-			c.length || I(x, S), r.bindVertexArray(M), r.disable(r.BLEND), r.viewport(0, 0, e.width, e.height), r.bindFramebuffer(r.FRAMEBUFFER, c[0].framebuffer);
+			if (D(), !o) throw Error("No scene loaded");
+			c.length || L(S, C), r.bindVertexArray(N), r.disable(r.BLEND), r.viewport(0, 0, e.width, e.height), r.bindFramebuffer(r.FRAMEBUFFER, c[0].framebuffer);
 			let t = o.canvas.background ?? "#00000000", n = [
 				0,
 				2,
 				4,
 				6
 			].map((e, n) => n === 3 && t.length === 7 ? 1 : parseInt(t.slice(e + 1, e + 3), 16) / 255), i = (e) => e <= .04045 ? e / 12.92 : ((e + .055) / 1.055) ** 2.4;
-			r.clearColor(i(n[0]) * n[3], i(n[1]) * n[3], i(n[2]) * n[3], n[3]), r.clear(r.COLOR_BUFFER_BIT), m && r.clearBufferfv(r.COLOR, 1, new Float32Array([
+			r.clearColor(i(n[0]) * n[3], i(n[1]) * n[3], i(n[2]) * n[3], n[3]), r.clear(r.COLOR_BUFFER_BIT), h && r.clearBufferfv(r.COLOR, 1, new Float32Array([
 				0,
 				0,
 				0,
 				0
 			]));
-			let a = o.camera ? p(o, C, e.width / e.height) : void 0, l = a ? h(a.matrix, o, {
+			let a = o.camera ? m(o, w, e.width / e.height) : void 0, l = a ? g(a.matrix, o, {
 				x: o.canvas.width / 2,
 				y: o.canvas.height / 2,
 				rotation: 0,
 				anchor: [.5, .5],
 				scale: [1, 1]
-			}, o.canvas.width, o.canvas.height) : void 0, u = !!a && o.layers.some((e) => e.clipToCard === !1), g = 0;
-			r.useProgram(k), r.uniform1i(L(k, "aperture"), 7), R(o.clipMask ? s.get(o.clipMask).texture : s.values().next().value.texture, 7), l && r.uniformMatrix3fv(L(k, "screenToCard"), !1, l), r.uniform1f(L(k, "hasAperture"), +!!o.clipMask), r.uniform1f(L(k, "cornerRadius"), (o.presentation?.cornerRadius ?? 0) / o.canvas.width), r.uniform1f(L(k, "cardAspect"), o.canvas.height / o.canvas.width), r.uniform1i(L(k, "image"), 0), r.uniform1i(L(k, "previous"), 1), r.uniform1i(L(k, "previousEmission"), 8), r.uniform1f(L(k, "emissionEnabled"), +!!m), r.uniform2f(L(k, "canvasSize"), o.canvas.width, o.canvas.height);
+			}, o.canvas.width, o.canvas.height) : void 0, u = !!a && o.layers.some((e) => e.clipToCard === !1), d = 0;
+			r.useProgram(A), r.uniform1i(R(A, "aperture"), 7), z(o.clipMask ? s.get(o.clipMask).texture : s.values().next().value.texture, 7), l && r.uniformMatrix3fv(R(A, "screenToCard"), !1, l), r.uniform1f(R(A, "hasAperture"), +!!o.clipMask), r.uniform1f(R(A, "cornerRadius"), (o.presentation?.cornerRadius ?? 0) / o.canvas.width), r.uniform1f(R(A, "cardAspect"), o.canvas.height / o.canvas.width), r.uniform1i(R(A, "image"), 0), r.uniform1i(R(A, "previous"), 1), r.uniform1i(R(A, "previousEmission"), 8), r.uniform1f(R(A, "emissionEnabled"), +!!h), r.uniform2f(R(A, "canvasSize"), o.canvas.width, o.canvas.height);
 			for (let e of o.layers) {
 				if (a && !a.front) continue;
-				r.uniform1f(L(k, "applyCardClip"), u && e.clipToCard !== !1 ? 1 : 0);
-				let t = d(e, o, C), n = e.source.type === "image" ? [e.source.path] : e.source.frames, i = s.get(n[t.frameIndex]), l = s.get(n[t.nextFrame]), f = a ? h(a.matrix, o, {
+				r.uniform1f(R(A, "applyCardClip"), u && e.clipToCard !== !1 ? 1 : 0);
+				let t = f(e, o, w), n = e.source.type === "image" ? [e.source.path] : e.source.frames, i = s.get(n[t.frameIndex]), l = s.get(n[t.nextFrame]), p = a ? g(a.matrix, o, {
 					...t,
 					z: e.transform?.z
 				}, i.width, i.height) : void 0;
-				if (a && !f) continue;
-				r.uniform1f(L(k, "projected"), +!!a), f && r.uniformMatrix3fv(L(k, "screenToLayer"), !1, f), r.uniform1f(L(k, "clampOutside"), +(e.overflow === "clamp"));
-				let p = e.material ?? {}, m = p.holographicFrames?.[t.frameIndex] ?? p.holographicMask, _ = p.emissionFrames?.[t.frameIndex] ?? p.emissionMask, v = m ? s.get(m) : i, y = _ ? s.get(_) : i, b = p.holographicFrames?.[t.nextFrame] ?? p.holographicMask, x = p.emissionFrames?.[t.nextFrame] ?? p.emissionMask;
-				R(l.texture, 4), R(b ? s.get(b).texture : l.texture, 5), R(x ? s.get(x).texture : l.texture, 6), r.uniform1i(L(k, "nextImage"), 4), r.uniform1i(L(k, "nextHoloMask"), 5), r.uniform1i(L(k, "nextEmissionMask"), 6), r.uniform1f(L(k, "frameMix"), t.mix), r.uniform1f(L(k, "stripeDensity"), t.stripeDensity), R(v.texture, 2), R(y.texture, 3), r.uniform1i(L(k, "holoMask"), 2), r.uniform1i(L(k, "emissionMask"), 3), r.uniform1f(L(k, "hasHoloMask"), +!!m), r.uniform1f(L(k, "hasEmissionMask"), +!!_);
+				if (a && !p) continue;
+				r.uniform1f(R(A, "projected"), +!!a), p && r.uniformMatrix3fv(R(A, "screenToLayer"), !1, p), r.uniform1f(R(A, "clampOutside"), +(e.overflow === "clamp"));
+				let m = e.material ?? {};
+				r.uniform1i(R(A, "holoChannel"), [
+					"coverage",
+					"alpha",
+					"luminance"
+				].indexOf(m.holographicChannel ?? "coverage")), r.uniform1i(R(A, "emissionChannel"), [
+					"coverage",
+					"alpha",
+					"luminance"
+				].indexOf(m.emissionChannel ?? "coverage"));
+				let h = m.holographicFrames?.[t.frameIndex] ?? m.holographicMask, _ = m.emissionFrames?.[t.frameIndex] ?? m.emissionMask, v = h ? s.get(h) : i, y = _ ? s.get(_) : i, b = m.holographicFrames?.[t.nextFrame] ?? m.holographicMask, x = m.emissionFrames?.[t.nextFrame] ?? m.emissionMask;
+				z(l.texture, 4), z(b ? s.get(b).texture : l.texture, 5), z(x ? s.get(x).texture : l.texture, 6), r.uniform1i(R(A, "nextImage"), 4), r.uniform1i(R(A, "nextHoloMask"), 5), r.uniform1i(R(A, "nextEmissionMask"), 6), r.uniform1f(R(A, "frameMix"), t.mix), r.uniform1f(R(A, "stripeDensity"), t.stripeDensity), z(v.texture, 2), z(y.texture, 3), r.uniform1i(R(A, "holoMask"), 2), r.uniform1i(R(A, "emissionMask"), 3), r.uniform1f(R(A, "hasHoloMask"), +!!h), r.uniform1f(R(A, "hasEmissionMask"), +!!_);
 				let S = e.effects?.find((e) => e.type === "holographic");
-				r.uniform1f(L(k, "foilStrength"), S?.foil ?? 1), r.uniform1f(L(k, "glitterStrength"), S?.glitter ?? .12), r.uniform1f(L(k, "starsStrength"), S?.stars ?? .65), r.uniform1f(L(k, "glareStrength"), S?.glare ?? .12), r.uniform1f(L(k, "holographic"), S?.intensity ?? 0), r.uniform1f(L(k, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(L(k, "view"), a?.view[0] ?? Math.sin(C.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(C.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(L(k, "blendMode"), [
+				r.uniform1f(R(A, "foilStrength"), S?.foil ?? 1), r.uniform1f(R(A, "glitterStrength"), S?.glitter ?? .12), r.uniform1f(R(A, "starsStrength"), S?.stars ?? .65), r.uniform1f(R(A, "glareStrength"), S?.glare ?? .12), r.uniform1f(R(A, "holographic"), S?.intensity ?? 0), r.uniform1f(R(A, "contour"), e.effects?.find((e) => e.type === "contourGlow")?.intensity ?? 0), r.uniform2f(R(A, "view"), a?.view[0] ?? Math.sin(w.yaw % 360 * Math.PI / 180) * .65, a?.view[1] ?? Math.sin(w.pitch % 360 * Math.PI / 180) * .65), r.uniform1i(R(A, "blendMode"), [
 					"normal",
 					"add",
 					"multiply",
 					"screen"
-				].indexOf(e.blendMode ?? "normal")), R(i.texture), R(c[g].texture, 1), R(c[g].emission ?? i.texture, 8);
-				let w = 1 - g;
-				r.bindFramebuffer(r.FRAMEBUFFER, c[w].framebuffer), r.uniform2f(L(k, "imageSize"), i.width, i.height), r.uniform2f(L(k, "position"), t.x, t.y), r.uniform2fv(L(k, "anchor"), t.anchor), r.uniform2fv(L(k, "scale"), t.scale), r.uniform1f(L(k, "angle"), t.rotation), r.uniform1f(L(k, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), g = w;
+				].indexOf(e.blendMode ?? "normal")), z(i.texture), z(c[d].texture, 1), z(c[d].emission ?? i.texture, 8);
+				let C = 1 - d;
+				r.bindFramebuffer(r.FRAMEBUFFER, c[C].framebuffer), r.uniform2f(R(A, "imageSize"), i.width, i.height), r.uniform2f(R(A, "position"), t.x, t.y), r.uniform2fv(R(A, "anchor"), t.anchor), r.uniform2fv(R(A, "scale"), t.scale), r.uniform1f(R(A, "angle"), t.rotation), r.uniform1f(R(A, "opacity"), t.opacity), r.drawArrays(r.TRIANGLES, 0, 3), d = C;
 			}
 			let _ = a && !a.front ? 0 : o.postEffects?.[0]?.intensity ?? 0;
 			if (_ > 0) {
-				if (!f.length) try {
+				if (!p.length) try {
 					for (let t = 0; t < 4; t++) {
-						let n = N(), i = r.createFramebuffer();
+						let n = P(), i = r.createFramebuffer();
 						if (!i) throw r.deleteTexture(n), Error("Bloom framebuffer allocation failed");
 						let a = t < 2 ? 2 : 4, o = Math.max(1, Math.round(e.width / a)), s = Math.max(1, Math.round(e.height / a)), c = {
 							texture: n,
@@ -3236,28 +3290,28 @@ function b({ canvas: e, pixelRatio: t = 1, maxTextureBytes: n = 268435456 }) {
 							width: o,
 							height: s
 						};
-						if (f.push(c), r.texImage2D(r.TEXTURE_2D, 0, r.RGBA16F, o, s, 0, r.RGBA, r.HALF_FLOAT, null), r.bindFramebuffer(r.FRAMEBUFFER, i), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT0, r.TEXTURE_2D, n, 0), r.checkFramebufferStatus(r.FRAMEBUFFER) !== r.FRAMEBUFFER_COMPLETE) throw Error("Bloom framebuffer unavailable");
+						if (p.push(c), r.texImage2D(r.TEXTURE_2D, 0, r.RGBA16F, o, s, 0, r.RGBA, r.HALF_FLOAT, null), r.bindFramebuffer(r.FRAMEBUFFER, i), r.framebufferTexture2D(r.FRAMEBUFFER, r.COLOR_ATTACHMENT0, r.TEXTURE_2D, n, 0), r.checkFramebufferStatus(r.FRAMEBUFFER) !== r.FRAMEBUFFER_COMPLETE) throw Error("Bloom framebuffer unavailable");
 					}
 				} catch (e) {
-					throw P(f), f = [], e;
+					throw F(p), p = [], e;
 				}
-				r.useProgram(j), r.uniform1i(L(j, "image"), 0);
+				r.useProgram(M), r.uniform1i(R(M, "image"), 0);
 				for (let e = 0; e < 4; e++) {
-					let t = f[e];
-					r.bindFramebuffer(r.FRAMEBUFFER, t.framebuffer), r.viewport(0, 0, t.width, t.height), R(e === 0 ? c[g].emission : f[e - 1].texture), r.uniform2f(L(j, "stepSize"), e === 0 ? 1.2 / f[0].width : e === 2 ? 5 / f[1].width : 0, e === 1 ? 1.2 / f[0].height : e === 3 ? 2.5 / f[2].height : 0), r.uniform1f(L(j, "extract"), +(e === 0)), r.drawArrays(r.TRIANGLES, 0, 3);
+					let t = p[e];
+					r.bindFramebuffer(r.FRAMEBUFFER, t.framebuffer), r.viewport(0, 0, t.width, t.height), z(e === 0 ? c[d].emission : p[e - 1].texture), r.uniform2f(R(M, "stepSize"), e === 0 ? 1.2 / p[0].width : e === 2 ? 5 / p[1].width : 0, e === 1 ? 1.2 / p[0].height : e === 3 ? 2.5 / p[2].height : 0), r.uniform1f(R(M, "extract"), +(e === 0)), r.drawArrays(r.TRIANGLES, 0, 3);
 				}
 			}
-			r.bindFramebuffer(r.FRAMEBUFFER, null), r.viewport(0, 0, e.width, e.height), r.useProgram(A), R(c[g].texture), R(_ > 0 ? f[1].texture : c[g].texture, 1), r.uniform1i(L(A, "bloom"), 1), r.uniform1f(L(A, "bloomIntensity"), _), r.uniform1i(L(A, "image"), 0), R(m ? c[g].emission : c[g].texture, 4), R(_ > 0 ? f[3].texture : c[g].texture, 5), r.uniform1i(L(A, "emissionTexture"), 4), r.uniform1i(L(A, "bloomWide"), 5), r.uniform1f(L(A, "hdrEnabled"), +!!m), r.uniform1f(L(A, "cameraEnabled"), +!!a), r.uniform1f(L(A, "clipOnOutput"), +!u), r.uniform1f(L(A, "cardVisible"), +!!l), r.uniform1f(L(A, "isBack"), a && !a.front ? 1 : 0), l && r.uniformMatrix3fv(L(A, "screenToCard"), !1, l), R(o.clipMask ? s.get(o.clipMask).texture : c[g].texture, 2), r.uniform1i(L(A, "aperture"), 2), r.uniform1f(L(A, "hasAperture"), +!!o.clipMask);
+			r.bindFramebuffer(r.FRAMEBUFFER, null), r.viewport(0, 0, e.width, e.height), r.useProgram(j), z(c[d].texture), z(_ > 0 ? p[1].texture : c[d].texture, 1), r.uniform1i(R(j, "bloom"), 1), r.uniform1f(R(j, "bloomIntensity"), _), r.uniform1i(R(j, "image"), 0), z(h ? c[d].emission : c[d].texture, 4), z(_ > 0 ? p[3].texture : c[d].texture, 5), r.uniform1i(R(j, "emissionTexture"), 4), r.uniform1i(R(j, "bloomWide"), 5), r.uniform1f(R(j, "hdrEnabled"), +!!h), r.uniform1f(R(j, "cameraEnabled"), +!!a), r.uniform1f(R(j, "clipOnOutput"), +!u), r.uniform1f(R(j, "cardVisible"), +!!l), r.uniform1f(R(j, "isBack"), a && !a.front ? 1 : 0), l && r.uniformMatrix3fv(R(j, "screenToCard"), !1, l), z(o.clipMask ? s.get(o.clipMask).texture : c[d].texture, 2), r.uniform1i(R(j, "aperture"), 2), r.uniform1f(R(j, "hasAperture"), +!!o.clipMask);
 			let v = o.presentation?.back;
-			R(v ? s.get(v).texture : c[g].texture, 3), r.uniform1i(L(A, "backImage"), 3), r.uniform1f(L(A, "hasBack"), +!!v), r.uniform1f(L(A, "cornerRadius"), (o.presentation?.cornerRadius ?? 0) / o.canvas.width), r.uniform1f(L(A, "cardAspect"), o.canvas.height / o.canvas.width), r.drawArrays(r.TRIANGLES, 0, 3);
+			z(v ? s.get(v).texture : c[d].texture, 3), r.uniform1i(R(j, "backImage"), 3), r.uniform1f(R(j, "hasBack"), +!!v), r.uniform1f(R(j, "cornerRadius"), (o.presentation?.cornerRadius ?? 0) / o.canvas.width), r.uniform1f(R(j, "cardAspect"), o.canvas.height / o.canvas.width), r.drawArrays(r.TRIANGLES, 0, 3);
 		},
 		dispose() {
-			i || (i = !0, a++, s.forEach((e) => r.deleteTexture(e.texture)), s.clear(), P(c), P(f), c = [], f = [], w.forEach((e) => r.deleteShader(e)), T.forEach((e) => r.deleteProgram(e)), r.deleteVertexArray(M), o = void 0);
+			i || (i = !0, a++, s.forEach((e) => r.deleteTexture(e.texture)), s.clear(), F(c), F(p), c = [], p = [], T.forEach((e) => r.deleteShader(e)), E.forEach((e) => r.deleteProgram(e)), r.deleteVertexArray(N), o = void 0);
 		}
 	};
 }
 // frontend/viewer/mount.ts
-async function x(e, t, n) {
+async function S(e, t, n) {
 	let r = document.createElement("canvas");
 	r.style.cssText = "width:100%;height:100%;object-fit:contain;touch-action:none;display:block", r.tabIndex = 0, r.setAttribute("aria-label", "Interactive scene. Move or drag; arrows rotate; Enter flips card.");
 	let i = t.presentation, a = document.createElement("div"), o = document.createElement("div");
@@ -3268,17 +3322,17 @@ async function x(e, t, n) {
 	l.style.cssText = "position:absolute;bottom:6px;left:6px;display:flex;gap:6px;z-index:2;font:12px system-ui";
 	let u = document.createElement("button");
 	u.textContent = "启用倾斜", u.setAttribute("aria-pressed", "false"), l.append(u), e.style.position = "relative", e.replaceChildren(a, l);
-	let d = b({
+	let d = x({
 		canvas: r,
 		pixelRatio: Math.min(devicePixelRatio || 1, 2)
-	}), f = new AbortController(), p = f.signal, m = t.layers.some((e) => e.behaviors?.some((e) => e.type === "animation")), h = performance.now(), g = 0, _ = !1, v = 0, y = 0, x = !1, S, C = !1, w = (e) => {
+	}), f = new AbortController(), p = f.signal, m = t.layers.some((e) => e.behaviors?.some((e) => e.type === "animation")), h = performance.now(), g = 0, _ = !1, v = 0, y = 0, b = !1, S, C = !1, w = (e) => {
 		u.textContent = e;
 	}, T = () => {
 		_ || (d.setInput({
-			yaw: t.camera && x ? v + 180 : v,
+			yaw: t.camera && b ? v + 180 : v,
 			pitch: y,
 			time: (performance.now() - h) / 1e3
-		}), i && !t.camera && (o.style.transform = `rotateX(${-y}deg) rotateY(${v + (x ? 180 : 0)}deg)`), d.render());
+		}), i && !t.camera && (o.style.transform = `rotateX(${-y}deg) rotateY(${v + (b ? 180 : 0)}deg)`), d.render());
 	}, E = () => {
 		if (_) return;
 		let n = Math.max(1, e.clientWidth), r = Math.max(1, e.clientHeight), a = t.canvas.width / t.canvas.height, s = Math.min(n, r * a), c = s / a;
@@ -3308,11 +3362,11 @@ async function x(e, t, n) {
 				y: e.clientY
 			}, a.setPointerCapture(e.pointerId));
 		}, { signal: p }), a.addEventListener("pointerup", (e) => {
-			i?.back && f && Math.hypot(e.clientX - f.x, e.clientY - f.y) < 5 && (x = !x, T()), f = void 0;
+			i?.back && f && Math.hypot(e.clientX - f.x, e.clientY - f.y) < 5 && (b = !b, T()), f = void 0;
 		}, { signal: p }), a.addEventListener("pointerleave", () => {
 			C || (v = y = 0, T());
 		}, { signal: p }), r.addEventListener("keydown", (e) => {
-			(e.key === "Enter" || e.key === " ") && i?.back && (e.preventDefault(), x = !x, T()), e.key.startsWith("Arrow") && (e.preventDefault(), v = l(v + (e.key === "ArrowLeft" ? -5 : e.key === "ArrowRight" ? 5 : 0)), y = l(y + (e.key === "ArrowUp" ? -5 : e.key === "ArrowDown" ? 5 : 0)), T());
+			(e.key === "Enter" || e.key === " ") && i?.back && (e.preventDefault(), b = !b, T()), e.key.startsWith("Arrow") && (e.preventDefault(), v = l(v + (e.key === "ArrowLeft" ? -5 : e.key === "ArrowRight" ? 5 : 0)), y = l(y + (e.key === "ArrowUp" ? -5 : e.key === "ArrowDown" ? 5 : 0)), T());
 		}, { signal: p }), window.addEventListener("deviceorientation", (e) => {
 			if (!C || document.hidden || f || e.beta === null || e.gamma === null || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
 			S ??= {
@@ -3382,7 +3436,7 @@ e.registerExtension({
 			let t = ++this.irVersion;
 			this.irMounted?.dispose(), this.irMounted = void 0;
 			try {
-				let n = await x(this.irRoot, e.ir_scene[0], async (t) => {
+				let n = await S(this.irRoot, e.ir_scene[0], async (t) => {
 					let n = e.ir_assets[0][t];
 					if (!n) throw Error("Missing preview asset: " + t);
 					let r = await fetch(n);

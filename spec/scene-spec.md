@@ -10,7 +10,7 @@ P4.5 optional geometry fields preserve the existing 2D default: `camera:{type:"p
 
 Package: manifest.json plus referenced assets/. No workflow, Python objects, tensors or WebGL handles. Workflows are separate production records. SDK accepts a host-supplied AssetResolver, never takes ownership of pointer/sensor input. Offline HTML embeds bytes and a resolver, no fetch required.
 
-P1: 图层 effects 支持 holographic / contourGlow，intensity [0,3]，每种效果至多一次。material 支持 holographicMask / emissionMask，覆盖率为采样 r×a，作用在本层坐标及 Alpha 内。Blend 使用线性颜色的 premultiplied source-over 广义混合：normal、add、multiply、screen。层顺序同样决定材质及发光遮挡。
+P1: 图层 effects 支持 holographic / contourGlow，intensity [0,3]，每种效果至多一次。material 支持 holographicMask / emissionMask，作用在本层坐标及 Alpha 内。P4.5 的 `holographicChannel` / `emissionChannel` 明确数据语义：默认 `coverage` 保持既有 r×a；`alpha` 读取 Alpha（兼容原版 Structure）；`luminance` 读取原始 RGB 的 .2126/.7152/.0722 加权值×Alpha。两帧 mask 必须先各自读取有效标量覆盖率，再按同一帧混合系数插值，不能先混合 RGBA 再相乘。通道枚举不是资产路径，只有四个 Mask/Frames 字段参与引用收集。Blend 使用线性颜色的 premultiplied source-over 广义混合：normal、add、multiply、screen。层顺序同样决定材质及发光可见性；非发光不透明前景阻断其后的直射与 Bloom，透明孔洞不产生发光。
 
 P4.5 holographic 可选光学参数：`foil` 默认 1、`glitter` 默认 .12、`stars` 默认 .65、`glare` 默认 .12，范围均为 [0,3]；总强度仍由 intensity 控制，0 关闭整个效果。这些默认系数来自冻结上游的完整公式；本地主要参考不含星芒，匹配其默认效果时显式设 stars=0。光谱相位与反射光带分别计算；微颗粒和稀疏十字星芒使用固定 UV 网格及视角光带包络，高光使用原版第五次幂衰减。图层只有明确配置该效果才会参与光学计算；材质 mask 限制所有光学分量，已有 Alpha/堆叠保持有效。
 

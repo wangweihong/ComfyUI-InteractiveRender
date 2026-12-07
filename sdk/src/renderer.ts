@@ -5,7 +5,7 @@ import type {
   Renderer,
   RenderInput,
 } from "./types";
-import { validateScene, assetPaths } from "./scene";
+import { validateScene, assetPaths, materialPaths } from "./scene";
 import { evaluateLayer } from "./behavior";
 import { perspective, planeUV } from "./projection";
 import { vertex, layerFragment, outputFragment, blurFragment } from "./shaders";
@@ -278,7 +278,7 @@ export function createRenderer({
           const firstPath =
             l.source.type === "image" ? l.source.path : l.source.frames[0];
           const firstSize = next.get(firstPath)!;
-          for (const p of Object.values(l.material ?? {}).flat()) {
+          for (const p of materialPaths(l.material)) {
             const t = next.get(p)!;
             if (t.width !== firstSize.width || t.height !== firstSize.height)
               throw Error("Material dimensions mismatch: " + l.id);
@@ -427,6 +427,18 @@ export function createRenderer({
           l.overflow === "clamp" ? 1 : 0,
         );
         const material = l.material ?? {};
+        gl.uniform1i(
+          uniform(layer, "holoChannel"),
+          ["coverage", "alpha", "luminance"].indexOf(
+            material.holographicChannel ?? "coverage",
+          ),
+        );
+        gl.uniform1i(
+          uniform(layer, "emissionChannel"),
+          ["coverage", "alpha", "luminance"].indexOf(
+            material.emissionChannel ?? "coverage",
+          ),
+        );
         const hPath =
             material.holographicFrames?.[state.frameIndex] ??
             material.holographicMask,

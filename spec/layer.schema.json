@@ -229,6 +229,20 @@
           "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(png|webp|jpg|jpeg)$",
           "maxLength": 240
         },
+        "holographicChannel": {
+          "enum": [
+            "coverage",
+            "alpha",
+            "luminance"
+          ]
+        },
+        "emissionChannel": {
+          "enum": [
+            "coverage",
+            "alpha",
+            "luminance"
+          ]
+        },
         "emissionFrames": {
           "type": "array",
           "items": {

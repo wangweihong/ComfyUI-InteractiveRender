@@ -1,5 +1,5 @@
 import validate from "./generated-validator";
-import type { SceneManifest } from "./types";
+import type { SceneManifest, Layer } from "./types";
 export function validateScene(value: unknown): asserts value is SceneManifest {
   if (!validate(value))
     throw Error("Invalid scene: " + JSON.stringify(validate.errors));
@@ -36,10 +36,19 @@ export function assetPaths(m: SceneManifest): string[] {
     ...new Set([
       ...m.layers.flatMap((l) => [
         ...(l.source.type === "image" ? [l.source.path] : l.source.frames),
-        ...Object.values(l.material ?? {}).flat(),
+        ...materialPaths(l.material),
       ]),
       ...(m.presentation?.back ? [m.presentation.back] : []),
       ...(m.clipMask ? [m.clipMask] : []),
     ]),
   ];
+}
+
+export function materialPaths(material: Layer["material"]): string[] {
+  return [
+    material?.holographicMask,
+    material?.emissionMask,
+    ...(material?.holographicFrames ?? []),
+    ...(material?.emissionFrames ?? []),
+  ].filter((path): path is string => path !== undefined);
 }

@@ -96,6 +96,17 @@ def test_effect_branch_masks_and_bloom():
         IRLayerHolographic().run(layer, 1, mask=np.ones((1, 5, 4)))
 
 
+def test_material_channels_are_portable_metadata_not_asset_paths():
+    from interactive_render.nodes.effects import IRLayerContourGlow
+    from interactive_render.scene.assets import checked_assets
+    layer = IRImageLayer().run(np.ones((1, 4, 5, 3)), "source")[0]
+    glow = IRLayerContourGlow().run(layer, .15, mask=np.zeros((1, 4, 5)))[0]
+    glow.layer["material"]["emissionChannel"] = "alpha"
+    scene = IRCreateScene().run(IRMergeLayers().run(glow)[0], "channels", 5, 4)[0]
+    assert set(checked_assets(scene)) == {layer.layer["source"]["path"], glow.layer["material"]["emissionMask"]}
+    assert "emissionChannel" in html_document(scene)
+
+
 def test_sequence_drivers_auxiliary_and_export():
     from interactive_render.nodes.sequence import (
         IRSequenceLayer,

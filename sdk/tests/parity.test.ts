@@ -10,6 +10,18 @@ it("Python and TypeScript accept identical public-contract corpus", () => {
     cases.push(m);
   };
   change((m) => (m.version = "9.0"));
+  change(
+    (m) =>
+      (m.layers[0].material = {
+        emissionMask: "assets/line.png",
+        emissionChannel: "alpha",
+        holographicChannel: "luminance",
+      }),
+  );
+  change(
+    (m) =>
+      (m.layers[0].material = { emissionChannel: "assets/not-a-channel.png" }),
+  );
   change((m) => (m.canvas.width = true));
   change((m) => (m.canvas.height = 0));
   change((m) => (m.canvas.background = "red"));

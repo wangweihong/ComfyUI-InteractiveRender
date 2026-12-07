@@ -9,7 +9,8 @@
 | FIX-02 perspective/clipping | VERIFIED |
 | FIX-03 optical components | VERIFIED (emission/Bloom isolated for FIX-04) |
 | FIX-04 HDR / dual-scale Bloom | VERIFIED |
-| FIX-05–10 | TODO |
+| FIX-05 material masks / visibility | VERIFIED |
+| FIX-06–10 | TODO |
 
 ## FIX-00: Establish the actual local visual reference
 
@@ -208,3 +209,38 @@ The emission visibility rule is ordered source-alpha coverage; combined HDR with
 
 ### Acceptance
 PASS. No intermediate HDR clipping, both reference Bloom scales operate, ordinary color is isolated from light, and source detail is retained. Proceed to FIX-05.
+
+## FIX-05: Explicit mask channels, scalar frame coverage and occlusion
+
+### Status
+VERIFIED
+
+### Problem
+The primary reference's Structure alpha could not be selected independently of RGB. Existing RGBA-before-product frame blending could create incorrect intermediate coverage: a half-alpha white mask and opaque black mask should mix to quarter coverage, not .375 coverage. Channel metadata also needed to remain separate from actual asset references.
+
+### Root Cause
+The old implementation assumed every material value was an asset path and every mask used red×alpha; it blended mask RGBA before multiplying channels. Visibility semantics for the new HDR attachments needed direct verification rather than relying on changed-pixel tests.
+
+### Reference Implementation
+Frozen primary `texture2D(structureTex,uv).a * sourceAlpha`, visible contour Bloom restriction and ordered foreground/UI coverage. SDK retains its legacy `coverage` mode and explicitly adds `alpha` for reference Structure and numeric `luminance`; it never guesses a channel from image content.
+
+### Changes
+Added optional `holographicChannel` / `emissionChannel` metadata, with canonical schema/type agreement. Both scalar masks and synchronized frame masks use the same sampling rule. Each auxiliary frame's scalar coverage is computed before interpolation. Asset enumeration and dimension checks use only real asset fields, in both Python export and SDK. The comparison Structure now explicitly uses alpha semantics. The prior FIX-04 separated-light composition already supplies correct normal source-alpha occlusion; this gate verifies it with opaque/partial foregrounds, active Bloom and transparent holes.
+
+### Before
+Frozen before and `.local/quality/fix04/` preserve previous output; the old RGBA interpolation error is covered by an exact quarter-coverage reference case.
+
+### After
+`.local/quality/fix05/chromium/` and `compatibility.json`; real-image selective-material comparison at `.local/quality/fix05/{base,frame-only}.png` / `.local/p45-fix05-scope.jpg`.
+
+### Comparison
+Four static real-image fixtures × seven angles produce the same **56 stage/framebuffer PNGs byte-for-byte** as FIX-04 after explicitly selecting Structure alpha, proving legacy white/alpha compatibility. In the real card's frame-only foil variant, the visually inspected central face/artwork rectangle (500,350)–(800,650) has **0 changed channels**; only the supplied frame layer receives foil. No brightness was raised to disguise mask or occlusion defects.
+
+### Test Results
+Build/typecheck PASS; Vitest **12 passed**, including material metadata/reference enumeration and cross-language enum validation; real ComfyUI pytest **32 passed**, including portable metadata export. Full Chromium browser suite **37 passed**, including four new material cases: black/white/half/luminance/alpha coverage; exact scalar interpolation for both emission and foil frames; full/partial light occlusion; transparent areas/holes remain RGBA zero with Bloom active. Four real-image capture cases **4 passed**; geometry **28 cases passed**. Independent SDK-only test suite **9 passed**, with no ComfyUI/Python runtime import. No Firefox rerun.
+
+### Remaining Issues
+Long-sequence angular interval resets remain FIX-07; correct material interpolation does not certify frame-position mapping. Advanced non-normal HDR blend interactions and real mobile/GPU behavior remain unverified as noted above.
+
+### Acceptance
+PASS. Continue to FIX-06 interaction/appearance without altering reference images or adding unrelated nodes.

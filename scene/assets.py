@@ -106,8 +106,11 @@ def checked_assets(scene):
         paths.update(
             [source["path"]] if source["type"] == "image" else source["frames"]
         )
-        for value in layer.get("material", {}).values():
-            paths.update(value if isinstance(value, list) else [value])
+        material = layer.get("material", {})
+        for key in ("holographicMask", "emissionMask", "holographicFrames", "emissionFrames"):
+            value = material.get(key)
+            if value is not None:
+                paths.update(value if isinstance(value, list) else [value])
     if scene.manifest.get("presentation", {}).get("back"):
         paths.add(scene.manifest["presentation"]["back"])
     if scene.manifest.get("clipMask"):

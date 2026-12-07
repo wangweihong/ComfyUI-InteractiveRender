@@ -1,9 +1,29 @@
 import { describe, it, expect } from "vitest";
-import { validateScene } from "../src/scene";
+import { validateScene, assetPaths } from "../src/scene";
 import { evaluateLayer } from "../src/behavior";
 import scene from "../../examples/scenes/parallax-scene.json";
 import type { SceneManifest } from "../src/types";
 describe("portable scene", () => {
+  it("material channel metadata is never treated as an asset path", () => {
+    const m: SceneManifest = {
+      version: "1.0",
+      name: "channels",
+      canvas: { width: 1, height: 1 },
+      layers: [
+        {
+          id: "x",
+          source: { type: "image", path: "assets/art.png" },
+          material: {
+            emissionMask: "assets/line.png",
+            emissionChannel: "alpha",
+            holographicChannel: "luminance",
+          },
+        },
+      ],
+    };
+    validateScene(m);
+    expect(assetPaths(m)).toEqual(["assets/art.png", "assets/line.png"]);
+  });
   it("accepts arbitrary five layer IDs", () =>
     expect(() => validateScene(scene)).not.toThrow());
   it.each([

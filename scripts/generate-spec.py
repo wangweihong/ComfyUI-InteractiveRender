@@ -87,6 +87,8 @@ schema = {
 # P1 optical materials and presentation; built-in effects only.
 layer["properties"]["blendMode"] = {"enum": ["normal", "add", "multiply", "screen"]}
 layer["properties"]["material"] = obj({"holographicMask": path, "emissionMask": path})
+for key in ("holographicChannel", "emissionChannel"):
+    layer["properties"]["material"]["properties"][key] = {"enum": ["coverage", "alpha", "luminance"]}
 layer["properties"]["effects"] = {
     "type": "array",
     "maxItems": 2,
